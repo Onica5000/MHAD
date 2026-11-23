@@ -24,6 +24,7 @@ import 'package:mhad/ui/widgets/design/directive_status_style.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/status_pill.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Past directive detail (v2 prototype `m-past`).
 ///
@@ -143,7 +144,7 @@ class _Body extends ConsumerWidget {
     final statusColor = directiveStatusColor(directive.status, dark: dark);
 
     return ListView(
-      padding: DesignTokens.pagePadding,
+      padding: readingPagePadding(context),
       children: [
         StatusPill(
           label: status,

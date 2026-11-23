@@ -10,6 +10,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/language_toggle.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Accessibility settings. All preferences persist via SharedPreferences
 /// (see [AccessibilitySettingsNotifier]) and apply app-wide:
@@ -38,7 +39,7 @@ class AccessibilitySettingsScreen extends ConsumerWidget {
       body: Column(children: [
         const BackLink(),
         Expanded(child: ListView(
-        padding: DesignTokens.pagePadding,
+        padding: readingPagePadding(context),
         children: [
           PageHero(
             art: AppArt.miscAccessibility,
@@ -47,7 +48,6 @@ class AccessibilitySettingsScreen extends ConsumerWidget {
                 text: context.l10n.accessibilitySettingsMakeItReadable,),
             lead: context.l10n.accessibilitySettingsAdjustHowTheAppFeels,
           ),
-
 
           const SizedBox(height: 20),
           _TextSizeCard(

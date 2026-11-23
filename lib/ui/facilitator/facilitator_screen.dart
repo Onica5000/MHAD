@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mhad/ai/ai_assistant.dart';
 import 'package:mhad/ui/router.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// "Get help" / Facilitator mode (v2 prototype `m-facilitator`, v3 re-spec).
 ///
@@ -50,7 +51,7 @@ class FacilitatorScreen extends StatelessWidget {
           const BackLink(),
           Expanded(
             child: ListView(
-              padding: DesignTokens.pagePadding,
+              padding: readingPagePadding(context),
               children: [
                 PageHero(
                   art: AppArt.flowFacilitator,

@@ -15,6 +15,7 @@ import 'package:mhad/services/model_upkeep_service.dart';
 import 'package:mhad/ai/ai_provider.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/utils/launch_utils.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Hidden, non-user-facing admin tool: the AI drafts updates to the app's
 /// dynamic data (app_data.json) WITH sources, a human approves a per-field diff,
@@ -719,7 +720,8 @@ class _AdminUpdateScreenState extends ConsumerState<AdminUpdateScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    // Owner-only tool: the whole page stays in the reading column.
+    return ReadingColumn(child: Scaffold(
       appBar: AppBar(title: Text(context.l10n.adminUpdateAdminDataUpdate)),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -730,7 +732,7 @@ class _AdminUpdateScreenState extends ConsumerState<AdminUpdateScreen> {
           _Stage.output => _buildOutput(),
         },
       ),
-    );
+    ));
   }
 
   Widget _error_(String? e) => e == null

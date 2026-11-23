@@ -15,6 +15,7 @@ import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/theme/app_art.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/art_image.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// The ONE article-detail screen for [EducationSection]s (2026-07-11 UX
 /// audit C4). Previously the same content rendered through two different
@@ -84,21 +85,22 @@ class ArticleDetailScreen extends StatelessWidget {
     final translated = EducationalContent.isTranslated(
         Localizations.localeOf(context).languageCode);
     return Scaffold(
-      // A centered ~720px reading column (about 70 characters a line): the
-      // article is pushed over Learn's FILL layout, so on a wide monitor the
-      // text used to run the whole content width. The scrollbar stays at the
-      // window edge because the padding, not a box, centers the column.
-      body: Column(
+      // The reading column (kReadingMaxWidth): the article is pushed over
+      // Learn's FILL layout, so it centres itself — with the padding, not a
+      // box, so the scrollbar stays at the window edge — and hands the same
+      // inset to "‹ Back", which now lines up with the text.
+      body: LayoutBuilder(
+        builder: (context, box) {
+          final inset = readingInsetFor(box.maxWidth);
+          final side = DesignTokens.pageGutter + inset;
+          return ReadingInset(
+            inset: inset,
+            child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const BackLink(),
           Expanded(
-            child: LayoutBuilder(
-        builder: (context, box) {
-          final side = box.maxWidth > _readingWidth + 40
-              ? (box.maxWidth - _readingWidth) / 2
-              : 20.0;
-          return ListView(
+            child: ListView(
         padding: EdgeInsets.fromLTRB(side, 20, side, 32),
         children: [
           // Category photo header (one definition: EducationCategoryArt).
@@ -250,17 +252,15 @@ class ArticleDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
         ],
+            ),
+          ),
+        ],
+            ),
           );
         },
       ),
-          ),
-        ],
-      ),
     );
   }
-
-  /// Reading measure for the article column (~70 characters at 16px).
-  static const double _readingWidth = 720;
 }
 
 /// One "Related reading" row: title and a two-line preview.

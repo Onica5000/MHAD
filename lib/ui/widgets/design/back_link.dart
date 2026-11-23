@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/wizard_header.dart';
 import 'package:mhad/utils/nav_utils.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// The ONE back affordance for pages below the top level (2026-11 overhaul:
 /// pages used four — a Material app bar on 11 screens, "‹ Back", "‹ Wizard",
@@ -34,7 +36,10 @@ class BackLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // On a desktop reading page, line up with the centred column.
+    final side = DesignTokens.pageGutter + ReadingInset.of(context);
     return WizardHeader(
+      padding: EdgeInsets.fromLTRB(side, 8, side, 0),
       backLabel: label,
       onBack: !enabled ? null : onTap ?? () => safeBack(context),
       actionLabel: '',

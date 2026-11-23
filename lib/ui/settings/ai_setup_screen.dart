@@ -18,6 +18,7 @@ import 'package:mhad/ui/widgets/design/labeled_spinner.dart';
 import 'package:mhad/ui/widgets/friendly_error.dart';
 import 'package:mhad/utils/platform_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Full-screen setup for the Gemini API key with step-by-step instructions.
 ///
@@ -270,7 +271,7 @@ class _AiSetupScreenState extends ConsumerState<AiSetupScreen> {
         children: [
           Expanded(
             child: ListView(
-        padding: DesignTokens.pagePadding,
+        padding: readingPagePadding(context),
         children: [
           PageHero(
             art: AppArt.aiSetup,

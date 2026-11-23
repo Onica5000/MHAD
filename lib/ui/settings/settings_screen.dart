@@ -20,6 +20,7 @@ import 'package:mhad/ui/widgets/design/design_card.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/utils/platform_utils.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Central settings hub — AI setup, privacy policy, screenshot protection,
 /// appearance (theme + mode), and app info.
@@ -47,7 +48,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         children: [
           Expanded(
             child: ListView(
-              padding: DesignTokens.pagePadding,
+              padding: readingPagePadding(context),
               children: [
                 // Compact photo header (photo beside the title on wide
                 // screens, a small thumbnail beside it on phones).

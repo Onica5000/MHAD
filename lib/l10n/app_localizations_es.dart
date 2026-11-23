@@ -748,7 +748,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardianNomHelp =>
-      'Su propuesta no es obligatoria: el tribunal la tendrá en cuenta, pero toma la decisión final sobre a quién nombrar.';
+      'Si un tribunal alguna vez nombra un tutor, debe seguir su propuesta más reciente, salvo por causa justificada o inhabilitación.';
 
   @override
   String get guardianNomOptionalIntro =>
@@ -763,7 +763,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardianNomPickWhatFits =>
-      'Elija lo que mejor le convenga: su propuesta es una orientación para el tribunal, no una instrucción obligatoria.';
+      'Elija lo que mejor le convenga. El tribunal debe seguir su propuesta, salvo que haya causa justificada o la persona esté inhabilitada.';
 
   @override
   String get guardianNomNomineeFullName =>
@@ -2832,14 +2832,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reviewSectionGuardian => 'Tutor';
 
   @override
-  String get reviewAiReadThisPhoto => 'LA IA LEYÓ ESTA FOTO';
-
-  @override
-  String get reviewHeresWhatWeRead => 'Esto es lo que leímos.';
-
-  @override
   String get reviewHowToIntro =>
-      'Estos son los datos que la IA extrajo de su documento. Así se usa esta página:';
+      'Estos son los datos que su IA extrajo de su documento. Así se usa esta página:';
+
+  @override
+  String get reviewFromYourAi => 'DE SU IA';
+
+  @override
+  String get reviewHeresWhatYourAiFound => 'Esto es lo que encontró su IA.';
 
   @override
   String get reviewHowToChecked =>
@@ -3192,6 +3192,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permissionsOverviewWebIntro =>
       'PA MHAD le pide a su navegador dos permisos, y solo cuando los usa: el micrófono, cuando lo toca para dictar, y leer lo que copió, cuando toca “Pegar la respuesta”. No se recopila nada en segundo plano.';
+
+  @override
+  String get permissionsOverviewWebIntroApi =>
+      'PA MHAD le pide a su navegador dos permisos, y solo cuando los usa: el micrófono, cuando lo toca para dictar o grabar, y la cámara, cuando toma una foto para Autocompletar. No se recopila nada en segundo plano.';
 
   @override
   String get permissionsOverviewWhatThisAppMayAsk =>
@@ -5141,7 +5145,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewManagedByBrowser =>
-      'Los permisos los administra su navegador, no esta aplicación. Use la configuración del sitio junto a la barra de direcciones para revisar o desactivar el micrófono o el acceso al portapapeles.';
+      'Los permisos los administra su navegador, no esta aplicación. Use la configuración del sitio junto a la barra de direcciones para revisarlos o desactivar cualquiera de ellos.';
 
   @override
   String get permissionsOverviewNoAnalyticsNoTrackingPixels =>
@@ -7161,7 +7165,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stepSubtitleGuardianNomination =>
-      'Es poco común, pero conviene planificarlo. Un tribunal nombra al tutor y debe elegir a la persona que usted proponga, salvo que haya un buen motivo para no hacerlo; y usted decide si un tutor podría anular esta directiva.';
+      'Es poco común, pero conviene planificarlo: a quién debe nombrar un tribunal como su tutor y si un tutor podría anular esta directiva.';
 
   @override
   String get stepSubtitleWhereIWantCare =>
@@ -7173,7 +7177,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stepSubtitleMedications =>
-      'Lo que toma ahora (para su equipo de atención) y los medicamentos que rechaza, limita o prefiere. Sus proveedores deben respetar sus rechazos y límites, salvo en los casos limitados que permite la Ley 194.';
+      'Lo que toma ahora (para su equipo de atención) y los medicamentos que rechaza, limita o prefiere.';
 
   @override
   String get stepSubtitleAllergies =>
@@ -7181,7 +7185,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stepSubtitleProceduresResearch =>
-      'Según la ley de PA, tres tratamientos requieren su consentimiento explícito. Defina cada uno; su agente solo puede decidirlos si usted elige “Mi agente decidirá”.';
+      'Según la ley de PA, estos tres tratamientos necesitan sus instrucciones específicas; defina cada uno.';
 
   @override
   String get stepSubtitleAnythingElse =>

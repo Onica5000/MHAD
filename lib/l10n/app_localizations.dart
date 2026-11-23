@@ -1397,7 +1397,7 @@ abstract class AppLocalizations {
   /// No description provided for @guardianNomHelp.
   ///
   /// In en, this message translates to:
-  /// **'Your nomination is not binding — the court will consider it but makes the final decision on who to appoint.'**
+  /// **'If a court ever appoints a guardian, it must follow your most recent nomination, except for good cause or disqualification.'**
   String get guardianNomHelp;
 
   /// No description provided for @guardianNomOptionalIntro.
@@ -1421,7 +1421,7 @@ abstract class AppLocalizations {
   /// No description provided for @guardianNomPickWhatFits.
   ///
   /// In en, this message translates to:
-  /// **'Pick what fits — your nomination is guidance for the court, not a binding instruction.'**
+  /// **'Pick what fits. The court must follow your nomination unless there’s good cause not to or the person is disqualified.'**
   String get guardianNomPickWhatFits;
 
   /// No description provided for @guardianNomNomineeFullName.
@@ -4838,23 +4838,23 @@ abstract class AppLocalizations {
   /// **'Guardian'**
   String get reviewSectionGuardian;
 
-  /// No description provided for @reviewAiReadThisPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'AI READ THIS PHOTO'**
-  String get reviewAiReadThisPhoto;
-
-  /// No description provided for @reviewHeresWhatWeRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Here’s what we read.'**
-  String get reviewHeresWhatWeRead;
-
   /// No description provided for @reviewHowToIntro.
   ///
   /// In en, this message translates to:
-  /// **'These are the details the AI pulled from your document. Here’s how to use this page:'**
+  /// **'These are the details your AI pulled from your document. Here’s how to use this page:'**
   String get reviewHowToIntro;
+
+  /// Autofill review: the small pill above the heading. Any source (photo, PDF, recording, pasted text) — it used to say “AI read this photo” even for a PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'FROM YOUR AI'**
+  String get reviewFromYourAi;
+
+  /// Autofill review heading. The person’s own AI read the document (copy-and-paste, or their own key), not PA MHAD.
+  ///
+  /// In en, this message translates to:
+  /// **'Here’s what your AI found.'**
+  String get reviewHeresWhatYourAiFound;
 
   /// No description provided for @reviewHowToChecked.
   ///
@@ -5419,6 +5419,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate, and reading what you copied, when you tap “Paste the answer”. Nothing is collected in the background.'**
   String get permissionsOverviewWebIntro;
+
+  /// Permissions page intro when the hidden AI-key path is shown (appData.ai.apiModeVisible): it has a camera button and no paste step.
+  ///
+  /// In en, this message translates to:
+  /// **'PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate or record, and the camera, when you take a photo for Autofill. Nothing is collected in the background.'**
+  String get permissionsOverviewWebIntroApi;
 
   /// No description provided for @permissionsOverviewWhatThisAppMayAsk.
   ///
@@ -8681,7 +8687,7 @@ abstract class AppLocalizations {
   /// Permissions screen footer on the web.
   ///
   /// In en, this message translates to:
-  /// **'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone or clipboard access.'**
+  /// **'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review them or turn any of them off.'**
   String get permissionsOverviewManagedByBrowser;
 
   /// No description provided for @permissionsOverviewNoAnalyticsNoTrackingPixels.
@@ -11674,7 +11680,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepSubtitleGuardianNomination.
   ///
   /// In en, this message translates to:
-  /// **'Rare, but worth planning for. A court appoints a guardian and must choose the person you nominate unless there’s good reason not to — and you decide whether a guardian could override this directive.'**
+  /// **'Rare, but worth planning for: who a court should appoint as your guardian, and whether a guardian could override this directive.'**
   String get stepSubtitleGuardianNomination;
 
   /// No description provided for @stepSubtitleWhereIWantCare.
@@ -11692,7 +11698,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepSubtitleMedications.
   ///
   /// In en, this message translates to:
-  /// **'What you take now (for your care team) plus the medications you refuse, limit, or prefer. Providers must follow your refusals and limits, except in the narrow cases Act 194 allows.'**
+  /// **'What you take now (for your care team), plus the medications you refuse, limit, or prefer.'**
   String get stepSubtitleMedications;
 
   /// No description provided for @stepSubtitleAllergies.
@@ -11704,7 +11710,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepSubtitleProceduresResearch.
   ///
   /// In en, this message translates to:
-  /// **'Three treatments under PA law need your explicit consent. Set each one — your agent can decide them only if you choose “My agent will decide”.'**
+  /// **'Under PA law, these three treatments need your specific instructions — set each one.'**
   String get stepSubtitleProceduresResearch;
 
   /// No description provided for @stepSubtitleAnythingElse.

@@ -13,6 +13,7 @@ import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/pills.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Crisis plan / wellness toolbox optional add-on (v2 prototype `m-crisisplan`).
 ///
@@ -115,7 +116,7 @@ class _CrisisPlanScreenState extends ConsumerState<CrisisPlanScreen> {
       body: Column(children: [
         const BackLink(),
         Expanded(child: ListView(
-        padding: DesignTokens.pagePadding,
+        padding: readingPagePadding(context),
         children: [
           PageHero(
             art: AppArt.flowCrisisPlan,

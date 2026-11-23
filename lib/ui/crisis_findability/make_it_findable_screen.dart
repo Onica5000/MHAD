@@ -11,6 +11,7 @@ import 'package:mhad/ui/widgets/design/action_row.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// "Make it findable in a crisis" — addresses the #1 evidence-based failure
 /// mode for psychiatric advance directives (the "transmitter/receiver problem":
@@ -36,7 +37,7 @@ class MakeItFindableScreen extends ConsumerWidget {
           const BackLink(),
           Expanded(
             child: ListView(
-              padding: DesignTokens.pagePadding,
+              padding: readingPagePadding(context),
               children: [
                 PageHero(
                   art: AppArt.flowFindable,

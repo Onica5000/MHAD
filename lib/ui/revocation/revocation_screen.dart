@@ -13,6 +13,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/status_pill.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Revocation flow (v2 prototype `m-revoke`, v3 canonical PA statutory
 /// wording).
@@ -126,7 +127,7 @@ class _RevocationScreenState extends ConsumerState<RevocationScreen> {
       body: Column(children: [
         const BackLink(),
         Expanded(child: ListView(
-        padding: DesignTokens.pagePadding,
+        padding: readingPagePadding(context),
         children: [
           // Editorial 'PERMANENT ACTION' pill replaces what was the
           // AppBar's title. The 38pt 'Are you sure?' headline below

@@ -28,6 +28,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/ui/widgets/friendly_error.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// AI consistency check (v2 prototype `m-conflict`).
 ///
@@ -622,7 +623,7 @@ Return plain-text suggestions (short bullets are fine). No preamble.''';
                   ),
                 )
               : ListView(
-                  padding: DesignTokens.pagePadding,
+                  padding: readingPagePadding(context),
               children: [
                 PageHero(
                   art: AppArt.aiCheck,

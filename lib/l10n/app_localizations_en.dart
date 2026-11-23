@@ -740,7 +740,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianNomHelp =>
-      'Your nomination is not binding — the court will consider it but makes the final decision on who to appoint.';
+      'If a court ever appoints a guardian, it must follow your most recent nomination, except for good cause or disqualification.';
 
   @override
   String get guardianNomOptionalIntro =>
@@ -755,7 +755,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianNomPickWhatFits =>
-      'Pick what fits — your nomination is guidance for the court, not a binding instruction.';
+      'Pick what fits. The court must follow your nomination unless there’s good cause not to or the person is disqualified.';
 
   @override
   String get guardianNomNomineeFullName => 'Nominee full name';
@@ -2772,14 +2772,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewSectionGuardian => 'Guardian';
 
   @override
-  String get reviewAiReadThisPhoto => 'AI READ THIS PHOTO';
-
-  @override
-  String get reviewHeresWhatWeRead => 'Here’s what we read.';
-
-  @override
   String get reviewHowToIntro =>
-      'These are the details the AI pulled from your document. Here’s how to use this page:';
+      'These are the details your AI pulled from your document. Here’s how to use this page:';
+
+  @override
+  String get reviewFromYourAi => 'FROM YOUR AI';
+
+  @override
+  String get reviewHeresWhatYourAiFound => 'Here’s what your AI found.';
 
   @override
   String get reviewHowToChecked =>
@@ -3129,6 +3129,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get permissionsOverviewWebIntro =>
       'PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate, and reading what you copied, when you tap “Paste the answer”. Nothing is collected in the background.';
+
+  @override
+  String get permissionsOverviewWebIntroApi =>
+      'PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate or record, and the camera, when you take a photo for Autofill. Nothing is collected in the background.';
 
   @override
   String get permissionsOverviewWhatThisAppMayAsk =>
@@ -5041,7 +5045,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewManagedByBrowser =>
-      'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone or clipboard access.';
+      'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review them or turn any of them off.';
 
   @override
   String get permissionsOverviewNoAnalyticsNoTrackingPixels =>
@@ -7036,7 +7040,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepSubtitleGuardianNomination =>
-      'Rare, but worth planning for. A court appoints a guardian and must choose the person you nominate unless there’s good reason not to — and you decide whether a guardian could override this directive.';
+      'Rare, but worth planning for: who a court should appoint as your guardian, and whether a guardian could override this directive.';
 
   @override
   String get stepSubtitleWhereIWantCare =>
@@ -7048,7 +7052,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepSubtitleMedications =>
-      'What you take now (for your care team) plus the medications you refuse, limit, or prefer. Providers must follow your refusals and limits, except in the narrow cases Act 194 allows.';
+      'What you take now (for your care team), plus the medications you refuse, limit, or prefer.';
 
   @override
   String get stepSubtitleAllergies =>
@@ -7056,7 +7060,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepSubtitleProceduresResearch =>
-      'Three treatments under PA law need your explicit consent. Set each one — your agent can decide them only if you choose “My agent will decide”.';
+      'Under PA law, these three treatments need your specific instructions — set each one.';
 
   @override
   String get stepSubtitleAnythingElse =>

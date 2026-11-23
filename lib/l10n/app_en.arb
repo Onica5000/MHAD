@@ -294,11 +294,11 @@
   "guardianNomSameAsAlternateHint": "Use this if your alternate would be a better fit for a longer-term guardianship role.",
   "guardianNomDifferent": "Someone different",
   "guardianNomDifferentHint": "Choose another person — e.g. an attorney, sibling, or close friend not already named.",
-  "guardianNomHelp": "Your nomination is not binding — the court will consider it but makes the final decision on who to appoint.",
+  "guardianNomHelp": "If a court ever appoints a guardian, it must follow your most recent nomination, except for good cause or disqualification.",
   "guardianNomOptionalIntro": "This section is optional. You may nominate a guardian in case a court ever needs to appoint one for you.",
   "guardianNomGuardianVsAgent": "A guardian is different from your agent. A guardian is appointed by a court during formal incapacity proceedings. This nomination tells the court who you prefer.",
   "guardianNomPreferredGuardian": "Preferred guardian",
-  "guardianNomPickWhatFits": "Pick what fits — your nomination is guidance for the court, not a binding instruction.",
+  "guardianNomPickWhatFits": "Pick what fits. The court must follow your nomination unless there’s good cause not to or the person is disqualified.",
   "guardianNomNomineeFullName": "Nominee full name",
   "guardianNomRelationshipToYou": "Relationship to you",
   "guardianNomConditionsTitle": "Conditions on the guardianship",
@@ -1186,9 +1186,15 @@
   "reviewSectionUlyssesOptin": "Self-binding",
   "reviewSectionConsent": "Consent",
   "reviewSectionGuardian": "Guardian",
-  "reviewAiReadThisPhoto": "AI READ THIS PHOTO",
-  "reviewHeresWhatWeRead": "Here’s what we read.",
-  "reviewHowToIntro": "These are the details the AI pulled from your document. Here’s how to use this page:",
+  "reviewHowToIntro": "These are the details your AI pulled from your document. Here’s how to use this page:",
+  "reviewFromYourAi": "FROM YOUR AI",
+  "@reviewFromYourAi": {
+    "description": "Autofill review: the small pill above the heading. Any source (photo, PDF, recording, pasted text) — it used to say “AI read this photo” even for a PDF."
+  },
+  "reviewHeresWhatYourAiFound": "Here’s what your AI found.",
+  "@reviewHeresWhatYourAiFound": {
+    "description": "Autofill review heading. The person’s own AI read the document (copy-and-paste, or their own key), not PA MHAD."
+  },
   "reviewHowToChecked": "A checked box means it will be added to your form. Uncheck anything you don’t want.",
   "reviewHowToEdit": "Tap any field to edit its wording before it’s added.",
   "reviewHowToGrouped": "Results are grouped by form section (the same steps you’ll see next). A “Replaces what you have” note means it would overwrite something you already entered — those start unchecked.",
@@ -1400,6 +1406,10 @@
   "permissionsOverviewWebIntro": "PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate, and reading what you copied, when you tap “Paste the answer”. Nothing is collected in the background.",
   "@permissionsOverviewWebIntro": {
     "description": "Permissions screen intro on the web (replaces the native intro)."
+  },
+  "permissionsOverviewWebIntroApi": "PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate or record, and the camera, when you take a photo for Autofill. Nothing is collected in the background.",
+  "@permissionsOverviewWebIntroApi": {
+    "description": "Permissions page intro when the hidden AI-key path is shown (appData.ai.apiModeVisible): it has a camera button and no paste step."
   },
   "permissionsOverviewWhatThisAppMayAsk": "What this app may ask for",
   "permissionsOverviewBiometricsPasscode": "Biometrics / passcode",
@@ -2019,7 +2029,7 @@
   "crisisPlanHeadsUpThisSectionIs": "Heads up: this section is yours alone — it isn’t required by PA Act 194, but in practice it’s the part agents and ER staff read first.",
   "permissionsOverviewOnlyWhatWeNeed": "Only what we need.",
   "permissionsOverviewPermissionsAreManagedByYour": "Permissions are managed by your device, not by this app. Open your device’s Settings → PA MHAD to grant, revoke, or review any of the above at any time.",
-  "permissionsOverviewManagedByBrowser": "Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone or clipboard access.",
+  "permissionsOverviewManagedByBrowser": "Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review them or turn any of them off.",
   "@permissionsOverviewManagedByBrowser": {
     "description": "Permissions screen footer on the web."
   },
@@ -3539,12 +3549,12 @@
   "stepSubtitleAboutYou": "Just the basics so this document is uniquely yours. Have your ID handy? Autofill can fill these in from a photo of it.",
   "stepSubtitleWhenItKicksIn": "The conditions under which your directive becomes active. You can pick more than one.",
   "stepSubtitlePeopleITrust": "They speak for you if you can’t. You can name a primary, an alternate, and set limits on what they decide.",
-  "stepSubtitleGuardianNomination": "Rare, but worth planning for. A court appoints a guardian and must choose the person you nominate unless there’s good reason not to — and you decide whether a guardian could override this directive.",
+  "stepSubtitleGuardianNomination": "Rare, but worth planning for: who a court should appoint as your guardian, and whether a guardian could override this directive.",
   "stepSubtitleWhereIWantCare": "Facilities you prefer — and any you specifically want to avoid — plus room and environment preferences.",
   "stepSubtitleDiagnoses": "Help your care team see the whole picture in a crisis. Search by name — we attach the ICD-10 code your doctors use.",
-  "stepSubtitleMedications": "What you take now (for your care team) plus the medications you refuse, limit, or prefer. Providers must follow your refusals and limits, except in the narrow cases Act 194 allows.",
+  "stepSubtitleMedications": "What you take now (for your care team), plus the medications you refuse, limit, or prefer.",
   "stepSubtitleAllergies": "Drug allergies, sensitivities, past adverse reactions. This is the most-checked section by ER staff.",
-  "stepSubtitleProceduresResearch": "Three treatments under PA law need your explicit consent. Set each one — your agent can decide them only if you choose “My agent will decide”.",
+  "stepSubtitleProceduresResearch": "Under PA law, these three treatments need your specific instructions — set each one.",
   "stepSubtitleAnythingElse": "Free-form preferences not covered above. This is your voice — write it how you’d say it.",
   "stepSubtitleReviewAndSign": "One last look, then we’ll make your signing packet. Tap any section to edit.",
   "formTypeNameCombined": "Combined Declaration & Power of Attorney",

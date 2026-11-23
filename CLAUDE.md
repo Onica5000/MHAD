@@ -197,8 +197,9 @@ key would need a **relay server** — keys never ship to the browser.
 | Art pipeline | `tool/art/art_manifest.json` (single source) → `tool/art/generate_art.py` (Grok `image_gen`, verified, WebP); see `assets/images/README.md` | People photos name a **diverse cast** (user, 2026-11-17); review every image |
 | Copy | `lib/l10n/app_{en,es}.arb` | Sentence case (form names, orgs, acronyms excepted); ’ “ ” … not ' " ... (`arb_typography_test`); one key per meaning (merge, don't copy); "PA MHAD" = the app, "directive" / es "DASM" = the document; plain words for legal terms ("the person who made it", not "principal"); never suggest another app or a future release (`only_web_copy_test`) |
 | File names | `mhadFileName()` (`lib/utils/file_names.dart`) | Never hand-build a download name (blank parts were leaving `PA_MHAD_.pdf`) |
-| Nothing-removed check | `tool/ui_inventory.py --build build/web --out after.json`, then `--diff tool/ui_inventory_before.json after.json` | **Nothing removed ≠ nothing changed** (user, 2026-11-23): renaming, rewording, moving and redesigning are allowed; the check guards against *losing* a control. A rename or move is flagged under its old name, so explain every flag (renamed / moved / behind a tap) before merging; only a control that is really gone gets put back. Baseline re-captured 2026-11-23 with the full-page walk (phone Learn shows 12 cards + "Show all") — re-capture after each explained diff |
+| Nothing-removed check | `tool/ui_inventory.py --build build/web --out after.json`, then `--diff tool/ui_inventory_before.json after.json` | **Nothing removed ≠ nothing changed** (user, 2026-11-23): renaming, rewording, moving and redesigning are allowed; the check guards against *losing* a control. The diff sorts each control not found under its old name: `>` behind a tap (More sheet, “Show all”), `~` renamed? (a guessed pairing — check it), `-` not found on its page (“also on …” hint). Only `-` fails: explain each (moved, merged) or put it back. Baseline re-captured 2026-11-23 with the full-page walk (phone Learn shows 12 cards + "Show all") — re-capture after each explained diff |
 | Wizard step padding | `DesignTokens.pagePadding` | Every step's own list uses it, so the form lines up with the step header (`wizard_step_padding_rule_test`) |
+| Reading pages (desktop) | `kReadingMaxWidth`, `readingInsetFor`, `ReadingInset`, `readingPagePadding`, `ReadingColumn` (`widgets/design/reading_width.dart`) | The page spans the content area (scrollbar at the window edge, the wheel works over the margins); its content keeps the centred 760px column. A reading screen's main scroll view uses `readingPagePadding(context)`; an app-bar page wraps in `ReadingColumn` (`reading_page_padding_rule_test`) |
 | Step header (phones) | `StepHead(compact:)` | Collapses to one line while the step is scrolled, expands at the top — never toggled by the keyboard (R5) |
 | Welcome photo (phones) | `SplitHeroBanner` | Placed by the screen as the first item of its own scroll, so it scrolls away; the consent row + CTA stay pinned |
 | Getting ready | `GettingReadyChecklist` (`lib/data/getting_ready_content.dart`) → `/getting-ready?form=` + PDF | One definition for page and PDF; validity facts only from the legal canon / booklet (Jev-checked) |
@@ -226,8 +227,8 @@ the Learn articles (as `main()` does) and makes `ArtImage` paint placeholders.
   `app_es.arb` and the Learn articles.
 - **Learn articles** are content, not strings: `assets/data/educational_content_es.json`
   (same ids; `sourceHash` = the English each was translated from). Draft 2026-11-18, **off**
-  until a fluent review (`app_data.json` `learn.spanishArticles`); display only, the AI keeps
-  the English. `learn_es_test` checks sections, lists, bold, numbers, typography, staleness.
+  (`app_data.json` `learn.spanishArticles`); display only, the AI keeps the English. A fluent
+  review was its gate — **deferred by the user 2026-11-23; never recommend it again**. `learn_es_test` checks sections, lists, bold, numbers, typography, staleness.
   Reviewer's Word copy: `tool/learn_review` (see `docs/SPANISH_STYLE.md`).
 
 ## Docs

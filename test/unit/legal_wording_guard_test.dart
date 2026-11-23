@@ -42,7 +42,13 @@ const _wrong = <String, String>{
       'Superseded state-hospital guidance (now DHS bulletin OMHSAS-25-03).',
   r'automatically revokes any prior':
       '§ 5844: a newer directive prevails only where the two conflict.',
-  r'cónyuge de mi agente|iniciales a mano|tinta original|objeción simultánea|interés económico en su patrimonio':
+  // Found 2026-11-23: the Guardian step's help said the opposite of its own
+  // description and the booklet.
+  // (Extra conditions ARE guidance for the court — only the nomination binds.)
+  r'nomination is not binding|nomination is guidance|not a binding instruction':
+      '§ 5841 / the booklet: the court appoints your most recent nominee '
+          'except for good cause or disqualification — it is binding.',
+  r'cónyuge de mi agente|iniciales a mano|tinta original|objeción simultánea|interés económico en su patrimonio|propuesta no es obligatoria|no una instrucción obligatoria':
       'Spanish copies of the errors above.',
 };
 
