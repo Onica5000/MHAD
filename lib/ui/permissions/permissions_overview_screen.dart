@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mhad/data/app_data/app_data.dart' show appData;
 import 'package:mhad/ui/widgets/design/back_link.dart';
 import 'package:mhad/ui/widgets/design/page_hero.dart';
 import 'package:mhad/ui/theme/app_art.dart';
@@ -55,7 +56,9 @@ class PermissionsOverviewScreen extends StatelessWidget {
           const SizedBox(height: 20),
           _PermissionCard(
             icon: Icons.fingerprint,
-            title: context.l10n.permissionsOverviewBiometricsPasscode,
+            title: kIsWeb
+                ? context.l10n.permissionsOverviewBiometrics
+                : context.l10n.permissionsOverviewBiometricsPasscode,
             // Web: what PA MHAD does and doesn't do — never a "native app" or a
             // "later release" (only the web app exists; user, 2026-11-23).
             usedFor: kIsWeb
@@ -99,11 +102,15 @@ class PermissionsOverviewScreen extends StatelessWidget {
           _PermissionCard(
             icon: Icons.camera_alt_outlined,
             title: context.l10n.permissionsOverviewCamera,
+            // Copy-and-paste AI (what people see): PA MHAD never uses the
+            // camera — photos are attached in the person's own AI. If the
+            // hidden API path is shown again, Autofill has a "Take a photo"
+            // button, and the card says so (code review, 2026-11-23).
             usedFor: kIsWeb
-                ? context.l10n.permissionsOverviewCameraWebUsedFor
+                ? (appData.ai.apiModeVisible
+                    ? context.l10n.permissionsOverviewCameraApiUsedFor
+                    : context.l10n.permissionsOverviewCameraWebUsedFor)
                 : context.l10n.permissionsOverviewSnappingAPhotoOfYour,
-            // The web app never uses the camera: with the copy-and-paste AI,
-            // photos are attached in the person's own AI service.
             promises: kIsWeb ? const <String>[] : [
               context.l10n.permissionsOverviewPhotoIsSentToAi,
               context.l10n.permissionsOverviewPhotoIsDiscardedRightAfter,
@@ -111,9 +118,11 @@ class PermissionsOverviewScreen extends StatelessWidget {
               context.l10n.permissionsOverviewYouReviewEveryFieldBefore,
             ],
             statusLine: kIsWeb
-                ? context.l10n.permissionsOverviewNotUsed
+                ? (appData.ai.apiModeVisible
+                    ? context.l10n.permissionsOverviewCameraApiStatus
+                    : context.l10n.permissionsOverviewNotUsed)
                 : context.l10n.permissionsOverviewNotYetWiredFeatureIn,
-            statusOk: false,
+            statusOk: kIsWeb && appData.ai.apiModeVisible,
           ),
           const SizedBox(height: 12),
           _PermissionCard(
@@ -129,6 +138,8 @@ class PermissionsOverviewScreen extends StatelessWidget {
                     context.l10n.permissionsOverviewMicWebAsksFirst,
                     context.l10n.permissionsOverviewMicWebSpeechService,
                     context.l10n.permissionsOverviewMicWebNothingKept,
+                    if (appData.ai.apiModeVisible)
+                      context.l10n.permissionsOverviewMicApiNote,
                   ]
                 : [
                     context.l10n.permissionsOverviewAudioIsProcessedOnDevice,
@@ -159,6 +170,23 @@ class PermissionsOverviewScreen extends StatelessWidget {
                 : context.l10n.permissionsOverviewNotYetWiredFeatureIn,
             statusOk: false,
           ),
+          // "Paste the answer" reads the clipboard; Chrome / Edge ask first,
+          // Firefox / Safari confirm the paste (code review, 2026-11-23).
+          if (kIsWeb) ...[
+            const SizedBox(height: 12),
+            _PermissionCard(
+              icon: Icons.content_paste_outlined,
+              title: context.l10n.permissionsOverviewClipboard,
+              usedFor: context.l10n.permissionsOverviewClipboardWebUsedFor,
+              promises: [
+                context.l10n.permissionsOverviewClipboardOnlyOnTap,
+                context.l10n.permissionsOverviewClipboardCleared,
+                context.l10n.permissionsOverviewClipboardByHand,
+              ],
+              statusLine: context.l10n.permissionsOverviewClipboardStatus,
+              statusOk: true,
+            ),
+          ],
           const SizedBox(height: 20),
           InfoBanner(
             icon: Icons.settings_outlined,

@@ -3128,7 +3128,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewWebIntro =>
-      'PA MHAD asks your browser for one permission: the microphone, and only when you tap the microphone to dictate. Nothing is collected in the background.';
+      'PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate, and reading what you copied, when you tap “Paste the answer”. Nothing is collected in the background.';
 
   @override
   String get permissionsOverviewWhatThisAppMayAsk =>
@@ -3136,6 +3136,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewBiometricsPasscode => 'Biometrics / passcode';
+
+  @override
+  String get permissionsOverviewBiometrics => 'Biometrics';
 
   @override
   String get permissionsOverviewNotifications => 'Notifications';
@@ -3148,6 +3151,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewContacts => 'Contacts';
+
+  @override
+  String get permissionsOverviewClipboard => 'Clipboard';
+
+  @override
+  String get permissionsOverviewClipboardWebUsedFor =>
+      'Reading the answer you copied from your AI, when you tap “Paste the answer”.';
+
+  @override
+  String get permissionsOverviewClipboardOnlyOnTap =>
+      'Read only when you tap “Paste the answer” — never in the background';
+
+  @override
+  String get permissionsOverviewClipboardCleared =>
+      'Cleared after a paste, so the answer doesn’t linger';
+
+  @override
+  String get permissionsOverviewClipboardByHand =>
+      'Rather not allow it? Paste into the box by hand instead';
+
+  @override
+  String get permissionsOverviewClipboardStatus =>
+      'Used for “Paste the answer” — your browser may ask first';
 
   @override
   String get makeItFindableADirectiveOnlyHelpsIf =>
@@ -5015,7 +5041,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewManagedByBrowser =>
-      'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone.';
+      'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone or clipboard access.';
 
   @override
   String get permissionsOverviewNoAnalyticsNoTrackingPixels =>
@@ -5819,7 +5845,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feAiUnreachable =>
-      'Couldn’t reach the AI service. Check your internet connection. If you are using the web app, this provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.';
+      'Couldn’t reach the AI service. Check your internet connection. This provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.';
 
   @override
   String get feNoInternet =>
@@ -5831,7 +5857,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feBlocked =>
-      'Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, and if you are on the web app try Gemini or Claude, which work in the browser.';
+      'Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, or try Gemini or Claude, which work in the browser.';
 
   @override
   String get feRateLimited =>
@@ -5876,7 +5902,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewUnlockingEncryptedOnDeviceStorage =>
-      'Unlocking encrypted on-device storage (native app only; not used by the web app).';
+      'Unlocking encrypted storage on this device.';
 
   @override
   String get permissionsOverviewUsedOnlyToVerifyYour =>
@@ -5903,7 +5929,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewBiometricsWebUsedFor =>
-      'PA MHAD never asks for your fingerprint or face.';
+      'PA MHAD never asks for your fingerprint or face. The passphrase that can lock your saved progress is separate: it’s used only in your browser and never stored.';
 
   @override
   String get permissionsOverviewNotificationsWebUsedFor =>
@@ -5914,8 +5940,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'PA MHAD doesn’t use your camera. To fill in from a photo, attach it in your own AI on the Autofill page — on a phone, your AI’s app can take the photo.';
 
   @override
+  String get permissionsOverviewCameraApiUsedFor =>
+      'Taking a photo of a document for Autofill (the “Take a photo” button).';
+
+  @override
+  String get permissionsOverviewCameraApiStatus =>
+      'Used for Autofill photos — your browser asks first';
+
+  @override
   String get permissionsOverviewContactsWebUsedFor =>
-      'PA MHAD never reads your address book — you type each person’s details.';
+      'PA MHAD never reads your address book. You enter each person’s details, or Autofill fills them from a document you attach in your own AI.';
 
   @override
   String get permissionsOverviewRemindingYouAboutWitnessSigning =>
@@ -5939,7 +5973,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewSnappingAPhotoOfYour =>
-      'Snapping a photo of your ID, medication labels, or condition lists for AI-assisted field extraction. Coming in a later release.';
+      'Snapping a photo of your ID, medication labels, or condition lists for Autofill.';
 
   @override
   String get permissionsOverviewPhotoIsSentToAi =>
@@ -5958,12 +5992,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'You review every field before it’s used';
 
   @override
-  String get permissionsOverviewNotYetWiredFeatureIn =>
-      'Not yet wired — feature in a future release';
+  String get permissionsOverviewNotYetWiredFeatureIn => 'Not available';
 
   @override
   String get permissionsOverviewSpeakingLongFormAnswersE =>
-      'Speaking long-form answers (e.g. “anything else”) instead of typing. Coming in a later release.';
+      'Speaking long-form answers (e.g. “anything else”) instead of typing.';
 
   @override
   String get permissionsOverviewMicWebUsedFor =>
@@ -5980,6 +6013,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get permissionsOverviewMicWebNothingKept =>
       'PA MHAD keeps no audio — you review the text in the field';
+
+  @override
+  String get permissionsOverviewMicApiNote =>
+      'With your own AI key set up, a recording can also be sent to that AI service to transcribe';
 
   @override
   String get permissionsOverviewMicWebStatus =>
@@ -6003,7 +6040,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewPickingAnAgentOrWitness =>
-      'Picking an agent or witness from your address book instead of typing their details. Coming in a later release.';
+      'Picking an agent or witness from your address book instead of typing their details.';
 
   @override
   String get permissionsOverviewWeNeverUploadYourContacts =>
@@ -6245,6 +6282,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get educationNoResultsFound => 'No results found.';
+
+  @override
+  String learnShowAllCards(int count) {
+    return 'Show all ($count)';
+  }
 
   @override
   String educationNoResultsFor(String query) {
@@ -7153,7 +7195,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String llmNetworkError(String provider, String detail) {
-    return 'Couldn’t reach $provider ($detail). Check your internet connection. If you are on the web app, this provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.';
+    return 'Couldn’t reach $provider ($detail). Check your internet connection. This provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.';
   }
 
   @override
@@ -7285,12 +7327,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsThemeDark => 'Dark';
-
-  @override
-  String get settingsStatusWebTab => '● KEPT IN THIS TAB';
-
-  @override
-  String get settingsStatusWebLocked => '● LOCKED COPY ON THIS DEVICE';
 
   @override
   String settingsStatusNative(String mode, String auth) {

@@ -5417,7 +5417,7 @@ abstract class AppLocalizations {
   /// Permissions screen intro on the web (replaces the native intro).
   ///
   /// In en, this message translates to:
-  /// **'PA MHAD asks your browser for one permission: the microphone, and only when you tap the microphone to dictate. Nothing is collected in the background.'**
+  /// **'PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate, and reading what you copied, when you tap “Paste the answer”. Nothing is collected in the background.'**
   String get permissionsOverviewWebIntro;
 
   /// No description provided for @permissionsOverviewWhatThisAppMayAsk.
@@ -5431,6 +5431,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Biometrics / passcode'**
   String get permissionsOverviewBiometricsPasscode;
+
+  /// Permissions page, the biometrics card's title on the web (no passcode there — the progress passphrase is separate).
+  ///
+  /// In en, this message translates to:
+  /// **'Biometrics'**
+  String get permissionsOverviewBiometrics;
 
   /// No description provided for @permissionsOverviewNotifications.
   ///
@@ -5455,6 +5461,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contacts'**
   String get permissionsOverviewContacts;
+
+  /// Permissions page, Clipboard card title (web).
+  ///
+  /// In en, this message translates to:
+  /// **'Clipboard'**
+  String get permissionsOverviewClipboard;
+
+  /// Permissions page, Clipboard card: what it is used for.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the answer you copied from your AI, when you tap “Paste the answer”.'**
+  String get permissionsOverviewClipboardWebUsedFor;
+
+  /// Permissions page, Clipboard card promise.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only when you tap “Paste the answer” — never in the background'**
+  String get permissionsOverviewClipboardOnlyOnTap;
+
+  /// Permissions page, Clipboard card promise (the handoff panel clears the clipboard after a paste).
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared after a paste, so the answer doesn’t linger'**
+  String get permissionsOverviewClipboardCleared;
+
+  /// Permissions page, Clipboard card promise.
+  ///
+  /// In en, this message translates to:
+  /// **'Rather not allow it? Paste into the box by hand instead'**
+  String get permissionsOverviewClipboardByHand;
+
+  /// Permissions page, Clipboard card status.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for “Paste the answer” — your browser may ask first'**
+  String get permissionsOverviewClipboardStatus;
 
   /// No description provided for @makeItFindableADirectiveOnlyHelpsIf.
   ///
@@ -8639,7 +8681,7 @@ abstract class AppLocalizations {
   /// Permissions screen footer on the web.
   ///
   /// In en, this message translates to:
-  /// **'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone.'**
+  /// **'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone or clipboard access.'**
   String get permissionsOverviewManagedByBrowser;
 
   /// No description provided for @permissionsOverviewNoAnalyticsNoTrackingPixels.
@@ -9826,7 +9868,7 @@ abstract class AppLocalizations {
   /// No description provided for @feAiUnreachable.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t reach the AI service. Check your internet connection. If you are using the web app, this provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.'**
+  /// **'Couldn’t reach the AI service. Check your internet connection. This provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.'**
   String get feAiUnreachable;
 
   /// No description provided for @feNoInternet.
@@ -9844,7 +9886,7 @@ abstract class AppLocalizations {
   /// No description provided for @feBlocked.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, and if you are on the web app try Gemini or Claude, which work in the browser.'**
+  /// **'Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, or try Gemini or Claude, which work in the browser.'**
   String get feBlocked;
 
   /// No description provided for @feRateLimited.
@@ -9910,7 +9952,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionsOverviewUnlockingEncryptedOnDeviceStorage.
   ///
   /// In en, this message translates to:
-  /// **'Unlocking encrypted on-device storage (native app only; not used by the web app).'**
+  /// **'Unlocking encrypted storage on this device.'**
   String get permissionsOverviewUnlockingEncryptedOnDeviceStorage;
 
   /// No description provided for @permissionsOverviewUsedOnlyToVerifyYour.
@@ -9952,7 +9994,7 @@ abstract class AppLocalizations {
   /// Permissions page, Biometrics card.
   ///
   /// In en, this message translates to:
-  /// **'PA MHAD never asks for your fingerprint or face.'**
+  /// **'PA MHAD never asks for your fingerprint or face. The passphrase that can lock your saved progress is separate: it’s used only in your browser and never stored.'**
   String get permissionsOverviewBiometricsWebUsedFor;
 
   /// Permissions page, Notifications card (the calendar file is the renewal reminder on Download & print).
@@ -9967,10 +10009,22 @@ abstract class AppLocalizations {
   /// **'PA MHAD doesn’t use your camera. To fill in from a photo, attach it in your own AI on the Autofill page — on a phone, your AI’s app can take the photo.'**
   String get permissionsOverviewCameraWebUsedFor;
 
+  /// Permissions page, Camera card when the AI-key path is shown (it has a camera button).
+  ///
+  /// In en, this message translates to:
+  /// **'Taking a photo of a document for Autofill (the “Take a photo” button).'**
+  String get permissionsOverviewCameraApiUsedFor;
+
+  /// Permissions page, Camera status when the AI-key path is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for Autofill photos — your browser asks first'**
+  String get permissionsOverviewCameraApiStatus;
+
   /// Permissions page, Contacts card.
   ///
   /// In en, this message translates to:
-  /// **'PA MHAD never reads your address book — you type each person’s details.'**
+  /// **'PA MHAD never reads your address book. You enter each person’s details, or Autofill fills them from a document you attach in your own AI.'**
   String get permissionsOverviewContactsWebUsedFor;
 
   /// No description provided for @permissionsOverviewRemindingYouAboutWitnessSigning.
@@ -10006,7 +10060,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionsOverviewSnappingAPhotoOfYour.
   ///
   /// In en, this message translates to:
-  /// **'Snapping a photo of your ID, medication labels, or condition lists for AI-assisted field extraction. Coming in a later release.'**
+  /// **'Snapping a photo of your ID, medication labels, or condition lists for Autofill.'**
   String get permissionsOverviewSnappingAPhotoOfYour;
 
   /// No description provided for @permissionsOverviewPhotoIsSentToAi.
@@ -10036,13 +10090,13 @@ abstract class AppLocalizations {
   /// No description provided for @permissionsOverviewNotYetWiredFeatureIn.
   ///
   /// In en, this message translates to:
-  /// **'Not yet wired — feature in a future release'**
+  /// **'Not available'**
   String get permissionsOverviewNotYetWiredFeatureIn;
 
   /// No description provided for @permissionsOverviewSpeakingLongFormAnswersE.
   ///
   /// In en, this message translates to:
-  /// **'Speaking long-form answers (e.g. “anything else”) instead of typing. Coming in a later release.'**
+  /// **'Speaking long-form answers (e.g. “anything else”) instead of typing.'**
   String get permissionsOverviewSpeakingLongFormAnswersE;
 
   /// Microphone card 'used for' on the web.
@@ -10068,6 +10122,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PA MHAD keeps no audio — you review the text in the field'**
   String get permissionsOverviewMicWebNothingKept;
+
+  /// Permissions page, Microphone card, only when the AI-key path is shown (it can record for transcription).
+  ///
+  /// In en, this message translates to:
+  /// **'With your own AI key set up, a recording can also be sent to that AI service to transcribe'**
+  String get permissionsOverviewMicApiNote;
 
   /// No description provided for @permissionsOverviewMicWebStatus.
   ///
@@ -10102,7 +10162,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionsOverviewPickingAnAgentOrWitness.
   ///
   /// In en, this message translates to:
-  /// **'Picking an agent or witness from your address book instead of typing their details. Coming in a later release.'**
+  /// **'Picking an agent or witness from your address book instead of typing their details.'**
   String get permissionsOverviewPickingAnAgentOrWitness;
 
   /// No description provided for @permissionsOverviewWeNeverUploadYourContacts.
@@ -10494,6 +10554,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No results found.'**
   String get educationNoResultsFound;
+
+  /// Learn, phones: under the first dozen cards, shows the rest (one column of all cards put the topic index ~20,000px down).
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String learnShowAllCards(int count);
 
   /// No description provided for @educationNoResultsFor.
   ///
@@ -11854,7 +11920,7 @@ abstract class AppLocalizations {
   /// No description provided for @llmNetworkError.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t reach {provider} ({detail}). Check your internet connection. If you are on the web app, this provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.'**
+  /// **'Couldn’t reach {provider} ({detail}). Check your internet connection. This provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.'**
   String llmNetworkError(String provider, String detail);
 
   /// No description provided for @llmKeyRejected.
@@ -12090,18 +12156,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get settingsThemeDark;
-
-  /// Settings header status on the web when no locked copy is kept.
-  ///
-  /// In en, this message translates to:
-  /// **'● KEPT IN THIS TAB'**
-  String get settingsStatusWebTab;
-
-  /// Settings header status on the web when the person keeps a passphrase-locked progress copy.
-  ///
-  /// In en, this message translates to:
-  /// **'● LOCKED COPY ON THIS DEVICE'**
-  String get settingsStatusWebLocked;
 
   /// No description provided for @settingsStatusNative.
   ///

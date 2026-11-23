@@ -432,7 +432,8 @@ class _ProfileChip extends ConsumerWidget {
     if (kIsWeb) {
       final locked = ref.watch(progressAutosaveProvider.select((s) => s.mode)) ==
           ProgressMode.locked;
-      return locked ? l.settingsStatusWebLocked : l.settingsStatusWebTab;
+      // The wizard's own words (one key per meaning), as a status line.
+      return '● ${(locked ? l.wizardKeptLocked : l.wizardKeptInThisTab).toUpperCase()}';
     }
     // Native (deferred): public/private mode + auth method.
     final modeWord = mode.isPrivate

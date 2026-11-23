@@ -106,10 +106,11 @@ def pass_gates(page) -> None:
 def collect_route(page) -> list[str]:
     seen: set[str] = set()
     stale = 0
-    # Up to 30 wheel steps; stop after 4 in a row add nothing. (2 was too
-    # few: a photo header or a long pull-quote is a stretch with no
-    # controls, and the walk quit before the end of the page.)
-    for _ in range(30):
+    # Wheel down until 4 steps in a row add nothing (2 was too few: a photo
+    # header or a long pull-quote is a stretch with no controls). 400 steps
+    # is only a backstop — 30 stopped ~19,500px into a long page and the
+    # baseline missed its last controls (code review, 2026-11-23).
+    for _ in range(400):
         found = set(page.evaluate(COLLECT_JS, list(ROLES)))
         new = found - seen
         seen |= found

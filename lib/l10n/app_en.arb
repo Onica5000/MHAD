@@ -1397,16 +1397,44 @@
   "crisisPlanDonTDoThese": "Don’t do these",
   "crisisPlanTypeAShortNote": "Type a short note",
   "permissionsOverviewPaMhadRequestsSystemPermissions": "PA MHAD requests system permissions only for features you actively use. Nothing is collected in the background. Each section below explains exactly what a permission unlocks, what the app does with the result, and what it never does.",
-  "permissionsOverviewWebIntro": "PA MHAD asks your browser for one permission: the microphone, and only when you tap the microphone to dictate. Nothing is collected in the background.",
+  "permissionsOverviewWebIntro": "PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate, and reading what you copied, when you tap “Paste the answer”. Nothing is collected in the background.",
   "@permissionsOverviewWebIntro": {
     "description": "Permissions screen intro on the web (replaces the native intro)."
   },
   "permissionsOverviewWhatThisAppMayAsk": "What this app may ask for",
   "permissionsOverviewBiometricsPasscode": "Biometrics / passcode",
+  "permissionsOverviewBiometrics": "Biometrics",
+  "@permissionsOverviewBiometrics": {
+    "description": "Permissions page, the biometrics card's title on the web (no passcode there — the progress passphrase is separate)."
+  },
   "permissionsOverviewNotifications": "Notifications",
   "permissionsOverviewCamera": "Camera",
   "permissionsOverviewMicrophone": "Microphone",
   "permissionsOverviewContacts": "Contacts",
+  "permissionsOverviewClipboard": "Clipboard",
+  "@permissionsOverviewClipboard": {
+    "description": "Permissions page, Clipboard card title (web)."
+  },
+  "permissionsOverviewClipboardWebUsedFor": "Reading the answer you copied from your AI, when you tap “Paste the answer”.",
+  "@permissionsOverviewClipboardWebUsedFor": {
+    "description": "Permissions page, Clipboard card: what it is used for."
+  },
+  "permissionsOverviewClipboardOnlyOnTap": "Read only when you tap “Paste the answer” — never in the background",
+  "@permissionsOverviewClipboardOnlyOnTap": {
+    "description": "Permissions page, Clipboard card promise."
+  },
+  "permissionsOverviewClipboardCleared": "Cleared after a paste, so the answer doesn’t linger",
+  "@permissionsOverviewClipboardCleared": {
+    "description": "Permissions page, Clipboard card promise (the handoff panel clears the clipboard after a paste)."
+  },
+  "permissionsOverviewClipboardByHand": "Rather not allow it? Paste into the box by hand instead",
+  "@permissionsOverviewClipboardByHand": {
+    "description": "Permissions page, Clipboard card promise."
+  },
+  "permissionsOverviewClipboardStatus": "Used for “Paste the answer” — your browser may ask first",
+  "@permissionsOverviewClipboardStatus": {
+    "description": "Permissions page, Clipboard card status."
+  },
   "makeItFindableADirectiveOnlyHelpsIf": "A directive only helps if the people treating you can find it when you cannot speak for yourself. Take a few minutes now to put copies where they will be looked for.",
   "makeItFindableThisIsGeneralInformationAbout": "This is general information about keeping your directive accessible, not legal advice.",
   "makeItFindableCrisisReadiness": "Crisis readiness",
@@ -1991,7 +2019,7 @@
   "crisisPlanHeadsUpThisSectionIs": "Heads up: this section is yours alone — it isn’t required by PA Act 194, but in practice it’s the part agents and ER staff read first.",
   "permissionsOverviewOnlyWhatWeNeed": "Only what we need.",
   "permissionsOverviewPermissionsAreManagedByYour": "Permissions are managed by your device, not by this app. Open your device’s Settings → PA MHAD to grant, revoke, or review any of the above at any time.",
-  "permissionsOverviewManagedByBrowser": "Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone.",
+  "permissionsOverviewManagedByBrowser": "Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone or clipboard access.",
   "@permissionsOverviewManagedByBrowser": {
     "description": "Permissions screen footer on the web."
   },
@@ -2564,10 +2592,10 @@
       "macShortcut": {"type": "String"}
     }
   },
-  "feAiUnreachable": "Couldn’t reach the AI service. Check your internet connection. If you are using the web app, this provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.",
+  "feAiUnreachable": "Couldn’t reach the AI service. Check your internet connection. This provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.",
   "feNoInternet": "No internet connection. Please check your network and try again.",
   "feTimeout": "The request timed out. Please check your connection and try again.",
-  "feBlocked": "Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, and if you are on the web app try Gemini or Claude, which work in the browser.",
+  "feBlocked": "Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, or try Gemini or Claude, which work in the browser.",
   "feRateLimited": "Too many requests. Please wait a moment and try again.",
   "feKeyRejected": "Your API key was rejected. Open AI setup and check the key is correct, still active, and belongs to the selected provider.",
   "feModelUnavailable": "The selected AI model isn’t available — it may have been retired. Pick a different model in AI setup.",
@@ -2588,7 +2616,7 @@
       "error": {"type": "String"}
     }
   },
-  "permissionsOverviewUnlockingEncryptedOnDeviceStorage": "Unlocking encrypted on-device storage (native app only; not used by the web app).",
+  "permissionsOverviewUnlockingEncryptedOnDeviceStorage": "Unlocking encrypted storage on this device.",
   "permissionsOverviewUsedOnlyToVerifyYour": "Used only to verify your identity on unlock",
   "permissionsOverviewBiometricDataNeverLeavesThe": "Biometric data never leaves the OS keystore",
   "permissionsOverviewNoBiometricDataIsSent": "No biometric data is sent to any server",
@@ -2598,7 +2626,7 @@
   "@permissionsOverviewNotUsed": {
     "description": "Permissions page: status of a permission PA MHAD never asks for (biometrics, notifications, camera, contacts)."
   },
-  "permissionsOverviewBiometricsWebUsedFor": "PA MHAD never asks for your fingerprint or face.",
+  "permissionsOverviewBiometricsWebUsedFor": "PA MHAD never asks for your fingerprint or face. The passphrase that can lock your saved progress is separate: it’s used only in your browser and never stored.",
   "@permissionsOverviewBiometricsWebUsedFor": {
     "description": "Permissions page, Biometrics card."
   },
@@ -2610,7 +2638,15 @@
   "@permissionsOverviewCameraWebUsedFor": {
     "description": "Permissions page, Camera card (copy-and-paste AI: photos go to the person's own AI)."
   },
-  "permissionsOverviewContactsWebUsedFor": "PA MHAD never reads your address book — you type each person’s details.",
+  "permissionsOverviewCameraApiUsedFor": "Taking a photo of a document for Autofill (the “Take a photo” button).",
+  "@permissionsOverviewCameraApiUsedFor": {
+    "description": "Permissions page, Camera card when the AI-key path is shown (it has a camera button)."
+  },
+  "permissionsOverviewCameraApiStatus": "Used for Autofill photos — your browser asks first",
+  "@permissionsOverviewCameraApiStatus": {
+    "description": "Permissions page, Camera status when the AI-key path is shown."
+  },
+  "permissionsOverviewContactsWebUsedFor": "PA MHAD never reads your address book. You enter each person’s details, or Autofill fills them from a document you attach in your own AI.",
   "@permissionsOverviewContactsWebUsedFor": {
     "description": "Permissions page, Contacts card."
   },
@@ -2619,13 +2655,13 @@
   "permissionsOverviewNotificationsAreScheduledLocallyOn": "Notifications are scheduled locally on this device",
   "permissionsOverviewNoContentPiiDirectiveText": "No content (PII, directive text) is in any notification body",
   "permissionsOverviewDisablePerCategoryInDevice": "Disable per-category in device Settings → Notifications",
-  "permissionsOverviewSnappingAPhotoOfYour": "Snapping a photo of your ID, medication labels, or condition lists for AI-assisted field extraction. Coming in a later release.",
+  "permissionsOverviewSnappingAPhotoOfYour": "Snapping a photo of your ID, medication labels, or condition lists for Autofill.",
   "permissionsOverviewPhotoIsSentToAi": "Photo is sent to AI only to read it",
   "permissionsOverviewPhotoIsDiscardedRightAfter": "Photo is discarded right after extraction",
   "permissionsOverviewNothingIsSavedToYour": "Nothing is saved to your device’s photo library by default",
   "permissionsOverviewYouReviewEveryFieldBefore": "You review every field before it’s used",
-  "permissionsOverviewNotYetWiredFeatureIn": "Not yet wired — feature in a future release",
-  "permissionsOverviewSpeakingLongFormAnswersE": "Speaking long-form answers (e.g. “anything else”) instead of typing. Coming in a later release.",
+  "permissionsOverviewNotYetWiredFeatureIn": "Not available",
+  "permissionsOverviewSpeakingLongFormAnswersE": "Speaking long-form answers (e.g. “anything else”) instead of typing.",
   "permissionsOverviewMicWebUsedFor": "Dictating an answer instead of typing it (the microphone button by a field).",
   "@permissionsOverviewMicWebUsedFor": {
     "description": "Microphone card 'used for' on the web."
@@ -2633,12 +2669,16 @@
   "permissionsOverviewMicWebAsksFirst": "Your browser asks before the microphone is used",
   "permissionsOverviewMicWebSpeechService": "Your browser’s speech service turns speech into text (Chrome sends the audio to Google, Edge to Microsoft)",
   "permissionsOverviewMicWebNothingKept": "PA MHAD keeps no audio — you review the text in the field",
+  "permissionsOverviewMicApiNote": "With your own AI key set up, a recording can also be sent to that AI service to transcribe",
+  "@permissionsOverviewMicApiNote": {
+    "description": "Permissions page, Microphone card, only when the AI-key path is shown (it can record for transcription)."
+  },
   "permissionsOverviewMicWebStatus": "Used for dictation — your browser asks first",
   "permissionsOverviewAudioIsProcessedOnDevice": "Audio is processed on-device when possible",
   "permissionsOverviewIfSentToAiFor": "If sent to AI for transcription, it isn’t stored",
   "permissionsOverviewTranscriptStaysInYourSession": "Transcript stays in your session — never uploaded",
   "permissionsOverviewToggleOffAtAnyTime": "Toggle off at any time in Settings",
-  "permissionsOverviewPickingAnAgentOrWitness": "Picking an agent or witness from your address book instead of typing their details. Coming in a later release.",
+  "permissionsOverviewPickingAnAgentOrWitness": "Picking an agent or witness from your address book instead of typing their details.",
   "permissionsOverviewWeNeverUploadYourContacts": "We never upload your contacts",
   "permissionsOverviewSearchRunsLocallyOnThis": "Search runs locally on this device",
   "permissionsOverviewOnlyTheContactYouPick": "Only the contact you pick is brought into the directive",
@@ -2738,6 +2778,15 @@
   },
   "homeHeroYourMhad": "Your directive",
   "educationNoResultsFound": "No results found.",
+  "learnShowAllCards": "Show all ({count})",
+  "@learnShowAllCards": {
+    "description": "Learn, phones: under the first dozen cards, shows the rest (one column of all cards put the topic index ~20,000px down).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "educationNoResultsFor": "No results for “{query}”",
   "@educationNoResultsFor": {
     "placeholders": {
@@ -3606,7 +3655,7 @@
       "model": {"type": "String"}
     }
   },
-  "llmNetworkError": "Couldn’t reach {provider} ({detail}). Check your internet connection. If you are on the web app, this provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.",
+  "llmNetworkError": "Couldn’t reach {provider} ({detail}). Check your internet connection. This provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.",
   "@llmNetworkError": {
     "placeholders": {
       "provider": {"type": "String"},
@@ -3669,14 +3718,6 @@
   "settingsThemeAuto": "Auto",
   "settingsThemeLight": "Light",
   "settingsThemeDark": "Dark",
-  "settingsStatusWebTab": "● KEPT IN THIS TAB",
-  "@settingsStatusWebTab": {
-    "description": "Settings header status on the web when no locked copy is kept."
-  },
-  "settingsStatusWebLocked": "● LOCKED COPY ON THIS DEVICE",
-  "@settingsStatusWebLocked": {
-    "description": "Settings header status on the web when the person keeps a passphrase-locked progress copy."
-  },
   "settingsStatusNative": "● {mode} MODE · {auth}",
   "@settingsStatusNative": {
     "placeholders": {

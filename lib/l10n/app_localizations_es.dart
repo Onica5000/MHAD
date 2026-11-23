@@ -3191,7 +3191,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewWebIntro =>
-      'PA MHAD le pide a su navegador un solo permiso: el micrófono, y solo cuando usted toca el micrófono para dictar. No se recopila nada en segundo plano.';
+      'PA MHAD le pide a su navegador dos permisos, y solo cuando los usa: el micrófono, cuando lo toca para dictar, y leer lo que copió, cuando toca “Pegar la respuesta”. No se recopila nada en segundo plano.';
 
   @override
   String get permissionsOverviewWhatThisAppMayAsk =>
@@ -3200,6 +3200,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permissionsOverviewBiometricsPasscode =>
       'Biometría / código de acceso';
+
+  @override
+  String get permissionsOverviewBiometrics => 'Biometría';
 
   @override
   String get permissionsOverviewNotifications => 'Notificaciones';
@@ -3212,6 +3215,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewContacts => 'Contactos';
+
+  @override
+  String get permissionsOverviewClipboard => 'Portapapeles';
+
+  @override
+  String get permissionsOverviewClipboardWebUsedFor =>
+      'Leer la respuesta que copió de su IA, cuando toca “Pegar la respuesta”.';
+
+  @override
+  String get permissionsOverviewClipboardOnlyOnTap =>
+      'Solo se lee cuando toca “Pegar la respuesta”; nunca en segundo plano';
+
+  @override
+  String get permissionsOverviewClipboardCleared =>
+      'Se borra después de pegar, para que la respuesta no quede ahí';
+
+  @override
+  String get permissionsOverviewClipboardByHand =>
+      '¿Prefiere no permitirlo? Péguela a mano en el cuadro';
+
+  @override
+  String get permissionsOverviewClipboardStatus =>
+      'Se usa para “Pegar la respuesta”; su navegador puede preguntar antes';
 
   @override
   String get makeItFindableADirectiveOnlyHelpsIf =>
@@ -5115,7 +5141,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewManagedByBrowser =>
-      'Los permisos los administra su navegador, no esta aplicación. Use la configuración del sitio junto a la barra de direcciones para revisar o desactivar el micrófono.';
+      'Los permisos los administra su navegador, no esta aplicación. Use la configuración del sitio junto a la barra de direcciones para revisar o desactivar el micrófono o el acceso al portapapeles.';
 
   @override
   String get permissionsOverviewNoAnalyticsNoTrackingPixels =>
@@ -5930,7 +5956,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get feAiUnreachable =>
-      'No se pudo conectar con el servicio de IA. Revise su conexión a internet. Si usa la aplicación web, es posible que la política de seguridad de su navegador también bloquee a este proveedor; Gemini y Claude funcionan en el navegador.';
+      'No se pudo conectar con el servicio de IA. Revise su conexión a internet. Es posible que la política de seguridad de su navegador también bloquee a este proveedor; Gemini y Claude funcionan en el navegador.';
 
   @override
   String get feNoInternet =>
@@ -5942,7 +5968,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get feBlocked =>
-      'No se pudo conectar con el servicio de IA: la solicitud se bloqueó o la conexión falló. Revise su conexión a internet y, si usa la aplicación web, pruebe Gemini o Claude, que funcionan en el navegador.';
+      'No se pudo conectar con el servicio de IA: la solicitud se bloqueó o la conexión falló. Revise su conexión a internet o pruebe Gemini o Claude, que funcionan en el navegador.';
 
   @override
   String get feRateLimited =>
@@ -5987,7 +6013,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewUnlockingEncryptedOnDeviceStorage =>
-      'Desbloquear el almacenamiento cifrado en el dispositivo (solo en la aplicación nativa; la aplicación web no lo usa).';
+      'Desbloquear el almacenamiento cifrado en este dispositivo.';
 
   @override
   String get permissionsOverviewUsedOnlyToVerifyYour =>
@@ -6014,7 +6040,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewBiometricsWebUsedFor =>
-      'PA MHAD nunca pide su huella ni su rostro.';
+      'PA MHAD nunca pide su huella ni su rostro. La frase de acceso que puede proteger su progreso guardado es aparte: solo se usa en su navegador y nunca se guarda.';
 
   @override
   String get permissionsOverviewNotificationsWebUsedFor =>
@@ -6025,8 +6051,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'PA MHAD no usa su cámara. Para completar datos a partir de una foto, adjúntela en su propia IA desde la página Autocompletar; en un teléfono, la aplicación de su IA puede tomar la foto.';
 
   @override
+  String get permissionsOverviewCameraApiUsedFor =>
+      'Tomar una foto de un documento para Autocompletar (el botón “Tomar una foto”).';
+
+  @override
+  String get permissionsOverviewCameraApiStatus =>
+      'Se usa para fotos de Autocompletar; su navegador pregunta antes';
+
+  @override
   String get permissionsOverviewContactsWebUsedFor =>
-      'PA MHAD nunca lee su libreta de direcciones; usted escribe los datos de cada persona.';
+      'PA MHAD nunca lee su libreta de direcciones. Usted escribe los datos de cada persona, o Autocompletar los completa a partir de un documento que adjunta en su propia IA.';
 
   @override
   String get permissionsOverviewRemindingYouAboutWitnessSigning =>
@@ -6050,7 +6084,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewSnappingAPhotoOfYour =>
-      'Tomar una foto de su identificación, etiquetas de medicamentos o listas de afecciones para extraer campos con ayuda de la IA. Disponible en una versión futura.';
+      'Tomar una foto de su identificación, etiquetas de medicamentos o listas de afecciones para Autocompletar.';
 
   @override
   String get permissionsOverviewPhotoIsSentToAi =>
@@ -6069,12 +6103,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usted revisa cada campo antes de que se use';
 
   @override
-  String get permissionsOverviewNotYetWiredFeatureIn =>
-      'Aún no conectado: función de una versión futura';
+  String get permissionsOverviewNotYetWiredFeatureIn => 'No disponible';
 
   @override
   String get permissionsOverviewSpeakingLongFormAnswersE =>
-      'Dictar respuestas largas (por ejemplo, “algo más”) en lugar de escribirlas. Disponible en una versión futura.';
+      'Dictar respuestas largas (por ejemplo, “algo más”) en lugar de escribirlas.';
 
   @override
   String get permissionsOverviewMicWebUsedFor =>
@@ -6091,6 +6124,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permissionsOverviewMicWebNothingKept =>
       'PA MHAD no guarda el audio; usted revisa el texto en el campo';
+
+  @override
+  String get permissionsOverviewMicApiNote =>
+      'Con su propia clave de IA configurada, una grabación también puede enviarse a ese servicio de IA para transcribirla';
 
   @override
   String get permissionsOverviewMicWebStatus =>
@@ -6114,7 +6151,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewPickingAnAgentOrWitness =>
-      'Elegir un agente o testigo de su libreta de direcciones en lugar de escribir sus datos. Disponible en una versión futura.';
+      'Elegir un agente o testigo de su libreta de direcciones en lugar de escribir sus datos.';
 
   @override
   String get permissionsOverviewWeNeverUploadYourContacts =>
@@ -6361,6 +6398,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get educationNoResultsFound => 'No se encontraron resultados.';
+
+  @override
+  String learnShowAllCards(int count) {
+    return 'Mostrar todas ($count)';
+  }
 
   @override
   String educationNoResultsFor(String query) {
@@ -7279,7 +7321,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String llmNetworkError(String provider, String detail) {
-    return 'No se pudo conectar con $provider ($detail). Revise su conexión a internet. Si usa la aplicación web, es posible que la política CORS de su navegador también bloquee a este proveedor; Gemini y Claude funcionan en el navegador.';
+    return 'No se pudo conectar con $provider ($detail). Revise su conexión a internet. Es posible que la política CORS de su navegador también bloquee a este proveedor; Gemini y Claude funcionan en el navegador.';
   }
 
   @override
@@ -7413,12 +7455,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsThemeDark => 'Oscuro';
-
-  @override
-  String get settingsStatusWebTab => '● SE CONSERVA EN ESTA PESTAÑA';
-
-  @override
-  String get settingsStatusWebLocked => '● COPIA BLOQUEADA EN ESTE DISPOSITIVO';
 
   @override
   String settingsStatusNative(String mode, String auth) {
