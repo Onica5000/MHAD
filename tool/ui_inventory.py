@@ -2,6 +2,11 @@
 """Inventory every interactive control on every route, to prove a redesign
 removed nothing.
 
+"Nothing removed" is NOT "nothing changed" (user, 2026-11-23): renaming,
+rewording, moving or redesigning a control is expected and allowed. This
+only guards against LOSING one — a button, link or field that is gone with
+nothing doing its job.
+
 Loads the app (the live site or a local release build) in headless Chromium,
 turns on Flutter's accessibility tree, walks the disclaimer + intro gates,
 creates a directive ("Start now"), then visits each route by changing the URL
@@ -14,8 +19,11 @@ Usage:
   python tool/ui_inventory.py --build build/web --out after.json
   python tool/ui_inventory.py --diff before.json after.json
 
-The diff lists controls present before but missing after, per viewport and
-route. Each one must be explained (moved, renamed, merged) before shipping.
+The diff lists controls present before that it can't find under the same
+name after, per viewport and route. A rename or move shows up here under its
+old name, so a flag is not a removal by itself: each one gets an explanation
+(renamed, moved, merged, behind a tap) — and only a control that is really
+gone, with nothing doing its job, has to be put back.
 Needs Python Playwright + Chromium (installed on this machine; see
 notes/AI_Tools_Reference.md).
 """
@@ -253,7 +261,10 @@ def diff(before_path: str, after_path: str) -> int:
                 if new.get("unnamed_buttons", 0) > rec.get("unnamed_buttons", 0):
                     print(f"[{vp}] {route}  unnamed buttons: "
                           f"{rec.get('unnamed_buttons')} -> {new.get('unnamed_buttons')}")
-    print(f"\n{missing_total} controls present before are missing after.")
+    print(f"\n{missing_total} controls from before aren't found under the same name "
+          "now. Explain each (renamed, moved, merged, behind a tap); only one "
+          "that is really gone has to be put back. Changes are fine; losing "
+          "a control is not.")
     return 0 if missing_total == 0 else 1
 
 
