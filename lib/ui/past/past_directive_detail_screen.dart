@@ -24,7 +24,8 @@ import 'package:mhad/ui/widgets/design/directive_status_style.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/status_pill.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/progress/progress_gate.dart';
 
 /// Past directive detail (v2 prototype `m-past`).
 ///
@@ -101,6 +102,26 @@ class _Body extends ConsumerWidget {
   final Directive directive;
   final bool isPrivate;
   const _Body({required this.directive, required this.isPrivate});
+
+  /// "Copy to a new directive": a new editable DRAFT with these answers.
+  /// restoreFromSnapshot never carries over signatures, witnesses, dates or
+  /// status, so the copy must be signed again (the snackbar says so). It used
+  /// to be a dead row promising it would come "with the renewal flow".
+  Future<void> _copyToNew(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await ensureProgressChoice()) return;
+    final repo = ref.read(directiveRepositoryProvider);
+    final snap = await repo.snapshotDirective(directive.id, full: true);
+    if (snap.isEmpty) return;
+    final id = await repo.restoreFromSnapshot(snap);
+    if (!context.mounted) return;
+    context.go(AppRoutes.wizardRoute(id));
+    messenger.showSnackBar(SnackBar(
+      content: Text(l10n.pastDirectiveDetailCopiedAsDraft),
+      duration: const Duration(seconds: 7),
+    ));
+  }
 
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
     final cs = Theme.of(context).colorScheme;
@@ -227,9 +248,8 @@ class _Body extends ConsumerWidget {
           tone: ActionRowTone.primary,
           icon: Icons.swap_vert,
           title: context.l10n.pastDirectiveDetailCopyToANewDirective,
-          subtitle:
-              context.l10n.pastDirectiveDetailStartWithTheseAnswersComing,
-          onTap: null,
+          subtitle: context.l10n.pastDirectiveDetailStartWithTheseAnswers,
+          onTap: () => _copyToNew(context, ref),
         ),
         const SizedBox(height: 8),
         ActionRow(

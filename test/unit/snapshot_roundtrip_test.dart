@@ -150,4 +150,34 @@ void main() {
     expect(snap.containsKey('guardian'), isFalse,
         reason: 'guardian nominee PII must not persist to the web cache');
   });
+
+  // "Copy to a new directive" (past directive page) = full snapshot → restore.
+  // The copy must be an unsigned DRAFT: a signed status or date carried over
+  // would make an edited copy look validly executed.
+  test('a copy of a signed directive is an unsigned draft', () async {
+    await repo.updatePersonalInfo(
+      id,
+      fullName: 'Jane Doe',
+      dateOfBirth: '01/15/1980',
+      address: '1 Main St',
+      address2: '',
+      city: 'Philadelphia',
+      county: 'Philadelphia',
+      state: 'PA',
+      zip: '19103',
+      phone: '215-555-0000',
+    );
+    await repo.setExecutionDate(id, 1700000000000);
+    await repo.updateStatus(id, DirectiveStatus.complete);
+    final copyId = await repo.restoreFromSnapshot(
+        await repo.snapshotDirective(id, full: true));
+    final copy = await repo.getDirectiveById(copyId);
+    expect(copyId, isNot(id));
+    expect(copy!.fullName, 'Jane Doe');
+    expect(copy.status, DirectiveStatus.draft.name);
+    expect(copy.executionDate, isNull);
+    final original = await repo.getDirectiveById(id);
+    expect(original!.status, DirectiveStatus.complete.name,
+        reason: 'copying leaves the original as it was');
+  });
 }

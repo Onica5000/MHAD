@@ -109,7 +109,7 @@ class DirectiveExportService {
     final version = (decoded['version'] as num?)?.toInt() ?? 0;
     if (version > fileVersion) {
       throw DirectiveImportException(
-          'This file was made by a newer version of the app. Please update to open it.',
+          'This file was saved by a newer version of PA MHAD. Reload this page to get the latest version, then open the file again.',
           (l) => l.importNewerVersion);
     }
     final data = decoded['data'];

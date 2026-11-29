@@ -580,7 +580,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get personalInfoStepZip => 'Código postal';
 
   @override
-  String get personalInfoStepZipHint => '12345 o 12345-6789';
+  String get personalInfoStepZipHint => '12345';
 
   @override
   String get personalInfoStepZipHelper =>
@@ -729,7 +729,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardianNomSameAsPrimaryHint =>
-      'La opción más sencilla. El tribunal no está obligado a seguirla, pero es una orientación de peso.';
+      'La opción más sencilla. El tribunal debe seguir su propuesta, salvo que haya causa justificada.';
 
   @override
   String get guardianNomSameAsAlternate =>
@@ -796,8 +796,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get diagnosesSearchHint =>
-      'Busque una condición (p. ej., depresión, TDAH)…';
+  String get diagnosesSearchHint => 'Busque una condición…';
 
   @override
   String get diagnosesClearSearch => 'Borrar búsqueda';
@@ -846,8 +845,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get diagnosesDoctorName => 'Nombre del médico';
 
   @override
-  String get diagnosesDoctorNameHint =>
-      'Escriba un nombre para buscar en el registro de proveedores';
+  String get diagnosesDoctorNameHint => 'Busque por nombre…';
 
   @override
   String get diagnosesNpiNote =>
@@ -922,7 +920,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get allergiesKindMaterial => 'Material';
 
   @override
-  String get allergiesSearchDrugHint => 'Busque un medicamento o una clase…';
+  String get allergiesSearchDrugHint => 'Medicamento o clase…';
 
   @override
   String get allergiesSearchFoodHint => 'Busque alérgenos alimentarios…';
@@ -1491,7 +1489,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get effCondTriggerTwoSubtitle =>
-      'El criterio habitual de la Ley 194 de PA: dos profesionales calificados certifican que usted no puede tomar decisiones sobre su tratamiento de salud mental.';
+      'El criterio habitual de PA: después de examinarlo, un psiquiatra y otro profesional calificado determinan que usted no puede tomar decisiones sobre su tratamiento de salud mental.';
 
   @override
   String get effCondTriggerCourtTitle =>
@@ -3531,8 +3529,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Copiar a una nueva directiva';
 
   @override
-  String get pastDirectiveDetailStartWithTheseAnswersComing =>
-      'Empezar con estas respuestas; llegará con el flujo de renovación';
+  String get pastDirectiveDetailStartWithTheseAnswers =>
+      'Empiece un nuevo borrador con estas respuestas y luego fírmelo ante dos testigos.';
+
+  @override
+  String get pastDirectiveDetailCopiedAsDraft =>
+      'Se copió como un nuevo borrador. Revíselo y luego imprímalo, fírmelo y féchelo ante dos testigos; la firma anterior no se traslada.';
 
   @override
   String get pastDirectiveDetailOpenThePdf => 'Abrir el PDF';
@@ -7357,7 +7359,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get importNewerVersion =>
-      'Este archivo se creó con una versión más reciente de la aplicación. Actualícela para abrirlo.';
+      'Este archivo se guardó con una versión más reciente de PA MHAD. Vuelva a cargar esta página para obtener la versión más reciente y luego abra el archivo de nuevo.';
 
   @override
   String get importNoDirectiveData =>

@@ -14,11 +14,13 @@ void main() {
     r'later release', r'future release', r'coming soon', r'not yet wired',
     r'native app', r'phone app', r'mobile app', r'desktop app', r'app store',
     r'google play', r'future version', r'upcoming (?:version|release|app)',
+    // Found by a Jev sweep, 2026-11-29 ("— coming with the renewal flow").
+    r'coming with the',
   ];
   const spanish = [
     r'versión futura', r'versión posterior', r'próxima versión',
     r'próximamente', r'aplicación (?:nativa|móvil|de escritorio)',
-    r'tienda de aplicaciones',
+    r'tienda de aplicaciones', r'llegará con el',
   ];
   // Whole words only: not inside another word ("alternative approach").
   final pattern = RegExp(

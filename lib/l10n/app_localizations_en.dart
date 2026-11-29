@@ -574,7 +574,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personalInfoStepZip => 'ZIP';
 
   @override
-  String get personalInfoStepZipHint => '12345 or 12345-6789';
+  String get personalInfoStepZipHint => '12345';
 
   @override
   String get personalInfoStepZipHelper =>
@@ -707,8 +707,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'My agent should consult with my therapist, Dr. Smith, before agreeing to any changes in my medication regimen.';
 
   @override
-  String get agentAuthLimitationsLabel =>
-      'Additional limitations or instructions';
+  String get agentAuthLimitationsLabel => 'Other limits or instructions';
 
   @override
   String get guardianNomNoPreference => 'No preference';
@@ -722,7 +721,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianNomSameAsPrimaryHint =>
-      'The simplest path. The court is not required to follow this, but it is strong guidance.';
+      'The simplest path. The court must follow your nomination unless there’s good cause not to.';
 
   @override
   String get guardianNomSameAsAlternate => 'Same as my alternate agent';
@@ -786,8 +785,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get diagnosesSearchHint =>
-      'Search a condition (e.g. depression, ADHD)…';
+  String get diagnosesSearchHint => 'Search a condition…';
 
   @override
   String get diagnosesClearSearch => 'Clear search';
@@ -836,8 +834,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diagnosesDoctorName => 'Doctor name';
 
   @override
-  String get diagnosesDoctorNameHint =>
-      'Type a name to search the provider registry';
+  String get diagnosesDoctorNameHint => 'Search by name…';
 
   @override
   String get diagnosesNpiNote =>
@@ -912,7 +909,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allergiesKindMaterial => 'Material';
 
   @override
-  String get allergiesSearchDrugHint => 'Search a drug or class…';
+  String get allergiesSearchDrugHint => 'Drug or class…';
 
   @override
   String get allergiesSearchFoodHint => 'Search food allergens…';
@@ -1461,7 +1458,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get effCondTriggerTwoSubtitle =>
-      'The standard PA Act 194 trigger — two qualified professionals certify you can’t make mental-health treatment decisions.';
+      'The standard PA trigger — after examining you, a psychiatrist and one other qualified professional find you can’t make mental health treatment decisions.';
 
   @override
   String get effCondTriggerCourtTitle => 'A court determines I lack capacity';
@@ -3457,8 +3454,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Copy to a new directive';
 
   @override
-  String get pastDirectiveDetailStartWithTheseAnswersComing =>
-      'Start with these answers — coming with the renewal flow';
+  String get pastDirectiveDetailStartWithTheseAnswers =>
+      'Start a new draft with these answers, then sign it with two witnesses.';
+
+  @override
+  String get pastDirectiveDetailCopiedAsDraft =>
+      'Copied as a new draft. Review it, then print, sign and date it with two witnesses — the old signature doesn’t carry over.';
 
   @override
   String get pastDirectiveDetailOpenThePdf => 'Open the PDF';
@@ -7231,7 +7232,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importNewerVersion =>
-      'This file was made by a newer version of the app. Please update to open it.';
+      'This file was saved by a newer version of PA MHAD. Reload this page to get the latest version, then open the file again.';
 
   @override
   String get importNoDirectiveData => 'The file contains no directive data.';

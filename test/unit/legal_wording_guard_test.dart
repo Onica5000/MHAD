@@ -40,15 +40,15 @@ const _wrong = <String, String>{
       'MHPA § 303: the informal hearing is within 24 hours of the application.',
   r'contemporaneous objection':
       'Superseded state-hospital guidance (now DHS bulletin OMHSAS-25-03).',
-  r'automatically revokes any prior':
+  r'automatically (revokes any prior|supersedes the old|replaces the old)':
       '§ 5844: a newer directive prevails only where the two conflict.',
   // Found 2026-11-23: the Guardian step's help said the opposite of its own
   // description and the booklet.
   // (Extra conditions ARE guidance for the court — only the nomination binds.)
-  r'nomination is not binding|nomination is guidance|not a binding instruction':
+  r'nomination is not binding|nomination is guidance|not a binding instruction|not required to follow (this|your nomination)':
       '§ 5841 / the booklet: the court appoints your most recent nominee '
           'except for good cause or disqualification — it is binding.',
-  r'cónyuge de mi agente|iniciales a mano|tinta original|objeción simultánea|interés económico en su patrimonio|propuesta no es obligatoria|no una instrucción obligatoria':
+  r'cónyuge de mi agente|iniciales a mano|tinta original|objeción simultánea|interés económico en su patrimonio|propuesta no es obligatoria|no una instrucción obligatoria|no está obligado a seguirla|reemplaza automáticamente a la antigua':
       'Spanish copies of the errors above.',
 };
 

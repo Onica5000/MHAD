@@ -1115,7 +1115,7 @@ abstract class AppLocalizations {
   /// No description provided for @personalInfoStepZipHint.
   ///
   /// In en, this message translates to:
-  /// **'12345 or 12345-6789'**
+  /// **'12345'**
   String get personalInfoStepZipHint;
 
   /// No description provided for @personalInfoStepZipHelper.
@@ -1343,7 +1343,7 @@ abstract class AppLocalizations {
   /// No description provided for @agentAuthLimitationsLabel.
   ///
   /// In en, this message translates to:
-  /// **'Additional limitations or instructions'**
+  /// **'Other limits or instructions'**
   String get agentAuthLimitationsLabel;
 
   /// No description provided for @guardianNomNoPreference.
@@ -1367,7 +1367,7 @@ abstract class AppLocalizations {
   /// No description provided for @guardianNomSameAsPrimaryHint.
   ///
   /// In en, this message translates to:
-  /// **'The simplest path. The court is not required to follow this, but it is strong guidance.'**
+  /// **'The simplest path. The court must follow your nomination unless there’s good cause not to.'**
   String get guardianNomSameAsPrimaryHint;
 
   /// No description provided for @guardianNomSameAsAlternate.
@@ -1475,7 +1475,7 @@ abstract class AppLocalizations {
   /// No description provided for @diagnosesSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search a condition (e.g. depression, ADHD)…'**
+  /// **'Search a condition…'**
   String get diagnosesSearchHint;
 
   /// No description provided for @diagnosesClearSearch.
@@ -1553,7 +1553,7 @@ abstract class AppLocalizations {
   /// No description provided for @diagnosesDoctorNameHint.
   ///
   /// In en, this message translates to:
-  /// **'Type a name to search the provider registry'**
+  /// **'Search by name…'**
   String get diagnosesDoctorNameHint;
 
   /// No description provided for @diagnosesNpiNote.
@@ -1679,7 +1679,7 @@ abstract class AppLocalizations {
   /// No description provided for @allergiesSearchDrugHint.
   ///
   /// In en, this message translates to:
-  /// **'Search a drug or class…'**
+  /// **'Drug or class…'**
   String get allergiesSearchDrugHint;
 
   /// No description provided for @allergiesSearchFoodHint.
@@ -2609,7 +2609,7 @@ abstract class AppLocalizations {
   /// No description provided for @effCondTriggerTwoSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'The standard PA Act 194 trigger — two qualified professionals certify you can’t make mental-health treatment decisions.'**
+  /// **'The standard PA trigger — after examining you, a psychiatrist and one other qualified professional find you can’t make mental health treatment decisions.'**
   String get effCondTriggerTwoSubtitle;
 
   /// No description provided for @effCondTriggerCourtTitle.
@@ -5978,11 +5978,17 @@ abstract class AppLocalizations {
   /// **'Copy to a new directive'**
   String get pastDirectiveDetailCopyToANewDirective;
 
-  /// No description provided for @pastDirectiveDetailStartWithTheseAnswersComing.
+  /// Past directive: subtitle of “Copy to a new directive” (it now works: a new editable draft; signatures never carry over).
   ///
   /// In en, this message translates to:
-  /// **'Start with these answers — coming with the renewal flow'**
-  String get pastDirectiveDetailStartWithTheseAnswersComing;
+  /// **'Start a new draft with these answers, then sign it with two witnesses.'**
+  String get pastDirectiveDetailStartWithTheseAnswers;
+
+  /// Snackbar after “Copy to a new directive”.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied as a new draft. Review it, then print, sign and date it with two witnesses — the old signature doesn’t carry over.'**
+  String get pastDirectiveDetailCopiedAsDraft;
 
   /// No description provided for @pastDirectiveDetailOpenThePdf.
   ///
@@ -11974,7 +11980,7 @@ abstract class AppLocalizations {
   /// No description provided for @importNewerVersion.
   ///
   /// In en, this message translates to:
-  /// **'This file was made by a newer version of the app. Please update to open it.'**
+  /// **'This file was saved by a newer version of PA MHAD. Reload this page to get the latest version, then open the file again.'**
   String get importNewerVersion;
 
   /// No description provided for @importNoDirectiveData.
