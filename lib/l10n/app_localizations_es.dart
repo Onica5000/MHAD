@@ -2228,6 +2228,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'La IA no pudo generar sugerencias adicionales.';
 
   @override
+  String autofillEffectiveConditionFallback(String conditions) {
+    return 'Esta directiva entra en vigor cuando no pueda tomar decisiones sobre mi tratamiento de salud mental, según lo determinen un psiquiatra y otro profesional calificado después de examinarme. Condiciones pertinentes: $conditions.';
+  }
+
+  @override
+  String get autofillLabelPreferredFacilityType => 'Tipo de centro preferido';
+
+  @override
+  String get autofillLabelFacilitySettingsToAvoid =>
+      'Tipos de centro que quiero evitar';
+
+  @override
   String pipelineAutofillProblem(String error) {
     return 'El autocompletado tuvo un problema. $error';
   }
@@ -7447,10 +7459,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get accessibilitySettingsTextSizeHuge => 'Muy grande';
-
-  @override
-  String get accessibilitySettingsSpanishReviewNotice =>
-      'La traducción al español se hizo con ayuda de herramientas automáticas y todavía no la ha revisado un hablante nativo. Si alguna redacción no está clara, cambie a inglés para verificarla. El PDF de su directiva siempre se genera en inglés.';
 
   @override
   String get settingsThemeAuto => 'Automático';

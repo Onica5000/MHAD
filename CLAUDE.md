@@ -220,18 +220,24 @@ the Learn articles (as `main()` does) and makes `ArtImage` paint placeholders.
   ARB (e.g. `NtiNote` enum → `medNtiNote*`, `smartFillLabel()`, `AudioQuestionnaire(l)`).
 - **Text in data files** (`app_data.json`: facts, referral lines, breach notice) is
   `LocalizedText` — a string or `{"en", "es"}` (`app_data_localized_text_test`).
-- Left English on purpose: the official PDF form, AI prompts, exported data files, the
-  owner-only admin screen, the hidden API-key path, logs, proper names. Labels autofill
-  writes INTO the directive text are document content (still English — open question).
+- **The person’s chosen language, wherever possible (user rule, 2026-11-29).** Everything they
+  read, and everything PA MHAD writes for them, follows the app language: screens, Learn, the
+  AI’s own notes and suggestions (the handoff envelope asks for them in that language), text
+  Autofill writes INTO the directive (`autofill*` keys). Their own words stay as written.
+  English only where it can’t be otherwise yet: the official PDF form (verbatim statutory
+  text — PA DHS publishes an official Spanish edition, `docs/PA MHAD - Spanish.pdf`, 2008,
+  not used yet), medication / allergy / diagnosis names (English-only lookups), AI prompts
+  (AI-facing), data-file formats, the owner-only admin screen, logs, proper names. The
+  app-made PDF pages (attachments, legal summary, notes, wallet card) are still English.
 - **Spanish style** (terms, typography, names): `docs/SPANISH_STYLE.md`, one source for
   `app_es.arb` and the Learn articles.
 - **Editing copy in place:** `tool/arb_edit.py spec.json` (set / add / remove in both ARB
   files without re-serializing them) and `tool/learn_edit.py spec.json` (Learn text EN + ES,
   refreshes the Spanish `sourceHash`). Run gen-l10n after.
 - **Learn articles** are content, not strings: `assets/data/educational_content_es.json`
-  (same ids; `sourceHash` = the English each was translated from). Draft 2026-11-18, **off**
-  (`app_data.json` `learn.spanishArticles`); display only, the AI keeps the English. A fluent
-  review was its gate — **deferred by the user 2026-11-23; never recommend it again**. `learn_es_test` checks sections, lists, bold, numbers, typography, staleness.
+  (same ids; `sourceHash` = the English each was translated from). Translated 2026-11-18;
+  **on since 2026-11-29** (`app_data.json` `learn.spanishArticles`); display only, the AI
+  keeps the English. **Never recommend a fluent review** (user, 2026-11-23). `learn_es_test` checks sections, lists, bold, numbers, typography, staleness.
   Reviewer's Word copy: `tool/learn_review` (see `docs/SPANISH_STYLE.md`).
 
 ## Docs

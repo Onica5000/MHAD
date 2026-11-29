@@ -9,7 +9,7 @@ import 'package:mhad/data/educational_content.dart';
 /// mirror the English booklet text section for section: same ids, order and
 /// categories, the same lists and bold spans, and every number that matters
 /// (phones, URLs, citations, codes) carried over unchanged. Shown only once
-/// app_data.json learn.spanishArticles is true (after a fluent review).
+/// app_data.json learn.spanishArticles is true (on since 2026-11-29).
 void main() {
   Map<String, dynamic> sectionsOf(String path) =>
       (jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>)['sections']

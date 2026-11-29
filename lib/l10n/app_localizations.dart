@@ -3824,6 +3824,24 @@ abstract class AppLocalizations {
   /// **'AI could not generate additional suggestions.'**
   String get pipelineNoAdditionalSuggestions;
 
+  /// Written INTO the directive by Autofill (the person’s own words, first person) when the AI gave conditions but no effective-condition text. In the person’s language — the language rule, 2026-11-29.
+  ///
+  /// In en, this message translates to:
+  /// **'This directive becomes effective when I am unable to make mental health treatment decisions as determined by a psychiatrist and one other qualified professional after examining me. Relevant conditions: {conditions}.'**
+  String autofillEffectiveConditionFallback(String conditions);
+
+  /// Label Autofill writes into “Other instructions” before the facility notes (a kind of setting, not a facility name). In the person’s language.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred facility type'**
+  String get autofillLabelPreferredFacilityType;
+
+  /// Label Autofill writes into “Other instructions” before the notes on settings to avoid. In the person’s language.
+  ///
+  /// In en, this message translates to:
+  /// **'Facility settings to avoid'**
+  String get autofillLabelFacilitySettingsToAvoid;
+
   /// No description provided for @pipelineAutofillProblem.
   ///
   /// In en, this message translates to:
@@ -12144,12 +12162,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Huge'**
   String get accessibilitySettingsTextSizeHuge;
-
-  /// No description provided for @accessibilitySettingsSpanishReviewNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'The Spanish translation was made with machine assistance and has not yet been reviewed by a native speaker. If any wording is unclear, switch to English to check it. Your directive PDF is always generated in English.'**
-  String get accessibilitySettingsSpanishReviewNotice;
 
   /// No description provided for @settingsThemeAuto.
   ///

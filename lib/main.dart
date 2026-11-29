@@ -109,8 +109,8 @@ Future<void> _bootstrap() async {
     lockedProgress.forgetChoiceIfNothingToUnlock();
   }
   registerPassphraseListLicense();
-  // Learn articles in Spanish, once a reviewer has approved them
-  // (app_data.json "learn"). Needs AppData and the English corpus first.
+  // Learn articles in Spanish (app_data.json "learn"; on since 2026-11-29).
+  // Needs AppData and the English corpus first.
   if (AppData.instance.learn.spanishArticles) {
     await EducationalContent.loadLanguage('es');
   }

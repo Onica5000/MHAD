@@ -916,6 +916,23 @@
   "voiceStartRecording": "Start recording",
   "pipelineGeneratingSuggestions": "AI is generating personalized suggestions…",
   "pipelineNoAdditionalSuggestions": "AI could not generate additional suggestions.",
+  "autofillEffectiveConditionFallback": "This directive becomes effective when I am unable to make mental health treatment decisions as determined by a psychiatrist and one other qualified professional after examining me. Relevant conditions: {conditions}.",
+  "@autofillEffectiveConditionFallback": {
+    "description": "Written INTO the directive by Autofill (the person’s own words, first person) when the AI gave conditions but no effective-condition text. In the person’s language — the language rule, 2026-11-29.",
+    "placeholders": {
+      "conditions": {
+        "type": "String"
+      }
+    }
+  },
+  "autofillLabelPreferredFacilityType": "Preferred facility type",
+  "@autofillLabelPreferredFacilityType": {
+    "description": "Label Autofill writes into “Other instructions” before the facility notes (a kind of setting, not a facility name). In the person’s language."
+  },
+  "autofillLabelFacilitySettingsToAvoid": "Facility settings to avoid",
+  "@autofillLabelFacilitySettingsToAvoid": {
+    "description": "Label Autofill writes into “Other instructions” before the notes on settings to avoid. In the person’s language."
+  },
   "pipelineAutofillProblem": "Autofill hit a problem. {error}",
   "@pipelineAutofillProblem": {
     "placeholders": {
@@ -3729,7 +3746,6 @@
   "accessibilitySettingsTextSizeDefault": "Default",
   "accessibilitySettingsTextSizeLarge": "Large",
   "accessibilitySettingsTextSizeHuge": "Huge",
-  "accessibilitySettingsSpanishReviewNotice": "The Spanish translation was made with machine assistance and has not yet been reviewed by a native speaker. If any wording is unclear, switch to English to check it. Your directive PDF is always generated in English.",
   "settingsThemeAuto": "Auto",
   "settingsThemeLight": "Light",
   "settingsThemeDark": "Dark",

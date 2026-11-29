@@ -2180,6 +2180,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'AI could not generate additional suggestions.';
 
   @override
+  String autofillEffectiveConditionFallback(String conditions) {
+    return 'This directive becomes effective when I am unable to make mental health treatment decisions as determined by a psychiatrist and one other qualified professional after examining me. Relevant conditions: $conditions.';
+  }
+
+  @override
+  String get autofillLabelPreferredFacilityType => 'Preferred facility type';
+
+  @override
+  String get autofillLabelFacilitySettingsToAvoid =>
+      'Facility settings to avoid';
+
+  @override
   String pipelineAutofillProblem(String error) {
     return 'Autofill hit a problem. $error';
   }
@@ -7318,10 +7330,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accessibilitySettingsTextSizeHuge => 'Huge';
-
-  @override
-  String get accessibilitySettingsSpanishReviewNotice =>
-      'The Spanish translation was made with machine assistance and has not yet been reviewed by a native speaker. If any wording is unclear, switch to English to check it. Your directive PDF is always generated in English.';
 
   @override
   String get settingsThemeAuto => 'Auto';

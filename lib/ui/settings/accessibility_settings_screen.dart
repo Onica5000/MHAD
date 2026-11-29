@@ -102,14 +102,6 @@ class AccessibilitySettingsScreen extends ConsumerWidget {
             text:
                 context.l10n.accessibilitySettingsLegalTextIsAlwaysRendered,
           ),
-          if (settings.languageCode == 'es') ...[
-            const SizedBox(height: 12),
-            InfoBanner(
-              icon: Icons.translate,
-              variant: InfoBannerVariant.warning,
-              text: context.l10n.accessibilitySettingsSpanishReviewNotice,
-            ),
-          ],
 
           const SizedBox(height: 20),
           // Read it aloud with your browser or device — see the in-app guide.
