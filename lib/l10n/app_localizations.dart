@@ -4253,13 +4253,13 @@ abstract class AppLocalizations {
   /// No description provided for @pickTargetOtherSub.
   ///
   /// In en, this message translates to:
-  /// **'Notes, old directive…'**
+  /// **'Notes · old directive · more'**
   String get pickTargetOtherSub;
 
   /// No description provided for @pickTargetOtherSubMobile.
   ///
   /// In en, this message translates to:
-  /// **'Old directive, notes…'**
+  /// **'Old directive · notes · more'**
   String get pickTargetOtherSubMobile;
 
   /// No description provided for @pickWhatYouCanAdd.
@@ -6007,6 +6007,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete from this device'**
   String get pastDirectiveDetailDeleteFromThisDevice2;
+
+  /// Past directive: subtitle of “Delete from this device”. Revoking is a separate step (telling your provider), so deleting the app’s copy never revokes.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes PA MHAD’s copy only — it doesn’t revoke a signed directive.'**
+  String get pastDirectiveDetailDeleteOnlyAppCopy;
 
   /// No description provided for @pastDirectiveDetailSignedBy.
   ///
@@ -9327,12 +9333,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Revoke now'**
   String get revocationRevokeNow;
-
-  /// No description provided for @pastDirectiveDetailTheDirectiveRemainsRegardless.
-  ///
-  /// In en, this message translates to:
-  /// **'The directive remains {status} regardless'**
-  String pastDirectiveDetailTheDirectiveRemainsRegardless(Object status);
 
   /// No description provided for @pinDialogShowPasscode.
   ///

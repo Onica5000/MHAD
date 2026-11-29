@@ -196,6 +196,9 @@ class _AgentAuthorityStepState
               context.l10n.agentAuthExample2,
             ],
           ),
+          // Room for the field's floating label (it touched the link — the
+          // other steps already leave this gap).
+          const SizedBox(height: 8),
           TextFormField(
             controller: _limitationsCtrl,
             maxLines: 4,

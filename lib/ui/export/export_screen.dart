@@ -652,23 +652,34 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         _railBody(
           context.l10n.exportADraftPrintsALight,
         ),
-        const SizedBox(height: 4),
-        for (final m in _draftModeOrder)
-          CheckboxListTile(
-            value: _draftModes.contains(m),
-            onChanged: (v) => setState(() {
-              if (v == true) {
-                _draftModes.add(m);
-              } else if (_draftModes.length > 1) {
-                // Keep at least one selected so Download always has a copy.
-                _draftModes.remove(m);
-              }
-            }),
-            title: Text(_draftModeLabel(m)),
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
+        const SizedBox(height: 8),
+        // One bordered card, like the form choices above (these were bare
+        // rows beside two carded groups — visual review, 2026-11-29).
+        Card(
+          margin: EdgeInsets.zero,
+          child: Column(
+            children: [
+              for (final (i, m) in _draftModeOrder.indexed) ...[
+                if (i > 0) const Divider(height: 1, indent: 16, endIndent: 16),
+                CheckboxListTile(
+                  value: _draftModes.contains(m),
+                  onChanged: (v) => setState(() {
+                    if (v == true) {
+                      _draftModes.add(m);
+                    } else if (_draftModes.length > 1) {
+                      // Keep at least one selected so Download always has a copy.
+                      _draftModes.remove(m);
+                    }
+                  }),
+                  title: Text(_draftModeLabel(m)),
+                  dense: true,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                  controlAffinity: ListTileControlAffinity.leading,
+                ),
+              ],
+            ],
           ),
+        ),
         const SizedBox(height: 16),
         _railTitle(context.l10n.exportDocumentLanguage),
         _railBody(
@@ -676,20 +687,23 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         ),
         const SizedBox(height: 8),
         SegmentedButton<bool>(
-          // Full width, equal halves; the fill shows the choice (the extra
-          // check made "Legal (info only)" wrap on phones).
+          // Full width, equal halves; the fill shows the choice. No check and
+          // no decorative icons, and slim padding: each half is ~175px on a
+          // phone, and "Legal (info only)" (longer in Spanish) wrapped.
           expandedInsets: EdgeInsets.zero,
           showSelectedIcon: false,
+          style: const ButtonStyle(
+            padding: WidgetStatePropertyAll(
+                EdgeInsets.symmetric(horizontal: 8)),
+          ),
           segments: [
             ButtonSegment(
               value: false,
               label: Text(context.l10n.exportPlainSignable),
-              icon: Icon(Icons.verified_outlined),
             ),
             ButtonSegment(
               value: true,
               label: Text(context.l10n.exportLegalInfoOnly),
-              icon: Icon(Icons.description_outlined),
             ),
           ],
           selected: {_legalLanguage},

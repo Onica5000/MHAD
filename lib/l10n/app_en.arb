@@ -1063,8 +1063,8 @@
   "pickTargetConditions": "Conditions list",
   "pickTargetConditionsSub": "Diagnoses · allergies",
   "pickTargetOther": "Anything else",
-  "pickTargetOtherSub": "Notes, old directive…",
-  "pickTargetOtherSubMobile": "Old directive, notes…",
+  "pickTargetOtherSub": "Notes · old directive · more",
+  "pickTargetOtherSubMobile": "Old directive · notes · more",
   "pickWhatYouCanAdd": "What you can add",
   "pickWhatYouCanDrop": "What you can drop here",
   "pickOnAPhone": "On a phone instead?",
@@ -1535,6 +1535,10 @@
   "pastDirectiveDetailOpenThePdf": "Open the PDF",
   "pastDirectiveDetailPrintOrSaveForYour": "Print or save for your records",
   "pastDirectiveDetailDeleteFromThisDevice2": "Delete from this device",
+  "pastDirectiveDetailDeleteOnlyAppCopy": "Removes PA MHAD’s copy only — it doesn’t revoke a signed directive.",
+  "@pastDirectiveDetailDeleteOnlyAppCopy": {
+    "description": "Past directive: subtitle of “Delete from this device”. Revoking is a separate step (telling your provider), so deleting the app’s copy never revokes."
+  },
   "pastDirectiveDetailSignedBy": "SIGNED BY",
   "pastDirectiveDetailWitness1": "WITNESS 1",
   "pastDirectiveDetailWitness2": "WITNESS 2",
@@ -2262,12 +2266,6 @@
   "revocationTapToInclude": "Tap to include",
   "revocationRevoking": "Revoking…",
   "revocationRevokeNow": "Revoke now",
-  "pastDirectiveDetailTheDirectiveRemainsRegardless": "The directive remains {status} regardless",
-  "@pastDirectiveDetailTheDirectiveRemainsRegardless": {
-    "placeholders": {
-      "status": {"type": "Object"}
-    }
-  },
   "pinDialogShowPasscode": "Show passcode",
   "pinDialogHidePasscode": "Hide passcode",
   "modeSelectionOnTheWebYourData": "On the web your data is kept in memory only and is never sent to a server, so encrypted on-device (Private mode) storage is not available here.",

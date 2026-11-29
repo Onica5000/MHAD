@@ -323,7 +323,10 @@ class _ReferralRow extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Text(sub, style: Theme.of(context).textTheme.bodySmall),
+                    // No-break spaces round the "·": a wrap left it dangling at
+                    // a line end ("Statewide peer support ·" / number).
+                    Text(sub.replaceAll(' · ', '\u00A0·\u00A0'),
+                        style: Theme.of(context).textTheme.bodySmall),
                   ],
                 ),
               ),

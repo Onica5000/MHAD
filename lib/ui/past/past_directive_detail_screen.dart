@@ -264,7 +264,7 @@ class _Body extends ConsumerWidget {
           tone: ActionRowTone.danger,
           icon: Icons.delete_outline,
           title: context.l10n.pastDirectiveDetailDeleteFromThisDevice2,
-          subtitle: context.l10n.pastDirectiveDetailTheDirectiveRemainsRegardless(status),
+          subtitle: context.l10n.pastDirectiveDetailDeleteOnlyAppCopy,
           onTap: () => _confirmDelete(context, ref),
         ),
       ],

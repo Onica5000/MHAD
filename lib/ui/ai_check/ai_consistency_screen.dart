@@ -678,12 +678,16 @@ Return plain-text suggestions (short bullets are fine). No preamble.''';
         // Footer CTAs (artboard WebConflict): give the user an explicit way
         // out — ignore the warnings and continue, or jump back to the wizard
         // to resolve them.
+        // In the reading column on a desktop, like the page above it (it
+        // stretched across the whole content area once pages went full width).
         if (!_loading)
-          _ConflictFooter(
-            hasConflicts: _conflicts.isNotEmpty,
-            onResolve: () =>
-                context.push(AppRoutes.wizardRoute(widget.directiveId)),
-            onContinue: () => Navigator.of(context).maybePop(),
+          ReadingColumn(
+            child: _ConflictFooter(
+              hasConflicts: _conflicts.isNotEmpty,
+              onResolve: () =>
+                  context.push(AppRoutes.wizardRoute(widget.directiveId)),
+              onContinue: () => Navigator.of(context).maybePop(),
+            ),
           ),
       ]),
     );

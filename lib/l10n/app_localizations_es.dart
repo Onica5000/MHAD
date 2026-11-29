@@ -128,7 +128,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get agentAuthority => 'Autoridad y Límites del Agente';
 
   @override
-  String get guardianNomination => 'Nominación de Tutor';
+  String get guardianNomination => 'Nominación de tutor';
 
   @override
   String get review => 'Revisar';
@@ -2500,10 +2500,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pickTargetOther => 'Cualquier otra cosa';
 
   @override
-  String get pickTargetOtherSub => 'Notas, directiva anterior…';
+  String get pickTargetOtherSub => 'Notas · directiva anterior · más';
 
   @override
-  String get pickTargetOtherSubMobile => 'Directiva anterior, notas…';
+  String get pickTargetOtherSubMobile => 'Directiva anterior · notas · más';
 
   @override
   String get pickWhatYouCanAdd => 'Qué puede añadir';
@@ -3546,6 +3546,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get pastDirectiveDetailDeleteFromThisDevice2 =>
       'Eliminar de este dispositivo';
+
+  @override
+  String get pastDirectiveDetailDeleteOnlyAppCopy =>
+      'Solo elimina la copia de PA MHAD; no revoca una directiva firmada.';
 
   @override
   String get pastDirectiveDetailSignedBy => 'FIRMADA POR';
@@ -4829,7 +4833,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aiConsistencyConsistencyCheckCheckedAtReview =>
-      'Verificación de coherencia · revisada en Revisión';
+      'Verificación de coherencia · hecha en el paso Revisión';
 
   @override
   String get aiConsistencyCheckingYourDirective => 'Revisando su directiva';
@@ -5555,11 +5559,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get revocationRevokeNow => 'Revocar ahora';
-
-  @override
-  String pastDirectiveDetailTheDirectiveRemainsRegardless(Object status) {
-    return 'La directiva sigue $status de todos modos';
-  }
 
   @override
   String get pinDialogShowPasscode => 'Mostrar código';

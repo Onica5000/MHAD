@@ -416,27 +416,29 @@ class _ExportPdfPreviewState extends State<ExportPdfPreview> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Title row — "Export & share" on the left, Back on the opposite right.
-        Row(
-          children: [
-            Expanded(child: SectionLabel(context.l10n.navDownloadPrint)),
-            TextButton.icon(
-              onPressed: widget.onClose,
-              icon: const Icon(Icons.arrow_back, size: 16),
-              label: Text(context.l10n.back),
-              style: TextButton.styleFrom(
-                foregroundColor: p.text,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                minimumSize: const Size(0, 32),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                textStyle: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+        // Back on its own line, then the label — side by side, the label
+        // wrapped in this narrow column ("DESCARGAR E / IMPRIMIR").
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: widget.onClose,
+            // The app's one back style ("‹ Back", BackLink / WizardHeader).
+            icon: const Icon(Icons.chevron_left, size: 16),
+            label: Text(context.l10n.back),
+            style: TextButton.styleFrom(
+              foregroundColor: p.primary,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              minimumSize: const Size(0, 32),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              textStyle: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
               ),
             ),
-          ],
+          ),
         ),
+        const SizedBox(height: 8),
+        SectionLabel(context.l10n.navDownloadPrint),
         const SizedBox(height: 12),
         EditorialHeading(
           textSpan: TextSpan(

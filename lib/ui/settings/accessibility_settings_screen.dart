@@ -113,12 +113,13 @@ class AccessibilitySettingsScreen extends ConsumerWidget {
 
           const SizedBox(height: 20),
           // Read it aloud with your browser or device — see the in-app guide.
-          _ToggleRow(
-            title: context.l10n.accessibilitySettingsReadAloud,
-            sub: context.l10n.accessibilitySettingsUseYourBrowserOrDevice,
-            handoff: true,
-            value: false,
-            onChanged: null,
+          // A plain row: it was a switch that could never be turned on (greyed,
+          // with a stray ↗), which read as "unavailable" (visual review).
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(context.l10n.accessibilitySettingsReadAloud),
+            subtitle:
+                Text(context.l10n.accessibilitySettingsUseYourBrowserOrDevice),
           ),
           Align(
             alignment: Alignment.centerLeft,
@@ -287,30 +288,17 @@ class _ToggleRow extends StatelessWidget {
   final String sub;
   final bool value;
   final ValueChanged<bool>? onChanged;
-  final bool handoff;
   const _ToggleRow({
     required this.title,
     required this.sub,
     required this.value,
     required this.onChanged,
-    this.handoff = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final p = Theme.of(context).mhadPalette;
     return SwitchListTile(
-      title: Row(
-        children: [
-          Expanded(child: Text(title)),
-          if (handoff)
-            Padding(
-              padding: const EdgeInsets.only(left: 6),
-              child: Icon(Icons.arrow_outward,
-                  size: 16, color: p.textMuted),
-            ),
-        ],
-      ),
+      title: Text(title),
       subtitle: Text(sub),
       value: value,
       onChanged: onChanged,

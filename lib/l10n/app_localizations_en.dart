@@ -2450,10 +2450,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickTargetOther => 'Anything else';
 
   @override
-  String get pickTargetOtherSub => 'Notes, old directive…';
+  String get pickTargetOtherSub => 'Notes · old directive · more';
 
   @override
-  String get pickTargetOtherSubMobile => 'Old directive, notes…';
+  String get pickTargetOtherSubMobile => 'Old directive · notes · more';
 
   @override
   String get pickWhatYouCanAdd => 'What you can add';
@@ -3471,6 +3471,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pastDirectiveDetailDeleteFromThisDevice2 =>
       'Delete from this device';
+
+  @override
+  String get pastDirectiveDetailDeleteOnlyAppCopy =>
+      'Removes PA MHAD’s copy only — it doesn’t revoke a signed directive.';
 
   @override
   String get pastDirectiveDetailSignedBy => 'SIGNED BY';
@@ -5447,11 +5451,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revocationRevokeNow => 'Revoke now';
-
-  @override
-  String pastDirectiveDetailTheDirectiveRemainsRegardless(Object status) {
-    return 'The directive remains $status regardless';
-  }
 
   @override
   String get pinDialogShowPasscode => 'Show passcode';
