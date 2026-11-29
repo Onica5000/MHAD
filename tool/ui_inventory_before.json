@@ -386,7 +386,6 @@
     "switch | Bold text Heavier text weight everywhere",
     "switch | Dyslexia-friendly font Atkinson Hyperlegible — clearer, easier letter shapes",
     "switch | High contrast Maximizes separation between text and background",
-    "switch | Read aloud Use your browser or device read-aloud — see the guide below",
     "switch | Reduce motion Removes screen transitions and animations"
    ],
    "unnamed_buttons": 0,
@@ -619,7 +618,7 @@
     "input | City",
     "input | County",
     "input | State",
-    "input | ZIP 12345 or 12345-6789",
+    "input | ZIP 12345",
     "button | Fill city, county & state from ZIP",
     "input | Phone number (215) 555-1234",
     "button | Continue",
@@ -750,7 +749,7 @@
     "input | State",
     "input | Street address",
     "input | ZIP",
-    "textarea | Additional limitations or instructions",
+    "textarea | Other limits or instructions",
     "textarea | Your question"
    ],
    "unnamed_buttons": 0,
@@ -822,6 +821,7 @@
    "unnamed_buttons": 0,
    "tab": [
     "button | Help",
+    "button | Exit",
     "button | No preference Let the court decide who to appoint.",
     "button | Same as my primary agent",
     "button | Same as my alternate agent",
@@ -834,8 +834,7 @@
     "button | Do I have to nominate a guardian?",
     "button | How does a court choose a guardian?",
     "textarea | Your question",
-    "button | ChatGPT",
-    "button | Claude"
+    "button | ChatGPT"
    ]
   },
   "/wizard/1?step=4": {
@@ -892,6 +891,7 @@
    ],
    "unnamed_buttons": 0,
    "tab": [
+    "button | Claude",
     "button | Gemini",
     "button | Grok",
     "button | Open ChatGPT",
@@ -905,8 +905,7 @@
     "button | Download to finish later",
     "button | Revoke a directive",
     "button | Start over",
-    "button | Find support",
-    "button | 988 · Crisis help"
+    "button | Find support"
    ]
   },
   "/wizard/1?step=5": {
@@ -951,12 +950,13 @@
     "button | Who will see the diagnoses I list?",
     "input | Doctor name",
     "input | Phone",
-    "input | Search a condition (e.g. depression, ADHD)… ICD-10",
+    "input | Search a condition… ICD-10",
     "input | Specialty",
     "textarea | Your question"
    ],
    "unnamed_buttons": 0,
    "tab": [
+    "button | 988 · Crisis help",
     "button | About you",
     "button | When this kicks in",
     "button | People I trust",
@@ -969,9 +969,8 @@
     "button | 11 Review",
     "button | Exit",
     "button | Help",
-    "input | Search a condition (e.g. depression, ADHD)… ICD-10",
-    "input | Doctor name Type a name to search the provider registry",
-    "input | Specialty"
+    "input | Search a condition… ICD-10",
+    "input | Doctor name Search by name…"
    ]
   },
   "/wizard/1?step=6": {
@@ -1021,7 +1020,7 @@
     "button | When this kicks in",
     "button | Where I want care",
     "button | Why does this section matter so much in an emergency?",
-    "input | Search a drug or class… RxTerms",
+    "input | Drug or class… RxTerms",
     "input | e.g. Hives, Swelling, Throat closing",
     "textarea | Your question",
     "textarea | e.g. I carry an epinephrine pen"
@@ -1034,7 +1033,7 @@
     "button | Material (ICD-10) Material ICD-10",
     "button | Other (ICD-10) Other ICD-10",
     "button | Exit",
-    "input | Search a drug or class… RxTerms",
+    "input | Drug or class… RxTerms",
     "button | Mild severity Mild rash, mild GI",
     "button | Moderate severity Moderate hives, swelling",
     "button | Severe severity Severe anaphylaxis · ER",
@@ -1242,6 +1241,7 @@
    ],
    "unnamed_buttons": 0,
    "tab": [
+    "button | Crisis intervention",
     "button | De-escalation techniques",
     "button | Potential crisis triggers",
     "button | Health history",
@@ -1255,8 +1255,7 @@
     "button | Reproductive health care",
     "button | Other instructions",
     "button | Crisis plan Your early-warning signs, triggers, what genuine",
-    "button | Self-binding (Ulysses) clause Acknowledge that, once a psych",
-    "button | Back"
+    "button | Self-binding (Ulysses) clause Acknowledge that, once a psych"
    ]
   },
   "/wizard/1?step=10": {
@@ -1311,6 +1310,13 @@
    ],
    "unnamed_buttons": 0,
    "tab": [
+    "button | Allergies & reactions. No information entered.",
+    "button | Medications. No information entered.",
+    "button | Exit",
+    "button | Procedures & research. No information entered.",
+    "button | Additional instructions. No information entered.",
+    "button | Run a consistency check",
+    "button | Back",
     "button | Preview",
     "button | Who can be a witness when I sign?",
     "button | What should I do with copies after I sign?",
@@ -1318,14 +1324,7 @@
     "textarea | Your question",
     "button | ChatGPT",
     "button | Claude",
-    "button | Gemini",
-    "button | Grok",
-    "button | Open ChatGPT",
-    "button | Home",
-    "button | Learn",
-    "button | Getting ready",
-    "button | Autofill",
-    "button | Ask AI"
+    "button | Gemini"
    ]
   },
   "/upload/1": {
@@ -1660,7 +1659,6 @@
    ],
    "unnamed_buttons": 0,
    "tab": [
-    "button | Back",
     "button | −",
     "button | Fit page to window FIT",
     "button | +",
@@ -1674,7 +1672,8 @@
     "checkbox | Declaration Only Treatment preferences only (no agent)",
     "checkbox | Power of Attorney Only Agent authority only (no personal pre",
     "checkbox | Supplementary legal information Additional legal reference i",
-    "checkbox | Distribution checklist & notes Blank pages for handwritten n"
+    "checkbox | Distribution checklist & notes Blank pages for handwritten n",
+    "button | Print a blank form (fill in by hand)"
    ]
   },
   "/revoke/1": {
@@ -1726,7 +1725,8 @@
     "button | 24/7 LIFELINE 988 · Crisis help Click for more information",
     "button | Ask AI",
     "button | Autofill",
-    "button | Delete from this device The directive remains Draft regardless",
+    "button | Copy to a new directive Start a new draft with these answers, then sign it with two witnes",
+    "button | Delete from this device Removes PA MHAD’s copy only — it doesn’t revoke a signed directive",
     "button | Download & print",
     "button | Download to finish later",
     "button | Find support Peer support · advocates · referrals",
@@ -1743,8 +1743,9 @@
    "unnamed_buttons": 0,
    "tab": [
     "button | Preview",
+    "button | Copy to a new directive Start a new draft with these answers",
     "button | Open the PDF Print or save for your records",
-    "button | Delete from this device The directive remains Draft regardle",
+    "button | Delete from this device Removes PA MHAD’s copy only — it doe",
     "button | Home",
     "button | Learn",
     "button | Getting ready",
@@ -1755,8 +1756,7 @@
     "button | Download to finish later",
     "button | Revoke a directive",
     "button | Start over",
-    "button | Find support Peer support · advocates · referrals",
-    "button | 24/7 LIFELINE 988 · Crisis help Click for more information"
+    "button | Find support Peer support · advocates · referrals"
    ]
   }
  },
@@ -1851,7 +1851,114 @@
     "button | Introduction, 3 sections. What an MHAD is and who should sig",
     "button | Combined form, 14 sections. Both an agent and treatment pref",
     "button | Declaration Only, 12 sections. Treatment preferences without"
-   ]
+   ],
+   "behind_tap": {
+    "Show all (117)": [
+     "button | \"Shall comply\" (statutory language) In statutory drafting, the word \"shall\" creates a mand",
+     "button | Absolute Limits on Agent Authority Regardless of what your directive says, Pennsylvania la",
+     "button | Additional Instructions or Information One of the significant benefits of filling out an A",
+     "button | Agent An individual named by a person in a Mental Health Care Power of Attorney who will m",
+     "button | Amend To change or modify by adding or subtracting language.",
+     "button | Attending Physician A physician who has primary responsibility for the treatment and care ",
+     "button | Authority Granted to Your Agent You may grant full power and authority to your agent to ma",
+     "button | Before signing — final verification Walk through this list with the printed directive in h",
+     "button | Can I include reproductive health preferences? Yes. If you are or may become pregnant, you",
+     "button | Can a minor create a Mental Health Advance Directive? Under Pennsylvania law, the principa",
+     "button | Capacity A clinical determination that a person can understand, weigh, and communicate a d",
+     "button | Chapter 54 vs Chapter 58 (the two PA advance-directive laws) Pennsylvania has two parallel",
+     "button | Choice of Treatment Facility If you have a preference for, or bad feelings toward, any par",
+     "button | Combined Form Overview Pennsylvania's law allows you to make a combined Mental Health Decl",
+     "button | Competence (vs. capacity) \"Competence\" is a legal status determined by a court (for exampl",
+     "button | Conversation with your designated agent A directive only works if your agent understands a",
+     "button | County MH/IDD program Each PA county operates a Mental Health / Intellectual Disabilities ",
+     "button | Court Petition for Irreparable Harm Under 20 Pa.C.S. §5843, if an interested party believe",
+     "button | Criminal Penalties for Tampering Under 20 Pa.C.S. §5806, it is a third-degree felony to wi",
+     "button | Declaration A writing which expresses a person's wishes and instructions for mental health",
+     "button | Declaration Overview A Declaration contains instructions to doctors, hospitals, and other ",
+     "button | Designation of Agent You may name any adult who has capacity as your agent, with the follo",
+     "button | Designation of an Alternative Agent You may wish to designate an alternative person in cas",
+     "button | Determination of Incapacity (§§5823, 5833) Under the statutory form language in 20 Pa.C.S.",
+     "button | Discussing Your Directive Before signing your directive, discuss your treatment preference",
+     "button | Distribution Checklist After executing your directive, distribute copies to: Your designat",
+     "button | Document Agent Discussions Keep a brief written record of discussions with your agent abou",
+     "button | Drug Trials Similarly, you may have the opportunity to participate in a trial related to n",
+     "button | Electroconvulsive Therapy (ECT) In some cases, a doctor may find that ECT would be an effe",
+     "button | Emergencies, commitment and your directive Being committed — voluntarily or involuntarily ",
+     "button | Execute To sign, date, and have the signature witnessed.",
+     "button | Execution You must sign and date your Declaration in this section. If you are unable to si",
+     "button | Execution You must sign and date your Power of Attorney in this section. If you are unable",
+     "button | Experimental Studies Opportunities may exist for you to participate in experimental studie",
+     "button | External Resources: NAMI, SAMHSA & More The following organizations provide valuable suppo",
+     "button | Governing Law & Execution Requirements Pennsylvania Mental Health Advance Directives are g",
+     "button | Guardian vs. Your Directive and Agent Your directive is built to protect your autonomy eve",
+     "button | How Chapter 54 (general health care) and Chapter 58 (mental health) work together Pennsylv",
+     "button | How do I find eligible witnesses? You need two adult witnesses (18+) who are NOT: Your des",
+     "button | How is my MHAD different from a regular health-care directive or living will? Pennsylvania",
+     "button | How to Revoke Your Directive You can revoke your directive at any time while you have capa",
+     "button | If a provider refuses to follow your directive — step by step Pennsylvania law (20 Pa.C.S.",
+     "button | Incapacity A clinical determination that a person lacks sufficient understanding or abilit",
+     "button | Insurance, coverage, and provider-policy limits Your directive is about consent — it makes",
+     "button | Interstate Validity Under 20 Pa.C.S. §5845, a mental health power of attorney executed in ",
+     "button | Involuntary Commitment A legal process under Pennsylvania's Mental Health Procedures Act (",
+     "button | Least restrictive alternative A foundational principle in PA mental-health law: treatment ",
+     "button | Medications If you give instructions about medications, be sure to give reasons for your d",
+     "button | Mental Health Advance Directive A document that allows a person to make choices regarding ",
+     "button | Mental Health Care Any care, treatment, service or procedure to maintain, diagnose, treat,",
+     "button | Mental Health Care Provider A person who is licensed, certified or otherwise authorized by",
+     "button | Mental Health Treatment Professional A person trained and licensed in psychiatry, social w",
+     "button | PMHCA — PA Mental Health Consumers' Association A statewide consumer-run organisation prov",
+     "button | Part I — Revocations and Amendments Revocation means that you are canceling your Directive",
+     "button | Part I — When the Combined Form Becomes Effective Decide when you want the Declaration to ",
+     "button | Part II — Additional Instructions or Information One of the significant benefits of fillin",
+     "button | Part II — Choice of Treatment Facility If you have a preference for, or bad feelings towar",
+     "button | Part II — Drug Trials Similarly, you may have the opportunity to participate in a trial re",
+     "button | Part II — Electroconvulsive Therapy (ECT) In some cases, a doctor may find that ECT would ",
+     "button | Part II — Experimental Studies Opportunities may exist for you to participate in experimen",
+     "button | Part II — Medications If you give instructions about medications, be sure to give reasons ",
+     "button | Part III — Authority Granted to Agent You may grant full power and authority to your agent",
+     "button | Part III — Designating Your Agent You may name any adult who has capacity as your agent, w",
+     "button | Part III — Designating an Alternate Agent You may wish to designate an alternative person ",
+     "button | Part IV — Nominating a Guardian If you become incapacitated, it is possible that a court m",
+     "button | Part V — Execution You must sign and date your Combined Mental Health Care Declaration and",
+     "button | Planning for Renewal Your directive automatically expires two years from the execution dat",
+     "button | Power of Attorney A writing made by a person naming someone else to make mental health car",
+     "button | Power of Attorney Overview A Power of Attorney allows you to designate someone else, calle",
+     "button | Preference as to a Court-Appointed Guardian If you become incapacitated, it is possible th",
+     "button | Preferences Regarding Drug Trials Similarly, you may have the opportunity to participate i",
+     "button | Preferences Regarding ECT In some cases, a doctor may find that ECT would be an effective ",
+     "button | Preferences Regarding Medications If you give instructions about medications, be sure to g",
+     "button | Preferences for Experimental Studies Opportunities may exist for you to participate in exp",
+     "button | Principal The person creating the directive — that is, you. The term comes from the langua",
+     "button | Protecting Against Capacity Challenges If you want extra protection against future challen",
+     "button | Provider Immunity Protections Under 20 Pa.C.S. §5805, providers acting in good faith are p",
+     "button | Provider Obligations Under Act 194 — \"shall comply\" The statutory rule. Under 20 Pa.C.S. §",
+     "button | Psychotropic Medication Medications that affect the mind, emotions, or behavior. Categorie",
+     "button | Revocations and Amendments Revocation means that you are canceling your Declaration. If yo",
+     "button | Revocations and Amendments Revocation means that you are canceling your Power of Attorney.",
+     "button | Revoke To cancel or end.",
+     "button | Sample scenario: how a directive helps during admission Here is an anonymised, composite s",
+     "button | Section 302 (emergency involuntary examination) Under 50 P.S. § 7302 of the Mental Health ",
+     "button | Section 303 (extended emergency treatment) Under 50 P.S. § 7303, a court may order extende",
+     "button | Substituted Judgment The legal standard used by mental health care agents when making deci",
+     "button | The Substituted Judgment Standard Under 20 Pa.C.S. §5836, your agent must make decisions b",
+     "button | Treatment Preferences Your Advance Directive will be less likely to be challenged if you i",
+     "button | Treatment over objection Treatment given even though the person objects at the time. Penns",
+     "button | Update Emergency Contacts Annually Phone numbers and addresses change. Review your contact",
+     "button | What are de-escalation preferences? De-escalation preferences describe what helps you calm",
+     "button | What happens when I regain capacity? If your directive took effect because you were found ",
+     "button | What if a provider says my directive is \"just a guideline\"? This is a common misunderstand",
+     "button | What if my agent is unavailable or disagrees with my wishes? If your agent is unavailable.",
+     "button | What to share with your providers Distributing the directive to your treatment team is the",
+     "button | What types of instructions should I include? A Mental Health Advance Directive is a way to",
+     "button | When Directives Conflict Under 20 Pa.C.S. §5844, if provisions of your mental health decla",
+     "button | When an Agent Loses Authority (Removal & Divorce) Under 20 Pa.C.S. §5837, an agent may be ",
+     "button | When the Declaration Becomes Effective Decide when you want the Declaration to become effe",
+     "button | When the Power of Attorney Becomes Effective Decide when you want the Power of Attorney to",
+     "button | Where to Store Your Directive Keep the original in a safe but EASY TO FIND place — let oth",
+     "button | Who should get a copy, and how do providers access it? The only way your providers will kn",
+     "button | Will my PA directive be recognized if I travel or move to another state? Pennsylvania law "
+    ]
+   }
   },
   "/assistant": {
    "title": "AI assistant · PA MHAD",
@@ -1982,7 +2089,6 @@
     "switch | Bold text Heavier text weight everywhere",
     "switch | Dyslexia-friendly font Atkinson Hyperlegible — clearer, easier letter shapes",
     "switch | High contrast Maximizes separation between text and background",
-    "switch | Read aloud Use your browser or device read-aloud — see the guide below",
     "switch | Reduce motion Removes screen transitions and animations"
    ],
    "unnamed_buttons": 0,
@@ -2168,7 +2274,7 @@
     "input | City",
     "input | County",
     "input | State",
-    "input | ZIP 12345 or 12345-6789",
+    "input | ZIP 12345",
     "button | Fill city, county & state from ZIP",
     "input | Phone number (215) 555-1234",
     "button | Ask AI about this step",
@@ -2181,7 +2287,7 @@
   "/wizard/1?step=1": {
    "title": "Your directive · PA MHAD",
    "controls": [
-    "button | A psychiatrist + one other professional find I lack capacity The standard PA Act 194 trigg",
+    "button | A psychiatrist + one other professional find I lack capacity The standard PA trigger — aft",
     "button | AI suggestion",
     "button | Ask AI about this step",
     "button | Back",
@@ -2262,7 +2368,7 @@
     "input | State",
     "input | Street address",
     "input | ZIP",
-    "textarea | Additional limitations or instructions"
+    "textarea | Other limits or instructions"
    ],
    "unnamed_buttons": 0,
    "tab": [
@@ -2406,14 +2512,14 @@
     "button | More",
     "input | Doctor name",
     "input | Phone",
-    "input | Search a condition (e.g. depression, ADHD)… ICD-10",
+    "input | Search a condition… ICD-10",
     "input | Specialty"
    ],
    "unnamed_buttons": 0,
    "tab": [
     "button | Help",
-    "input | Search a condition (e.g. depression, ADHD)… ICD-10",
-    "input | Doctor name Type a name to search the provider registry",
+    "input | Search a condition… ICD-10",
+    "input | Doctor name Search by name…",
     "input | Specialty",
     "input | Phone",
     "button | Describe a condition to find its official name Don’t know th",
@@ -2457,7 +2563,7 @@
     "button | More",
     "button | Other (ICD-10) Other ICD-10",
     "button | Severe severity Severe anaphylaxis · ER",
-    "input | Search a drug or class… RxTerms",
+    "input | Drug or class… RxTerms",
     "input | e.g. Hives, Swelling, Throat closing",
     "textarea | e.g. I carry an epinephrine pen"
    ],
@@ -2631,10 +2737,10 @@
     "button | Ask AI about this step",
     "button | Back",
     "button | Continue",
-    "button | Children & custody",
-    "button | Family notification",
-    "button | Records disclosure & limitations",
-    "button | Go to step 1 of 11"
+    "button | Continue",
+    "button | Continue",
+    "button | Continue",
+    "button | Continue"
    ]
   },
   "/wizard/1?step=10": {
@@ -2670,6 +2776,11 @@
    ],
    "unnamed_buttons": 0,
    "tab": [
+    "(body)",
+    "flutter-view | Go to step 1 of 11Go to step 2 of 11Go to step 3 of 11Go to ",
+    "button | Additional instructions. No information entered.",
+    "button | Run a consistency check",
+    "button | Go to step 1 of 11",
     "button | Go to step 2 of 11",
     "button | Go to step 3 of 11",
     "button | Go to step 4 of 11",
@@ -2679,12 +2790,7 @@
     "button | Go to step 8 of 11",
     "button | Go to step 9 of 11",
     "button | Go to step 10 of 11",
-    "button | Go to step 11 of 11",
-    "button | More",
-    "button | Exit",
-    "button | Ask AI about this step",
-    "button | Back",
-    "button | Preview"
+    "button | Go to step 11 of 11"
    ]
   },
   "/upload/1": {
@@ -3016,7 +3122,8 @@
    "title": "Past directive · PA MHAD",
    "controls": [
     "button | Ask",
-    "button | Delete from this device The directive remains Draft regardless",
+    "button | Copy to a new directive Start a new draft with these answers, then sign it with two witnes",
+    "button | Delete from this device Removes PA MHAD’s copy only — it doesn’t revoke a signed directive",
     "button | Home",
     "button | Learn",
     "button | More",
@@ -3028,8 +3135,9 @@
    "unnamed_buttons": 0,
    "tab": [
     "button | Preview",
+    "button | Copy to a new directive Start a new draft with these answers",
     "button | Open the PDF Print or save for your records",
-    "button | Delete from this device The directive remains Draft regardle",
+    "button | Delete from this device Removes PA MHAD’s copy only — it doe",
     "button | Home",
     "button | Learn",
     "button | Ask",
@@ -3037,11 +3145,10 @@
     "button | More",
     "button | Past directives Past directives",
     "button | Preview",
+    "button | Copy to a new directive Start a new draft with these answers",
     "button | Open the PDF Print or save for your records",
-    "button | Delete from this device The directive remains Draft regardle",
-    "button | Home",
-    "button | Learn",
-    "button | Ask"
+    "button | Delete from this device Removes PA MHAD’s copy only — it doe",
+    "button | Home"
    ]
   },
   "/ (More sheet open)": {
