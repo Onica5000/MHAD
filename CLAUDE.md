@@ -26,7 +26,7 @@ system* below) — extend it, don't fork it. The old Claude Design artboard/hand
 was removed 2026-06-28; do not reintroduce it or design against it.
 
 Source PDF: `docs/PA MHAD.pdf` (English, 2005) — **canon; its text stays as written** (user,
-2026-11-29). Improvement backlog: `docs/GAP_ANALYSIS_V4.md`.
+2026-11-29). Improvement backlog: `docs/GAP_ANALYSIS_V5.md` (2026-11-29; V4 and older are history).
 
 | Booklet vs today | Where | Rule |
 |---|---|---|
@@ -247,7 +247,7 @@ the Learn articles (as `main()` does) and makes `ArtImage` paint placeholders.
   Reviewer's Word copy: `tool/learn_review` (see `docs/SPANISH_STYLE.md`).
 
 ## Docs
-- Gap/improvement backlog: `docs/GAP_ANALYSIS_V4.md` (V2/V3 historical; re-scoped 2026-06-20
+- Gap/improvement backlog: `docs/GAP_ANALYSIS_V5.md` (2026-11-29; V4 May 2026, V2/V3 historical; V4 was re-scoped 2026-06-20
   for the web pivot — its old Play/Apple "Critical" items are now `deferred — native`).
 - Security scope/threat model: `docs/THREAT_MODEL.md`. Breach process: `docs/BREACH_PLAN.md`.
 

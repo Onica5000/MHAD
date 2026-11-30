@@ -1,0 +1,141 @@
+# PA MHAD Gap Analysis V5 — 2026-11-29
+
+**Supersedes** `GAP_ANALYSIS_V4.md` (May 2026). V4's items are all closed or deferred to native,
+so it no longer says what is missing.
+
+**Scope:** the shipping web app on `main` after PR #28, audited read-only. Nothing in this
+document has been fixed yet; fixes wait for the owner's go (audit, then scope).
+
+**Rule:** only Pennsylvania law applies to this MHAD (owner, 2026-11-29). Legal findings
+cover 20 Pa.C.S. Chapter 58 and the PA law it touches; other states' laws are out of scope.
+
+**Method:**
+- Live checks of every outside link and phone number.
+- PA statutes read on palegis.us.
+- Code and build inspection.
+- Accessibility measured on the release build with Playwright: every inventory route, desktop 1440 px and phone 390 px.
+- Load measured on the live site.
+
+Severity: **High** — a person is sent somewhere broken or told something wrong.
+**Medium** — a real gap in reach, language or privacy. **Low** — polish or hardening.
+**Decision** — the owner's call. **Waiting** — blocked on the owner's input.
+
+## Summary
+
+| Severity | Count | Items |
+|---|---|---|
+| High | 2 | A1, A2 (dead links) |
+| Medium | 5 | C1, C2, D1, G1, H1 |
+| Low | 8 | A3, D2, D3, D4, E1, E2, H2, H3 |
+| Improvement / watch | 2 | B1, B2 |
+| Decision | 3 | B3, C3, C4 |
+| Waiting on the owner | 1 | F1 |
+| Manual check | 1 | E3 |
+
+## A — Contacts and outside links
+
+| ID | Sev | Finding | Where | Fix |
+|---|---|---|---|---|
+| A1 | High | The NAMI link goes to `namipa.org`, which no longer resolves (no DNS; checked with curl and Chromium). NAMI's Pennsylvania state organization has been NAMI Keystone Pennsylvania since 2016. | `app_data.json` `contacts.nami.web`; Learn `supp_resources` (EN + ES) | Use `https://www.namikeystonepa.org/` (200). The national HelpLine, 1-800-950-6264, is unchanged. |
+| A2 | High | The SAMHSA advance-directives link returns 404 (`samhsa.gov/mental-health/mental-health-treatment/advance-directives`). | Learn `supp_resources` (EN + ES) | Use SAMHSA's "A Practical Guide to Psychiatric Advance Directives": `https://www.samhsa.gov/resource/ebp/practical-guide-psychiatric-advance-directives` (200). |
+| A3 | Low | Two links work only through a redirect. The FHIR export cites the old legislature URL for Act 194 (301 to palegis). The Claude key link goes to `console.anthropic.com`, which now redirects to `platform.claude.com`. | `fhir_export_service.dart:70`, `ai_provider.dart:38` | Point both at the final URLs. |
+
+**Checked and current:**
+- 988 (call or text). Veterans: 988, then press 1, or text 838255.
+- Crisis Text Line (HOME to 741741).
+- SAMHSA National Helpline, 1-800-662-4357.
+- The Trevor Project, 1-866-488-7386.
+- NAMI HelpLine and PA 211.
+- The booklet's organizations: Disability Rights Pennsylvania, PMHCA and MHAPA, corrected in PR #28.
+- The app never mentions 988's "press 3" LGBTQ+ youth option, which ended in July 2025.
+
+## B — Pennsylvania law
+
+| ID | Sev | Finding | Where | Fix |
+|---|---|---|---|---|
+| B1 | Improvement | 20 Pa.C.S. § 5512.1 says the court "shall prefer less restrictive alternatives to guardianship". Before ordering guardianship it must find each one insufficient. The listed alternatives include advance directives (powers of attorney), living wills, health care powers of attorney and health care representatives. A directive can therefore be part of avoiding guardianship. | Learn guardian sections; wizard guardian step help | One sentence in English and Spanish, worded from the statute (legal canon check). |
+| B2 | Watch | PA HB 78, the Consumer Data Privacy Act, passed the House on 2025-10-01 and was amended in the Senate in June 2026. It is not law. The app keeps no personal data on a server, so it is likely out of scope even if enacted. | — | Re-check at the next audit. |
+| B3 | Decision | The privacy policy names other states' laws (Washington MHMDA, Connecticut CTDPA, Nevada SB 370, California CCPA/CPRA). They were added on 2026-09-30 for V4-H4, before the PA-only rule. | `privacyPolicyThisAppMayBeSubject(+Handoff)` | Owner's call: keep or remove. |
+
+**Checked:**
+- 20 Pa.C.S. Chapter 58 has never been amended. All 29 sections carry only the 2004 enactment note.
+- § 5511, which the forms cite for guardian nomination, is still "Petition and hearing; independent evaluation".
+- Where today's facts differ from the 2005 booklet, the app now says so in "Current information" notes (PR #28).
+
+## C — Language (the person's language wherever possible)
+
+| ID | Sev | Finding | Where | Fix |
+|---|---|---|---|---|
+| C1 | Medium | The PDF pages the app makes itself are English for Spanish readers: about 75 strings. Legal summary ~25, checklist and notes ~18, crisis-plan attachment headings ~12, wallet card ~6, legal-language page ~5, PDF metadata ~5. The Getting-ready and questionnaire PDFs already use `AppLocalizations`, so the pattern exists. | `lib/ui/export/pdf/` (`supplementary_pdf`, `notes_pdf`, `attachments_pdf`, `wallet_card_generator`, `legal_language_pdf`, `pdf_generator`) | Move the strings to the ARB files. Legal-summary wording goes through the legal canon. The official form stays English (canon). |
+| C2 | Medium | Spanish readers are never told that 988 answers in Spanish (press 2, or text AYUDA to 988). The crisis sheet's 988 row only says "call or text 988". | `crisisSheet*`, `legalSheet988*` | Add a Spanish-language line. English readers could also get "Para español, marque 2". |
+| C3 | Decision | A Spanish official form. PA DHS's 2008 Spanish edition differs significantly from the English (see the comparison report), so a Spanish form would be translated from the English canon. | `docs/PA MHAD - Spanish.pdf` | Owner's call. |
+| C4 | Decision | The wallet card: (a) it still says "contact Pennsylvania Protection and Advocacy", as the booklet does; the number reaches Disability Rights Pennsylvania. (b) If C1 is done, which language? The card is read by providers. | `wallet_card_generator.dart` | Owner's call: current name? Spanish, English or bilingual? |
+
+**Checked:** `<html lang>` switches from `en` to `es` with the app language, and tab titles are translated.
+
+## D — Security and privacy
+
+| ID | Sev | Finding | Where | Fix |
+|---|---|---|---|---|
+| D1 | Medium | Every page load contacts Google: CanvasKit from `www.gstatic.com` and fonts from `fonts.gstatic.com`. This is disclosed, but a mental-health app could load nothing from outside hosts. | `web_smoke.py` `LOAD_HOSTS`; privacy policy | Evaluate bundling CanvasKit (the build's no-CDN web-resources option) and the fonts as assets, then tighten `LOAD_HOSTS` to none and update the policy. |
+| D2 | Low | There is no referrer policy, so NIH, MedlinePlus, openFDA, Zippopotam.us and FCC lookups learn the request came from the MHAD site. | `web/index.html` | `<meta name="referrer" content="no-referrer">` |
+| D3 | Low | There is no Content-Security-Policy. GitHub Pages can't send headers, but a `<meta>` CSP with an allow-list of hosts would make "only the named hosts" browser-enforced. | `web/index.html` | A meta CSP that allows what Flutter needs (wasm, gstatic, inline styles), proved by `web_smoke`. |
+| D4 | Low | 26 direct packages are behind. Major upgrades held back: go_router 18, sqlite3 3 / sqlite3_web 0.9 (pinned to match `web/sqlite3.wasm`), record 7, flutter_local_notifications 23, pointycastle 4. The transitive `js` package is discontinued. pub reports no security advisories, and pdf.js 6.2.108 is current. | `flutter pub outdated` | A planned upgrade pass: minor versions first; sqlite3 3 needs the wasm swap. |
+
+**Checked:** the threat model was updated on 2026-11-18 (locked progress, handoff, clipboard); the breach plan is in place.
+
+## E — Accessibility (WCAG 2.2 AA)
+
+| ID | Sev | Finding | Where | Fix |
+|---|---|---|---|---|
+| E1 | Low | Target size (2.5.8): 158 of 1,415 measured controls are under 24 px, in three real patterns. 1) In the desktop wizard's icon rail, "988 · Crisis help" and "Find support" are 22 px wide; the crisis entry should be generous. 2) On phones, the wizard step dots ("Go to step N of 11") are 28×20; they may pass the spacing exception. 3) A "Grok" chip is 71×22. Nodes 1–9 px tall were cut off at a scroll edge, not defects. | Wizard rail, step header, AI handoff chips | Rail buttons ≥44 px wide (the rail is 72 px); dots ≥24 px tall; a target-size check in `web_smoke`. |
+| E2 | Low | The passphrase fields have no autofill hints, so password managers can't save or fill them (3.3.8, accessible authentication). | `passphrase_form.dart:113–130` | `AutofillHints.newPassword` / `.password` in an `AutofillGroup`; confirm paste works on web. |
+| E3 | Manual | Can't be automated here: focus not obscured (2.4.11) under the sticky wizard bar, and a real screen-reader pass. | — | One keyboard + NVDA walk. |
+
+**Checked:** contrast (palette tests, light and dark), reduced motion, text scaling, accessible names (0 unnamed buttons), tab titles, page language.
+
+## F — Completeness
+
+| ID | Sev | Finding | Where | Fix |
+|---|---|---|---|---|
+| F1 | Waiting | Field audit O1 (one home for de-escalation and triggers) and O5 (what each AI accepts) wait on the batch-2 results from the desktop AI test kit. | `FIELD_AND_AI_AUDIT_2026-11-21.md` | Run the kit, paste the replies, score them. |
+
+**Checked:** all 81 fields are mapped to AI keys, review rows and tests (2026-11-21 audit).
+
+## G — Performance, tests, CI
+
+| ID | Sev | Finding | Where | Fix |
+|---|---|---|---|---|
+| G1 | Medium | The first load is heavy for a phone in a crisis: `main.dart.js` 7.0 MB, CanvasKit 5.4 MB and `sqlite3.wasm` 0.7 MB (decoded sizes; compression shrinks the transfer). First frame: 1.7 s on desktop, **5.2 s on emulated 9 Mbps 4G** (live site, 2026-11-29). | Build output | Deferred imports for PDF export, admin, AI providers and image/archive code; try a `--wasm` build; a load-time budget in CI. |
+
+**Checked:**
+- 1,048 tests: 81 unit files, 12 widget, 6 AI, 1 nav and 18 top-level.
+- CI takes about 6.5 min: analyze, tests, privacy sync, release build and the browser smoke test.
+- Deploy takes about 7 min.
+
+## H — Docs
+
+| ID | Sev | Finding | Where | Fix |
+|---|---|---|---|---|
+| H1 | Medium | The README, public on GitHub, says Android "APK available" and lists APK builds as current. That contradicts "only the web app exists" (owner, 2026-11-23). | `README.md:43, 89–90` | A web-only platform table; native commands under a "postponed" note. |
+| H2 | Low | Two docs describe June flows. `USER_DECISION_FLOW.md` (2026-06-24) predates the progress choice and the copy-and-paste AI. `AUDIO_QUESTIONNAIRE.md` (2026-06-21) is v1; v2 lives in `audio_questionnaire_content.dart`. | `docs/` | Mark them historical with a pointer, or regenerate. |
+| H3 | Low | V4's summary still says Spanish Learn is "off until" a native-speaker review, and that the AI-fields branch is "not merged". Both are false. | `GAP_ANALYSIS_V4.md` | Superseded by this file. |
+
+## Suggested order
+
+1. **Quick wins (minutes):**
+   - A1 and A2 (dead links).
+   - H1 (the README).
+   - D2 (the referrer policy).
+   - A3 (the redirects).
+2. **Small:**
+   - C2 (988 in Spanish).
+   - E1 and E2 (tap targets and the passphrase fields).
+   - B1 (the guardianship sentence, after a legal-canon check).
+   - H2 (old docs).
+3. **Medium:**
+   - C1 (the PDF pages in Spanish; needs C4 decided).
+   - D1 and D3 (nothing loaded from outside hosts, plus a CSP; test carefully with the smoke test).
+4. **Larger:**
+   - G1 (deferred loading).
+   - D4 (the dependency upgrade pass).
