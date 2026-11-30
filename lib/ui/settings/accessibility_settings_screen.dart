@@ -10,6 +10,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/language_toggle.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Accessibility settings. All preferences persist via SharedPreferences
 /// (see [AccessibilitySettingsNotifier]) and apply app-wide:
@@ -38,7 +39,7 @@ class AccessibilitySettingsScreen extends ConsumerWidget {
       body: Column(children: [
         const BackLink(),
         Expanded(child: ListView(
-        padding: DesignTokens.pagePadding,
+        padding: readingPagePadding(context),
         children: [
           PageHero(
             art: AppArt.miscAccessibility,
@@ -47,7 +48,6 @@ class AccessibilitySettingsScreen extends ConsumerWidget {
                 text: context.l10n.accessibilitySettingsMakeItReadable,),
             lead: context.l10n.accessibilitySettingsAdjustHowTheAppFeels,
           ),
-
 
           const SizedBox(height: 20),
           _TextSizeCard(
@@ -102,23 +102,16 @@ class AccessibilitySettingsScreen extends ConsumerWidget {
             text:
                 context.l10n.accessibilitySettingsLegalTextIsAlwaysRendered,
           ),
-          if (settings.languageCode == 'es') ...[
-            const SizedBox(height: 12),
-            InfoBanner(
-              icon: Icons.translate,
-              variant: InfoBannerVariant.warning,
-              text: context.l10n.accessibilitySettingsSpanishReviewNotice,
-            ),
-          ],
 
           const SizedBox(height: 20),
           // Read it aloud with your browser or device — see the in-app guide.
-          _ToggleRow(
-            title: context.l10n.accessibilitySettingsReadAloud,
-            sub: context.l10n.accessibilitySettingsUseYourBrowserOrDevice,
-            handoff: true,
-            value: false,
-            onChanged: null,
+          // A plain row: it was a switch that could never be turned on (greyed,
+          // with a stray ↗), which read as "unavailable" (visual review).
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(context.l10n.accessibilitySettingsReadAloud),
+            subtitle:
+                Text(context.l10n.accessibilitySettingsUseYourBrowserOrDevice),
           ),
           Align(
             alignment: Alignment.centerLeft,
@@ -287,30 +280,17 @@ class _ToggleRow extends StatelessWidget {
   final String sub;
   final bool value;
   final ValueChanged<bool>? onChanged;
-  final bool handoff;
   const _ToggleRow({
     required this.title,
     required this.sub,
     required this.value,
     required this.onChanged,
-    this.handoff = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final p = Theme.of(context).mhadPalette;
     return SwitchListTile(
-      title: Row(
-        children: [
-          Expanded(child: Text(title)),
-          if (handoff)
-            Padding(
-              padding: const EdgeInsets.only(left: 6),
-              child: Icon(Icons.arrow_outward,
-                  size: 16, color: p.textMuted),
-            ),
-        ],
-      ),
+      title: Text(title),
       subtitle: Text(sub),
       value: value,
       onChanged: onChanged,

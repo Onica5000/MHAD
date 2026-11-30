@@ -52,8 +52,9 @@ void main() {
       expect(data.contact('crisis988').phone, '988');
       expect(data.contact('paProtectionAdvocacy').phone, '1-800-692-7443');
       expect(data.contact('paProtectionAdvocacy').tdd, '1-877-375-7139');
-      expect(data.contact('pmhca').phone, '1-800-887-6422');
+      expect(data.contact('pmhca').phone, '717-221-1022');
       expect(data.contact('mhapa').phone, '1-866-578-3659');
+      expect(data.nameOf('paProtectionAdvocacy'), 'Disability Rights Pennsylvania');
       // The facilitator referral list is data-driven (4 partners).
       expect(data.referralPartners.length, 4);
       // Every partner resolves to a real named contact.

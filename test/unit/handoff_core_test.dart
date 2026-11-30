@@ -54,7 +54,8 @@ void main() {
     );
 
     String build(HandoffTask t, {String lang = 'en'}) =>
-        buildHandoffPrompt(t, languageCode: lang, paPhone: '1-800-692-7443');
+        buildHandoffPrompt(t, languageCode: lang, paName: 'Disability Rights Pennsylvania',
+            paPhone: '1-800-692-7443');
 
     test('starts with the header naming the task and what it is for', () {
       final p = build(autofill);

@@ -14,6 +14,7 @@ import 'package:mhad/ui/widgets/design/page_hero.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/utils/file_names.dart';
 import 'package:printing/printing.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// "Getting ready": what makes the directive valid, what to gather (in the
 /// wizard's order), and what to do after signing — online and printable.
@@ -59,7 +60,7 @@ class _GettingReadyScreenState extends State<GettingReadyScreen> {
           const BackLink(),
           Expanded(
             child: ListView(
-              padding: DesignTokens.pagePadding,
+              padding: readingPagePadding(context),
               children: [
                 PageHero(
                   art: AppArt.learnChecklists,
@@ -99,7 +100,17 @@ class _GettingReadyScreenState extends State<GettingReadyScreen> {
                       type: MaterialType.transparency,
                       child: Column(
                         children: [
-                          for (final item in c.items(tier)) _row(p, c, item),
+                          // Dividers: long multi-line items ran together.
+                          for (final (i, item) in c.items(tier).indexed) ...[
+                            if (i > 0)
+                              Divider(
+                                  height: 1,
+                                  thickness: 1,
+                                  indent: 16,
+                                  endIndent: 16,
+                                  color: p.border),
+                            _row(p, c, item),
+                          ],
                         ],
                       ),
                     ),
@@ -145,7 +156,8 @@ class _GettingReadyScreenState extends State<GettingReadyScreen> {
                   const SizedBox(height: 20),
                 ],
                 Text(
-                  l.assistantNotLegalOrMedicalAdvice(
+                  l.notLegalAdviceContactOrg(
+                      appData.nameOf('paProtectionAdvocacy'),
                       appData.phoneOf('paProtectionAdvocacy')),
                   style: TextStyle(
                       fontSize: 12, height: MhadType.leadingParagraph, color: p.textMuted),

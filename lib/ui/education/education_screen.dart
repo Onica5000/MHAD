@@ -289,45 +289,7 @@ class _EditorialLearnHub extends StatelessWidget {
         // of FixedExtentColumns instead of GridView so the children
         // size naturally to their content (the prototype's cards are
         // variable height).
-        LayoutBuilder(
-          builder: (ctx, constraints) {
-            const gap = 10.0;
-            // Desktop wide layout (>=1000px): render the hub tile list as a
-            // multi-column masonry grid instead of a stretched 2-column run.
-            // Cap each tile at ~360px so wide windows read as a desktop grid;
-            // narrow widths keep the existing 2-column arrangement untouched.
-            final int columns;
-            // Desktop shell active (total window width), then as many
-            // ~360px columns as the actual content width holds.
-            if (MediaQuery.sizeOf(context).width >= kWideLayoutBreakpoint) {
-              columns = (constraints.maxWidth / 360).floor().clamp(2, 4);
-            } else {
-              // Phones: one column — two at 390px clipped titles
-              // mid-word and cut excerpts to a line (visual review).
-              columns = constraints.maxWidth < 520 ? 1 : 2;
-            }
-            // Rows of EQUAL height (cards in a row match the tallest; a
-            // short last row is padded so card widths stay even).
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var i = 0; i < grid.length; i += columns) ...[
-                  if (i > 0) const SizedBox(height: gap),
-                  EqualHeightRow(
-                    gap: gap,
-                    children: [
-                      for (var j = i; j < i + columns; j++)
-                        if (j < grid.length)
-                          _GridCard(section: grid[j])
-                        else
-                          const SizedBox.shrink(),
-                    ],
-                  ),
-                ],
-              ],
-            );
-          },
-        ),
+        _CardGrid(grid: grid),
         const SizedBox(height: 24),
         // Comprehensive topic index — moved BELOW the grid (UX audit C4):
         // the pills are the hub's primary organizer for quick filtering;
@@ -369,6 +331,90 @@ class _EditorialLearnHub extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The Learn card grid. Phones get the first [_phoneCardLimit] cards and a
+/// "Show all" button, so the topic index below stays near (one column of
+/// every card was ~20,000px long). A new filter or search starts collapsed.
+class _CardGrid extends StatefulWidget {
+  const _CardGrid({required this.grid});
+
+  final List<EducationSection> grid;
+
+  @override
+  State<_CardGrid> createState() => _CardGridState();
+}
+
+class _CardGridState extends State<_CardGrid> {
+  static const _phoneCardLimit = 12;
+  bool _showAll = false;
+
+  @override
+  void didUpdateWidget(_CardGrid old) {
+    super.didUpdateWidget(old);
+    final same = old.grid.length == widget.grid.length &&
+        (widget.grid.isEmpty || old.grid.first.id == widget.grid.first.id);
+    if (!same) _showAll = false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (ctx, constraints) {
+        const gap = 10.0;
+        // Desktop wide layout (>=1000px): render the hub tile list as a
+        // multi-column masonry grid instead of a stretched 2-column run.
+        // Cap each tile at ~360px so wide windows read as a desktop grid;
+        // narrow widths keep the existing 2-column arrangement untouched.
+        final int columns;
+        // Desktop shell active (total window width), then as many
+        // ~360px columns as the actual content width holds.
+        if (MediaQuery.sizeOf(context).width >= kWideLayoutBreakpoint) {
+          columns = (constraints.maxWidth / 360).floor().clamp(2, 4);
+        } else {
+          // Phones: one column — two at 390px clipped titles
+          // mid-word and cut excerpts to a line (visual review).
+          columns = constraints.maxWidth < 520 ? 1 : 2;
+        }
+        // Phones: the first dozen cards, then "Show all" — one column of
+        // every card put the topic index ~20,000px down (code review,
+        // 2026-11-23; option (a), the user's pick).
+        final limited = columns == 1 &&
+            !_showAll &&
+            widget.grid.length > _phoneCardLimit;
+        final shown = limited
+            ? widget.grid.take(_phoneCardLimit).toList()
+            : widget.grid;
+        // Rows of EQUAL height (cards in a row match the tallest; a
+        // short last row is padded so card widths stay even).
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < shown.length; i += columns) ...[
+              if (i > 0) const SizedBox(height: gap),
+              EqualHeightRow(
+                gap: gap,
+                children: [
+                  for (var j = i; j < i + columns; j++)
+                    if (j < shown.length)
+                      _GridCard(section: shown[j])
+                    else
+                      const SizedBox.shrink(),
+                ],
+              ),
+            ],
+            if (limited) ...[
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: () => setState(() => _showAll = true),
+                child: Text(context.l10n.learnShowAllCards(widget.grid.length)),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }

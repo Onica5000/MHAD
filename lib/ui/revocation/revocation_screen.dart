@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:mhad/ui/widgets/design/design_card.dart';
 import 'package:mhad/ui/widgets/design/back_link.dart';
 import 'package:mhad/ui/widgets/design/page_hero.dart';
 import 'package:mhad/ui/theme/app_art.dart';
@@ -13,6 +14,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/status_pill.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Revocation flow (v2 prototype `m-revoke`, v3 canonical PA statutory
 /// wording).
@@ -126,7 +128,7 @@ class _RevocationScreenState extends ConsumerState<RevocationScreen> {
       body: Column(children: [
         const BackLink(),
         Expanded(child: ListView(
-        padding: DesignTokens.pagePadding,
+        padding: readingPagePadding(context),
         children: [
           // Editorial 'PERMANENT ACTION' pill replaces what was the
           // AppBar's title. The 38pt 'Are you sure?' headline below
@@ -204,25 +206,49 @@ class _RevocationScreenState extends ConsumerState<RevocationScreen> {
           // Specific list: agents + preferred doctor (loaded via repository
           // would require additional plumbing; we surface the categories the
           // user manually picks).
-          for (final cat in _genericNotifyCategories(context))
-            CheckboxListTile(
-              title: Text(cat),
-              subtitle: Text(
-                _notifyPicked.contains(cat)
-                    ? context.l10n.revocationWillBeReferencedInYour
-                    : context.l10n.revocationTapToInclude,
-                style: Theme.of(context).textTheme.bodySmall,
+          // One framed list, checkbox first, like every other tick list in
+          // the app (the box sat at the far right — visual review).
+          DesignCard(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            radius: DesignTokens.inputRadius,
+            hoverLift: false,
+            child: Material(
+              type: MaterialType.transparency,
+              child: Column(
+                children: [
+                  for (final (i, cat)
+                      in _genericNotifyCategories(context).indexed) ...[
+                    if (i > 0)
+                      Divider(
+                          height: 1,
+                          thickness: 1,
+                          indent: 16,
+                          endIndent: 16,
+                          color: Theme.of(context).mhadPalette.border),
+                    CheckboxListTile(
+                      title: Text(cat),
+                      subtitle: Text(
+                        _notifyPicked.contains(cat)
+                            ? context.l10n.revocationWillBeReferencedInYour
+                            : context.l10n.revocationTapToInclude,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      value: _notifyPicked.contains(cat),
+                      onChanged: (v) => setState(() {
+                        if (v == true) {
+                          _notifyPicked.add(cat);
+                        } else {
+                          _notifyPicked.remove(cat);
+                        }
+                      }),
+                      controlAffinity: ListTileControlAffinity.leading,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                    ),
+                  ],
+                ],
               ),
-              value: _notifyPicked.contains(cat),
-              onChanged: (v) => setState(() {
-                if (v == true) {
-                  _notifyPicked.add(cat);
-                } else {
-                  _notifyPicked.remove(cat);
-                }
-              }),
-              contentPadding: EdgeInsets.zero,
             ),
+          ),
 
           const SizedBox(height: 16),
           Card(

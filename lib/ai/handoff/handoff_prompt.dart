@@ -14,11 +14,12 @@ String handoffHeader(HandoffTask task, int version) =>
 /// the task's own instructions (shared with the API path), and — when an
 /// answer comes back — the strict JSON rules and the no-attachment guard.
 ///
-/// [paPhone] fills `{paPhone}` in the legal facts from the app's contact data
-/// (one definition of the number).
+/// [paName] and [paPhone] fill `{paName}` / `{paPhone}` in the legal facts
+/// from the app's contact data (one definition of each).
 String buildHandoffPrompt(
   HandoffTask task, {
   required String languageCode,
+  required String paName,
   required String paPhone,
   AiHandoffData? data,
 }) {
@@ -26,6 +27,7 @@ String buildHandoffPrompt(
   String fill(String s) => s
       .replaceAll('{task}', task.kind.tag)
       .replaceAll('{ref}', task.ref)
+      .replaceAll('{paName}', paName)
       .replaceAll('{paPhone}', paPhone)
       .replaceAll('{attachment}',
           d.attachmentName(languageCode, task.attachment.name));

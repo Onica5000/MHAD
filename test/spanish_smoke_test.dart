@@ -153,7 +153,9 @@ void main() {
     }
   }
 
-  testWidgets('es · accessibility shows the machine-translation notice',
+  // The notice was removed (user, 2026-11-29) along with turning the Spanish
+  // Learn articles on; nothing on the page should still say it.
+  testWidgets('es · accessibility has no machine-translation notice',
       (tester) async {
     SharedPreferences.setMockInitialValues({'mhad_a11y_language': 'es'});
     initRouter(
@@ -175,7 +177,8 @@ void main() {
     await tester.pumpAndSettle();
     appRouter.go(AppRoutes.accessibility);
     await tester.pumpAndSettle();
-    expect(find.textContaining('hablante nativo'), findsOneWidget);
+    expect(find.textContaining('hablante nativo'), findsNothing);
+    expect(find.textContaining('herramientas automáticas'), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
     await db.close();

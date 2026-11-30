@@ -59,7 +59,8 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            context.l10n.assistantDisclaimerNotLegalOrMedical(
+            context.l10n.notLegalAdviceContactOrg(
+                appData.nameOf('paProtectionAdvocacy'),
                 appData.phoneOf('paProtectionAdvocacy')),
             style: t.bodySmall,
           ),

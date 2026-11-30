@@ -761,7 +761,7 @@ extension _PipelineReviewUi on _PipelineScreenState {
                 Icon(Icons.auto_awesome, size: 11, color: p.primary),
                 const SizedBox(width: 4),
                 Text(
-                  context.l10n.reviewAiReadThisPhoto,
+                  context.l10n.reviewFromYourAi,
                   style: TextStyle(
                     fontSize: 12, letterSpacing: MhadType.trackingLabel,
                     fontWeight: FontWeight.w700,
@@ -775,7 +775,7 @@ extension _PipelineReviewUi on _PipelineScreenState {
       ),
       const SizedBox(height: 12),
       Text(
-        context.l10n.reviewHeresWhatWeRead,
+        context.l10n.reviewHeresWhatYourAiFound,
         style: EditorialHeading.styleFor(context, HeadingLevel.page).copyWith(color: p.text),
       ),
       const SizedBox(height: 6),

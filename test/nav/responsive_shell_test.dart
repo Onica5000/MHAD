@@ -11,6 +11,7 @@ import 'package:mhad/providers/assistant_providers.dart';
 import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/bottom_nav.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 import 'package:mhad/ui/widgets/design/responsive_shell.dart';
 import 'package:mhad/ui/widgets/design/web_sidebar.dart';
 
@@ -237,15 +238,29 @@ void main() {
     double pageWidth(WidgetTester tester, String loc) =>
         tester.getSize(find.byKey(pageKey(loc))).width;
 
-    testWidgets('reading routes are capped at kReadingMaxWidth and centered',
-        (tester) async {
+    testWidgets(
+        'reading routes span the content area; ReadingInset centres the '
+        'kReadingMaxWidth column', (tester) async {
+      // Full-width page: its scrollbar sits at the window edge and the wheel
+      // scrolls over the margins (it used to be a 760px box with the
+      // scrollbar mid-screen — visual review, 2026-11-23).
       await pumpShell(tester, size: desktop, initial: AppRoutes.settings);
-      expect(pageWidth(tester, AppRoutes.settings), kReadingMaxWidth);
+      final area = contentArea(tester);
+      expect(pageWidth(tester, AppRoutes.settings), area);
+      expect(tester.getTopLeft(find.byKey(pageKey(AppRoutes.settings))).dx,
+          tester.getTopRight(find.byType(WebSidebar)).dx);
+      final page = tester.element(find.byKey(pageKey(AppRoutes.settings)));
+      expect(ReadingInset.of(page),
+          closeTo((area - kReadingMaxWidth) / 2, 0.01));
+      expect(readingPagePadding(page).left,
+          closeTo(DesignTokens.pageGutter + (area - kReadingMaxWidth) / 2, 0.01));
+    });
 
-      // Centered: equal gutters either side within the content area.
-      final sidebarRight = tester.getTopRight(find.byType(WebSidebar)).dx;
-      final rect = tester.getRect(find.byKey(pageKey(AppRoutes.settings)));
-      expect(rect.left - sidebarRight, closeTo(desktop.width - rect.right, 1));
+    testWidgets('fill routes get no reading inset', (tester) async {
+      await pumpShell(tester, size: desktop, initial: AppRoutes.home);
+      expect(
+          ReadingInset.of(tester.element(find.byKey(pageKey(AppRoutes.home)))),
+          0);
     });
 
     for (final loc in const [

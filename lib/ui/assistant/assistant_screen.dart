@@ -378,7 +378,8 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                   : SemanticColors.warningTextLight;
               return Semantics(
                 label:
-                    context.l10n.assistantDisclaimerNotLegalOrMedical(
+                    context.l10n.notLegalAdviceContactOrg(
+                        appData.nameOf('paProtectionAdvocacy'),
                         appData.phoneOf('paProtectionAdvocacy')),
                 container: true,
                 child: Container(
@@ -397,7 +398,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          context.l10n.assistantNotLegalOrMedicalAdvice(appData.phoneOf('paProtectionAdvocacy')),
+                          context.l10n.notLegalAdviceContactOrg(
+                              appData.nameOf('paProtectionAdvocacy'),
+                              appData.phoneOf('paProtectionAdvocacy')),
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,

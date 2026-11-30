@@ -8,6 +8,7 @@ import 'package:mhad/providers/app_providers.dart';
 import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/wizard/steps/execution_step.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Post-wizard, pre-summary sign-on-paper instructions screen.
 ///
@@ -78,21 +79,29 @@ class _SignScreenState extends ConsumerState<SignScreen> {
     }
     return Scaffold(
       backgroundColor: p.scaffoldBackground,
-      body: Column(
-        children: [
-          // "Back to review" returns to the wizard (Review is its last step);
-          // Sign is not a wizard step, so there is no "Save & exit" here.
-          BackLink(
-            label: context.l10n.signScreenBackToReview,
-            onTap: () => context.go(AppRoutes.wizardRoute(widget.directiveId)),
+      // Sign is a full-bleed route, so it centres its own reading column and
+      // hands the inset to "‹ Back to review" too (it sat at the far left).
+      body: LayoutBuilder(
+        builder: (context, box) => ReadingInset(
+          inset: readingInsetFor(box.maxWidth),
+          child: Column(
+            children: [
+              // "Back to review" returns to the wizard (Review is its last
+              // step); Sign is not a wizard step, so no "Save & exit" here.
+              BackLink(
+                label: context.l10n.signScreenBackToReview,
+                onTap: () =>
+                    context.go(AppRoutes.wizardRoute(widget.directiveId)),
+              ),
+              Expanded(
+                child: ExecutionStep(
+                  directiveId: widget.directiveId,
+                  formType: _formType!,
+                ),
+              ),
+            ],
           ),
-          Expanded(
-            child: ExecutionStep(
-              directiveId: widget.directiveId,
-              formType: _formType!,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

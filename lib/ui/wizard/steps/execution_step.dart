@@ -11,6 +11,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/ui/wizard/widgets/wizard_help_button.dart';
 import 'package:mhad/ui/wizard/wizard_mixins.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// "Make it legal — with a pen." — the prototype `ScrSign` print-and-sign
 /// instructions screen (mobile.jsx::ScrSign L884-980), adopted per user
@@ -72,11 +73,11 @@ class _ExecutionStepState extends ConsumerState<ExecutionStep>
         ? SemanticColors.warningTextDark
         : SemanticColors.warningTextLight;
 
-    // Sign is a full-bleed route: centre a reading column (~760px) with
-    // padding so the instructions don't stretch across a wide monitor.
-    return LayoutBuilder(builder: (context, box) {
-      final side = box.maxWidth > 800 ? (box.maxWidth - 760) / 2 : 20.0;
-      return ListView(
+    // The Sign screen provides the reading inset (one definition,
+    // reading_width.dart), so the instructions keep the same column as every
+    // other reading page instead of stretching across a wide monitor.
+    final side = DesignTokens.pageGutter + ReadingInset.of(context);
+    return ListView(
       padding: widget.embedded
           ? const EdgeInsets.symmetric(horizontal: 4)
           : EdgeInsets.fromLTRB(side, 8, side, 32),
@@ -268,7 +269,6 @@ class _ExecutionStepState extends ConsumerState<ExecutionStep>
         ),
       ],
     );
-    });
   }
 }
 

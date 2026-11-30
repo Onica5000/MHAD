@@ -128,7 +128,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get agentAuthority => 'Autoridad y Límites del Agente';
 
   @override
-  String get guardianNomination => 'Nominación de Tutor';
+  String get guardianNomination => 'Nominación de tutor';
 
   @override
   String get review => 'Revisar';
@@ -580,7 +580,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get personalInfoStepZip => 'Código postal';
 
   @override
-  String get personalInfoStepZipHint => '12345 o 12345-6789';
+  String get personalInfoStepZipHint => '12345';
 
   @override
   String get personalInfoStepZipHelper =>
@@ -729,7 +729,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardianNomSameAsPrimaryHint =>
-      'La opción más sencilla. El tribunal no está obligado a seguirla, pero es una orientación de peso.';
+      'La opción más sencilla. El tribunal debe seguir su propuesta, salvo que haya causa justificada.';
 
   @override
   String get guardianNomSameAsAlternate =>
@@ -748,7 +748,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardianNomHelp =>
-      'Su propuesta no es obligatoria: el tribunal la tendrá en cuenta, pero toma la decisión final sobre a quién nombrar.';
+      'Si un tribunal alguna vez nombra un tutor, debe seguir su propuesta más reciente, salvo por causa justificada o inhabilitación.';
 
   @override
   String get guardianNomOptionalIntro =>
@@ -763,7 +763,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardianNomPickWhatFits =>
-      'Elija lo que mejor le convenga: su propuesta es una orientación para el tribunal, no una instrucción obligatoria.';
+      'Elija lo que mejor le convenga. El tribunal debe seguir su propuesta, salvo que haya causa justificada o la persona esté inhabilitada.';
 
   @override
   String get guardianNomNomineeFullName =>
@@ -796,8 +796,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get diagnosesSearchHint =>
-      'Busque una condición (p. ej., depresión, TDAH)…';
+  String get diagnosesSearchHint => 'Busque una condición…';
 
   @override
   String get diagnosesClearSearch => 'Borrar búsqueda';
@@ -846,8 +845,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get diagnosesDoctorName => 'Nombre del médico';
 
   @override
-  String get diagnosesDoctorNameHint =>
-      'Escriba un nombre para buscar en el registro de proveedores';
+  String get diagnosesDoctorNameHint => 'Busque por nombre…';
 
   @override
   String get diagnosesNpiNote =>
@@ -922,7 +920,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get allergiesKindMaterial => 'Material';
 
   @override
-  String get allergiesSearchDrugHint => 'Busque un medicamento o una clase…';
+  String get allergiesSearchDrugHint => 'Medicamento o clase…';
 
   @override
   String get allergiesSearchFoodHint => 'Busque alérgenos alimentarios…';
@@ -1491,7 +1489,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get effCondTriggerTwoSubtitle =>
-      'El criterio habitual de la Ley 194 de PA: dos profesionales calificados certifican que usted no puede tomar decisiones sobre su tratamiento de salud mental.';
+      'El criterio habitual de PA: después de examinarlo, un psiquiatra y otro profesional calificado determinan que usted no puede tomar decisiones sobre su tratamiento de salud mental.';
 
   @override
   String get effCondTriggerCourtTitle =>
@@ -1772,11 +1770,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wizardHelpLearnMore => 'Más información';
-
-  @override
-  String wizardHelpQuestionsContact(String phone) {
-    return '¿Preguntas? Comuníquese con PA Protection & Advocacy: $phone';
-  }
 
   @override
   String get neverWantCrossAddTitle =>
@@ -2230,6 +2223,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'La IA no pudo generar sugerencias adicionales.';
 
   @override
+  String autofillEffectiveConditionFallback(String conditions) {
+    return 'Esta directiva entra en vigor cuando no pueda tomar decisiones sobre mi tratamiento de salud mental, según lo determinen un psiquiatra y otro profesional calificado después de examinarme. Condiciones pertinentes: $conditions.';
+  }
+
+  @override
+  String get autofillLabelPreferredFacilityType => 'Tipo de centro preferido';
+
+  @override
+  String get autofillLabelFacilitySettingsToAvoid =>
+      'Tipos de centro que quiero evitar';
+
+  @override
   String pipelineAutofillProblem(String error) {
     return 'El autocompletado tuvo un problema. $error';
   }
@@ -2502,10 +2507,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pickTargetOther => 'Cualquier otra cosa';
 
   @override
-  String get pickTargetOtherSub => 'Notas, directiva anterior…';
+  String get pickTargetOtherSub => 'Notas · directiva anterior · más';
 
   @override
-  String get pickTargetOtherSubMobile => 'Directiva anterior, notas…';
+  String get pickTargetOtherSubMobile => 'Directiva anterior · notas · más';
 
   @override
   String get pickWhatYouCanAdd => 'Qué puede añadir';
@@ -2832,14 +2837,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reviewSectionGuardian => 'Tutor';
 
   @override
-  String get reviewAiReadThisPhoto => 'LA IA LEYÓ ESTA FOTO';
-
-  @override
-  String get reviewHeresWhatWeRead => 'Esto es lo que leímos.';
-
-  @override
   String get reviewHowToIntro =>
-      'Estos son los datos que la IA extrajo de su documento. Así se usa esta página:';
+      'Estos son los datos que su IA extrajo de su documento. Así se usa esta página:';
+
+  @override
+  String get reviewFromYourAi => 'DE SU IA';
+
+  @override
+  String get reviewHeresWhatYourAiFound => 'Esto es lo que encontró su IA.';
 
   @override
   String get reviewHowToChecked =>
@@ -3191,7 +3196,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewWebIntro =>
-      'PA MHAD le pide a su navegador un solo permiso: el micrófono, y solo cuando usted toca el micrófono para dictar. No se recopila nada en segundo plano.';
+      'PA MHAD le pide a su navegador dos permisos, y solo cuando los usa: el micrófono, cuando lo toca para dictar, y leer lo que copió, cuando toca “Pegar la respuesta”. No se recopila nada en segundo plano.';
+
+  @override
+  String get permissionsOverviewWebIntroApi =>
+      'PA MHAD le pide a su navegador dos permisos, y solo cuando los usa: el micrófono, cuando lo toca para dictar o grabar, y la cámara, cuando toma una foto para Autocompletar. No se recopila nada en segundo plano.';
 
   @override
   String get permissionsOverviewWhatThisAppMayAsk =>
@@ -3200,6 +3209,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permissionsOverviewBiometricsPasscode =>
       'Biometría / código de acceso';
+
+  @override
+  String get permissionsOverviewBiometrics => 'Biometría';
 
   @override
   String get permissionsOverviewNotifications => 'Notificaciones';
@@ -3212,6 +3224,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewContacts => 'Contactos';
+
+  @override
+  String get permissionsOverviewClipboard => 'Portapapeles';
+
+  @override
+  String get permissionsOverviewClipboardWebUsedFor =>
+      'Leer la respuesta que copió de su IA, cuando toca “Pegar la respuesta”.';
+
+  @override
+  String get permissionsOverviewClipboardOnlyOnTap =>
+      'Solo se lee cuando toca “Pegar la respuesta”; nunca en segundo plano';
+
+  @override
+  String get permissionsOverviewClipboardCleared =>
+      'Se borra después de pegar, para que la respuesta no quede ahí';
+
+  @override
+  String get permissionsOverviewClipboardByHand =>
+      '¿Prefiere no permitirlo? Péguela a mano en el cuadro';
+
+  @override
+  String get permissionsOverviewClipboardStatus =>
+      'Se usa para “Pegar la respuesta”; su navegador puede preguntar antes';
 
   @override
   String get makeItFindableADirectiveOnlyHelpsIf =>
@@ -3501,8 +3536,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Copiar a una nueva directiva';
 
   @override
-  String get pastDirectiveDetailStartWithTheseAnswersComing =>
-      'Empezar con estas respuestas; llegará con el flujo de renovación';
+  String get pastDirectiveDetailStartWithTheseAnswers =>
+      'Empiece un nuevo borrador con estas respuestas y luego fírmelo ante dos testigos.';
+
+  @override
+  String get pastDirectiveDetailCopiedAsDraft =>
+      'Se copió como un nuevo borrador. Revíselo y luego imprímalo, fírmelo y féchelo ante dos testigos; la firma anterior no se traslada.';
 
   @override
   String get pastDirectiveDetailOpenThePdf => 'Abrir el PDF';
@@ -3514,6 +3553,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get pastDirectiveDetailDeleteFromThisDevice2 =>
       'Eliminar de este dispositivo';
+
+  @override
+  String get pastDirectiveDetailDeleteOnlyAppCopy =>
+      'Solo elimina la copia de PA MHAD; no revoca una directiva firmada.';
 
   @override
   String get pastDirectiveDetailSignedBy => 'FIRMADA POR';
@@ -4346,11 +4389,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get assistantApiKeySettings => 'Configuración de la clave de API';
 
   @override
-  String assistantDisclaimerNotLegalOrMedical(String phone) {
-    return 'Aviso: no es asesoramiento legal ni médico. Para preguntas legales, comuníquese con PA Protection and Advocacy: $phone ';
-  }
-
-  @override
   String get assistantAskAQuestionAboutYour =>
       'Haga una pregunta sobre su directiva…';
 
@@ -4516,17 +4554,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get legalSheetResourcesAssistance => 'Recursos y asistencia';
-
-  @override
-  String get legalSheetPaProtectionAdvocacy => 'PA Protection & Advocacy';
-
-  @override
-  String get legalSheetPaMentalHealthConsumersAssociation =>
-      'PA Mental Health Consumers’ Association';
-
-  @override
-  String get legalSheetMentalHealthAssociationInPennsylvania =>
-      'Mental Health Association in Pennsylvania';
 
   @override
   String get legalSheet988SuicideCrisisLifeline =>
@@ -4797,7 +4824,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aiConsistencyConsistencyCheckCheckedAtReview =>
-      'Verificación de coherencia · revisada en Revisión';
+      'Verificación de coherencia · hecha en el paso Revisión';
 
   @override
   String get aiConsistencyCheckingYourDirective => 'Revisando su directiva';
@@ -5115,7 +5142,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewManagedByBrowser =>
-      'Los permisos los administra su navegador, no esta aplicación. Use la configuración del sitio junto a la barra de direcciones para revisar o desactivar el micrófono.';
+      'Los permisos los administra su navegador, no esta aplicación. Use la configuración del sitio junto a la barra de direcciones para revisarlos o desactivar cualquiera de ellos.';
 
   @override
   String get permissionsOverviewNoAnalyticsNoTrackingPixels =>
@@ -5525,11 +5552,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get revocationRevokeNow => 'Revocar ahora';
 
   @override
-  String pastDirectiveDetailTheDirectiveRemainsRegardless(Object status) {
-    return 'La directiva sigue $status de todos modos';
-  }
-
-  @override
   String get pinDialogShowPasscode => 'Mostrar código';
 
   @override
@@ -5589,13 +5611,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String learnAiPanelPiiStripped(Object nameToUpperCase) {
     return '● $nameToUpperCase · SIN DATOS PERSONALES';
-  }
-
-  @override
-  String educationArticleDetailQuestionsContactPaProtectionAdvocacy(
-    Object paProtectionAdvocacy,
-  ) {
-    return '¿Preguntas? Comuníquese con PA Protection & Advocacy: $paProtectionAdvocacy';
   }
 
   @override
@@ -5681,11 +5696,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String assistantOlderMessagesWereTrimmedTo(Object trimmedCount) {
     return 'Se recortaron $trimmedCount mensajes antiguos para ajustarse al límite de contexto de la IA. Los mensajes recientes se conservan.';
-  }
-
-  @override
-  String assistantNotLegalOrMedicalAdvice(Object paProtectionAdvocacy) {
-    return 'No es asesoramiento legal ni médico. Para preguntas legales, comuníquese con PA Protection & Advocacy: $paProtectionAdvocacy';
   }
 
   @override
@@ -5930,7 +5940,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get feAiUnreachable =>
-      'No se pudo conectar con el servicio de IA. Revise su conexión a internet. Si usa la aplicación web, es posible que la política de seguridad de su navegador también bloquee a este proveedor; Gemini y Claude funcionan en el navegador.';
+      'No se pudo conectar con el servicio de IA. Revise su conexión a internet. Es posible que la política de seguridad de su navegador también bloquee a este proveedor; Gemini y Claude funcionan en el navegador.';
 
   @override
   String get feNoInternet =>
@@ -5942,7 +5952,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get feBlocked =>
-      'No se pudo conectar con el servicio de IA: la solicitud se bloqueó o la conexión falló. Revise su conexión a internet y, si usa la aplicación web, pruebe Gemini o Claude, que funcionan en el navegador.';
+      'No se pudo conectar con el servicio de IA: la solicitud se bloqueó o la conexión falló. Revise su conexión a internet o pruebe Gemini o Claude, que funcionan en el navegador.';
 
   @override
   String get feRateLimited =>
@@ -5987,7 +5997,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewUnlockingEncryptedOnDeviceStorage =>
-      'Desbloquear el almacenamiento cifrado en el dispositivo (solo en la aplicación nativa; la aplicación web no lo usa).';
+      'Desbloquear el almacenamiento cifrado en este dispositivo.';
 
   @override
   String get permissionsOverviewUsedOnlyToVerifyYour =>
@@ -6014,7 +6024,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewBiometricsWebUsedFor =>
-      'PA MHAD nunca pide su huella ni su rostro.';
+      'PA MHAD nunca pide su huella ni su rostro. La frase de acceso que puede proteger su progreso guardado es aparte: solo se usa en su navegador y nunca se guarda.';
 
   @override
   String get permissionsOverviewNotificationsWebUsedFor =>
@@ -6025,8 +6035,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'PA MHAD no usa su cámara. Para completar datos a partir de una foto, adjúntela en su propia IA desde la página Autocompletar; en un teléfono, la aplicación de su IA puede tomar la foto.';
 
   @override
+  String get permissionsOverviewCameraApiUsedFor =>
+      'Tomar una foto de un documento para Autocompletar (el botón “Tomar una foto”).';
+
+  @override
+  String get permissionsOverviewCameraApiStatus =>
+      'Se usa para fotos de Autocompletar; su navegador pregunta antes';
+
+  @override
   String get permissionsOverviewContactsWebUsedFor =>
-      'PA MHAD nunca lee su libreta de direcciones; usted escribe los datos de cada persona.';
+      'PA MHAD nunca lee su libreta de direcciones. Usted escribe los datos de cada persona, o Autocompletar los completa a partir de un documento que adjunta en su propia IA.';
 
   @override
   String get permissionsOverviewRemindingYouAboutWitnessSigning =>
@@ -6050,7 +6068,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewSnappingAPhotoOfYour =>
-      'Tomar una foto de su identificación, etiquetas de medicamentos o listas de afecciones para extraer campos con ayuda de la IA. Disponible en una versión futura.';
+      'Tomar una foto de su identificación, etiquetas de medicamentos o listas de afecciones para Autocompletar.';
 
   @override
   String get permissionsOverviewPhotoIsSentToAi =>
@@ -6069,12 +6087,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usted revisa cada campo antes de que se use';
 
   @override
-  String get permissionsOverviewNotYetWiredFeatureIn =>
-      'Aún no conectado: función de una versión futura';
+  String get permissionsOverviewNotYetWiredFeatureIn => 'No disponible';
 
   @override
   String get permissionsOverviewSpeakingLongFormAnswersE =>
-      'Dictar respuestas largas (por ejemplo, “algo más”) en lugar de escribirlas. Disponible en una versión futura.';
+      'Dictar respuestas largas (por ejemplo, “algo más”) en lugar de escribirlas.';
 
   @override
   String get permissionsOverviewMicWebUsedFor =>
@@ -6091,6 +6108,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permissionsOverviewMicWebNothingKept =>
       'PA MHAD no guarda el audio; usted revisa el texto en el campo';
+
+  @override
+  String get permissionsOverviewMicApiNote =>
+      'Con su propia clave de IA configurada, una grabación también puede enviarse a ese servicio de IA para transcribirla';
 
   @override
   String get permissionsOverviewMicWebStatus =>
@@ -6114,7 +6135,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsOverviewPickingAnAgentOrWitness =>
-      'Elegir un agente o testigo de su libreta de direcciones en lugar de escribir sus datos. Disponible en una versión futura.';
+      'Elegir un agente o testigo de su libreta de direcciones en lugar de escribir sus datos.';
 
   @override
   String get permissionsOverviewWeNeverUploadYourContacts =>
@@ -6363,6 +6384,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get educationNoResultsFound => 'No se encontraron resultados.';
 
   @override
+  String learnShowAllCards(int count) {
+    return 'Mostrar todas ($count)';
+  }
+
+  @override
   String educationNoResultsFor(String query) {
     return 'No hay resultados para “$query”';
   }
@@ -6463,6 +6489,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get legalSheetYourRightsUnderAct194 => 'Sus derechos según la Ley 194';
+
+  @override
+  String questionsContactOrg(String org, String phone) {
+    return '¿Preguntas? Comuníquese con $org: $phone';
+  }
+
+  @override
+  String notLegalAdviceContactOrg(String org, String phone) {
+    return 'No es asesoramiento legal ni médico. Para preguntas legales, comuníquese con $org: $phone';
+  }
+
+  @override
+  String contactFormerlyNamed(String name) {
+    return 'Antes conocida como $name';
+  }
 
   @override
   String get legalSheet247FreeConfidential => '24/7, gratis y confidencial';
@@ -7119,7 +7160,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stepSubtitleGuardianNomination =>
-      'Es poco común, pero conviene planificarlo. Un tribunal nombra al tutor y debe elegir a la persona que usted proponga, salvo que haya un buen motivo para no hacerlo; y usted decide si un tutor podría anular esta directiva.';
+      'Es poco común, pero conviene planificarlo: a quién debe nombrar un tribunal como su tutor y si un tutor podría anular esta directiva.';
 
   @override
   String get stepSubtitleWhereIWantCare =>
@@ -7131,7 +7172,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stepSubtitleMedications =>
-      'Lo que toma ahora (para su equipo de atención) y los medicamentos que rechaza, limita o prefiere. Sus proveedores deben respetar sus rechazos y límites, salvo en los casos limitados que permite la Ley 194.';
+      'Lo que toma ahora (para su equipo de atención) y los medicamentos que rechaza, limita o prefiere.';
 
   @override
   String get stepSubtitleAllergies =>
@@ -7139,7 +7180,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stepSubtitleProceduresResearch =>
-      'Según la ley de PA, tres tratamientos requieren su consentimiento explícito. Defina cada uno; su agente solo puede decidirlos si usted elige “Mi agente decidirá”.';
+      'Según la ley de PA, estos tres tratamientos necesitan sus instrucciones específicas; defina cada uno.';
 
   @override
   String get stepSubtitleAnythingElse =>
@@ -7279,7 +7320,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String llmNetworkError(String provider, String detail) {
-    return 'No se pudo conectar con $provider ($detail). Revise su conexión a internet. Si usa la aplicación web, es posible que la política CORS de su navegador también bloquee a este proveedor; Gemini y Claude funcionan en el navegador.';
+    return 'No se pudo conectar con $provider ($detail). Revise su conexión a internet. Es posible que la política CORS de su navegador también bloquee a este proveedor; Gemini y Claude funcionan en el navegador.';
   }
 
   @override
@@ -7311,7 +7352,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get importNewerVersion =>
-      'Este archivo se creó con una versión más reciente de la aplicación. Actualícela para abrirlo.';
+      'Este archivo se guardó con una versión más reciente de PA MHAD. Vuelva a cargar esta página para obtener la versión más reciente y luego abra el archivo de nuevo.';
 
   @override
   String get importNoDirectiveData =>
@@ -7402,10 +7443,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accessibilitySettingsTextSizeHuge => 'Muy grande';
 
   @override
-  String get accessibilitySettingsSpanishReviewNotice =>
-      'La traducción al español se hizo con ayuda de herramientas automáticas y todavía no la ha revisado un hablante nativo. Si alguna redacción no está clara, cambie a inglés para verificarla. El PDF de su directiva siempre se genera en inglés.';
-
-  @override
   String get settingsThemeAuto => 'Automático';
 
   @override
@@ -7413,12 +7450,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsThemeDark => 'Oscuro';
-
-  @override
-  String get settingsStatusWebTab => '● SE CONSERVA EN ESTA PESTAÑA';
-
-  @override
-  String get settingsStatusWebLocked => '● COPIA BLOQUEADA EN ESTE DISPOSITIVO';
 
   @override
   String settingsStatusNative(String mode, String auth) {
@@ -7490,6 +7521,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get educationSourceOfficialBooklet => 'DEL FOLLETO OFICIAL';
+
+  @override
+  String get learnCurrentInfoTitle => 'Información actual';
+
+  @override
+  String learnCurrentInfoChecked(String date) {
+    return 'Comprobado el $date';
+  }
+
+  @override
+  String learnCurrentInfoOpenSource(String site) {
+    return 'Abrir $site';
+  }
 
   @override
   String get commonLoading => 'Cargando';

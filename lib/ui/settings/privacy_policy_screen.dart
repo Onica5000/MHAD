@@ -8,6 +8,7 @@ import 'package:mhad/ui/theme/app_art.dart';
 import 'package:mhad/l10n/l10n.dart';
 import 'package:mhad/data/app_data/app_data.dart';
 import 'package:mhad/ui/disclaimer/disclaimer_screen.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// In-app privacy policy accessible from settings and disclaimer screen.
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -30,7 +31,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           const BackLink(),
           Expanded(
             child: SingleChildScrollView(
-        padding: DesignTokens.pagePadding,
+        padding: readingPagePadding(context),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

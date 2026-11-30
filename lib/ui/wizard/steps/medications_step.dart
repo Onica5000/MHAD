@@ -584,50 +584,61 @@ class _MedTable extends StatelessWidget {
                         ],
                       ),
                     ),
-                    if (onMedlineInfo != null || onFdaInfo != null)
-                      Padding(
-                        // Centres the 48px button on the name field.
-                        padding: const EdgeInsets.only(top: 4),
-                        child: ListenableBuilder(
-                        listenable: rows[i].nameCtrl,
-                        builder: (context, _) {
-                          final name = rows[i].nameCtrl.text.trim();
-                          if (name.isEmpty) return const SizedBox.shrink();
-                          return PopupMenuButton<String>(
-                            icon: Icon(Icons.info_outline, color: cs.primary),
-                            tooltip: context.l10n.medsStepLearnAbout(name),
-                            onSelected: (v) {
-                              if (v == 'medline') onMedlineInfo?.call(name);
-                              if (v == 'fda') onFdaInfo?.call(name);
+                    // Phones: the two buttons stack in one 48px column, so the
+                    // name, dosage and notes fields get ~48px more — long names
+                    // like "QUEtiapine (Oral Pill)" were cut off (2026-11-29).
+                    Flex(
+                      direction: MediaQuery.sizeOf(context).width < 600
+                          ? Axis.vertical
+                          : Axis.horizontal,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (onMedlineInfo != null || onFdaInfo != null)
+                          Padding(
+                            // Centres the 48px button on the name field.
+                            padding: const EdgeInsets.only(top: 4),
+                            child: ListenableBuilder(
+                            listenable: rows[i].nameCtrl,
+                            builder: (context, _) {
+                              final name = rows[i].nameCtrl.text.trim();
+                              if (name.isEmpty) return const SizedBox.shrink();
+                              return PopupMenuButton<String>(
+                                icon: Icon(Icons.info_outline, color: cs.primary),
+                                tooltip: context.l10n.medsStepLearnAbout(name),
+                                onSelected: (v) {
+                                  if (v == 'medline') onMedlineInfo?.call(name);
+                                  if (v == 'fda') onFdaInfo?.call(name);
+                                },
+                                itemBuilder: (_) => [
+                                  if (onMedlineInfo != null)
+                                    PopupMenuItem(
+                                      value: 'medline',
+                                      child: Text(context.l10n.medsStepMedlineInfo),
+                                    ),
+                                  if (onFdaInfo != null)
+                                    PopupMenuItem(
+                                      value: 'fda',
+                                      child: Text(context.l10n.medsStepFdaInfo),
+                                    ),
+                                ],
+                              );
                             },
-                            itemBuilder: (_) => [
-                              if (onMedlineInfo != null)
-                                PopupMenuItem(
-                                  value: 'medline',
-                                  child: Text(context.l10n.medsStepMedlineInfo),
-                                ),
-                              if (onFdaInfo != null)
-                                PopupMenuItem(
-                                  value: 'fda',
-                                  child: Text(context.l10n.medsStepFdaInfo),
-                                ),
-                            ],
-                          );
-                        },
-                      ),
-                      ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: IconButton(
-                        icon:
-                            const Icon(Icons.remove_circle_outline),
-                        color: cs.error,
-                        tooltip: rows[i].nameCtrl.text.isEmpty
-                            ? context.l10n.medsStepRemoveDefault
-                            : context.l10n.removeNamed(
-                                rows[i].nameCtrl.text),
-                        onPressed: () => onRemove(i),
-                      ),
+                          ),
+                          ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: IconButton(
+                            icon:
+                                const Icon(Icons.remove_circle_outline),
+                            color: cs.error,
+                            tooltip: rows[i].nameCtrl.text.isEmpty
+                                ? context.l10n.medsStepRemoveDefault
+                                : context.l10n.removeNamed(
+                                    rows[i].nameCtrl.text),
+                            onPressed: () => onRemove(i),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),

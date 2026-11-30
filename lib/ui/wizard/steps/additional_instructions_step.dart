@@ -10,6 +10,7 @@ import 'package:mhad/l10n/l10n.dart';
 import 'package:mhad/providers/app_providers.dart';
 import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
+import 'package:mhad/ui/widgets/design/design_card.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/ui/wizard/widgets/ai_suggest_button.dart';
 import 'package:mhad/ui/wizard/widgets/example_text_button.dart';
@@ -188,6 +189,8 @@ class _AdditionalInstructionsStepState
       String guidance,
       String description) {
     return ExpansionTile(
+      shape: const Border(),
+      collapsedShape: const Border(),
       title: Text(title),
       children: [
         Padding(
@@ -273,6 +276,8 @@ class _AdditionalInstructionsStepState
   Widget _buildRecordsDisclosureSection() {
     final cs = Theme.of(context).colorScheme;
     return ExpansionTile(
+      shape: const Border(),
+      collapsedShape: const Border(),
       title: Text(context.l10n.addlInstrRecordsTitle),
       children: [
         Padding(
@@ -336,111 +341,114 @@ class _AdditionalInstructionsStepState
             ],
           ),
           const SizedBox(height: 8),
-          _buildSection(
-            'Activities & Environment',
-            l10n.addlInstrActivitiesTitle,
-            _activitiesCtrl,
-            l10n.addlInstrActivitiesHint,
-            'preferences about daily activities, physical environment, use of restraints or seclusion during treatment',
-            l10n.addlInstrActivitiesDescription,
-          ),
-          _buildSection(
-            'Crisis Intervention',
-            l10n.reviewLabelCrisis,
-            _crisisCtrl,
-            l10n.addlInstrCrisisHint,
-            'specific things that help or make things worse during a mental health crisis, based on past experience',
-            l10n.addlInstrCrisisDescription,
-          ),
-          _buildSection(
-            'De-escalation Techniques',
-            l10n.addlInstrDeescTitle,
-            _deescalationCtrl,
-            l10n.addlInstrDeescHint,
-            'techniques and strategies that calm you during distress — '
-            'for example, listening to music, going for a walk, deep '
-            'breathing, speaking with a specific person, being in a '
-            'quiet room, or using a weighted blanket',
-            l10n.addlInstrDeescDescription,
-          ),
-          _buildSection(
-            'Potential Crisis Triggers',
-            l10n.addlInstrTriggersTitle,
-            _triggersCtrl,
-            l10n.addlInstrTriggersHint,
-            'situations or stimuli that may worsen a crisis — for example, '
-            'loud environments, specific conversation topics, being touched '
-            'without permission, being alone, or certain people or settings',
-            l10n.addlInstrTriggersDescription,
-          ),
-          _buildSection(
-            'Health History',
-            l10n.reviewLabelHh,
-            _healthHistoryCtrl,
-            l10n.addlInstrHealthHistoryHint,
-            'relevant mental health history including diagnoses, past hospitalizations, and treatments that did or did not work',
-            l10n.addlInstrHealthHistoryDescription,
-          ),
-          _buildSection(
-            'Dietary Preferences',
-            l10n.addlInstrDietaryTitle,
-            _dietaryCtrl,
-            l10n.addlInstrDietaryHint,
-            'dietary restrictions, food allergies, religious dietary requirements, and food preferences',
-            l10n.addlInstrDietaryDescription,
-          ),
-          _buildSection(
-            'Religious & Spiritual',
-            l10n.addlInstrReligiousTitle,
-            _religiousCtrl,
-            l10n.addlInstrReligiousHint,
-            'religious affiliation, spiritual practices, need for chaplain or clergy access during treatment',
-            l10n.addlInstrReligiousDescription,
-          ),
-          _buildSection(
-            'Children & Custody',
-            l10n.addlInstrChildrenTitle,
-            _childrenCustodyCtrl,
-            l10n.addlInstrChildrenHint,
-            'instructions for the care and custody of minor children if you are hospitalized',
-            l10n.addlInstrChildrenDescription,
-          ),
-          _buildSection(
-            'Family Notification',
-            l10n.addlInstrFamilyNotifyTitle,
-            _familyNotificationCtrl,
-            l10n.addlInstrFamilyNotifyHint,
-            'who should be notified of your hospitalization, how to contact them, and what information may be shared',
-            l10n.addlInstrFamilyNotifyDescription,
-          ),
-          _buildRecordsDisclosureSection(),
-          _buildSection(
-            'Pet Care',
-            l10n.reviewStepPetCare,
-            _petCustodyCtrl,
-            l10n.addlInstrPetCareHint,
-            'instructions for care and custody of pets if you are hospitalized',
-            l10n.addlInstrPetCareDescription,
-          ),
-          _buildSection(
-            'Reproductive Health Care',
-            l10n.addlInstrReproTitle,
-            _reproductiveCtrl,
-            l10n.addlInstrReproHint,
-            'reproductive health care preferences during a mental health '
-            'crisis — for example, pregnancy testing before medication '
-            'changes, contraception preferences, or reproductive health '
-            'conditions your treatment team should be aware of',
-            l10n.addlInstrReproDescription,
-          ),
-          _buildSection(
-            'Other Instructions',
-            l10n.addlInstrOtherTitle,
-            _otherCtrl,
-            l10n.addlInstrOtherHint,
-            'any additional instructions for your treatment team or agent not addressed in the sections above',
-            l10n.addlInstrOtherDescription,
-          ),
+          // One framed list (it was loose text with its own left edge).
+          _TopicList(children: [
+            _buildSection(
+              'Activities & Environment',
+              l10n.addlInstrActivitiesTitle,
+              _activitiesCtrl,
+              l10n.addlInstrActivitiesHint,
+              'preferences about daily activities, physical environment, use of restraints or seclusion during treatment',
+              l10n.addlInstrActivitiesDescription,
+            ),
+            _buildSection(
+              'Crisis Intervention',
+              l10n.reviewLabelCrisis,
+              _crisisCtrl,
+              l10n.addlInstrCrisisHint,
+              'specific things that help or make things worse during a mental health crisis, based on past experience',
+              l10n.addlInstrCrisisDescription,
+            ),
+            _buildSection(
+              'De-escalation Techniques',
+              l10n.addlInstrDeescTitle,
+              _deescalationCtrl,
+              l10n.addlInstrDeescHint,
+              'techniques and strategies that calm you during distress — '
+              'for example, listening to music, going for a walk, deep '
+              'breathing, speaking with a specific person, being in a '
+              'quiet room, or using a weighted blanket',
+              l10n.addlInstrDeescDescription,
+            ),
+            _buildSection(
+              'Potential Crisis Triggers',
+              l10n.addlInstrTriggersTitle,
+              _triggersCtrl,
+              l10n.addlInstrTriggersHint,
+              'situations or stimuli that may worsen a crisis — for example, '
+              'loud environments, specific conversation topics, being touched '
+              'without permission, being alone, or certain people or settings',
+              l10n.addlInstrTriggersDescription,
+            ),
+            _buildSection(
+              'Health History',
+              l10n.reviewLabelHh,
+              _healthHistoryCtrl,
+              l10n.addlInstrHealthHistoryHint,
+              'relevant mental health history including diagnoses, past hospitalizations, and treatments that did or did not work',
+              l10n.addlInstrHealthHistoryDescription,
+            ),
+            _buildSection(
+              'Dietary Preferences',
+              l10n.addlInstrDietaryTitle,
+              _dietaryCtrl,
+              l10n.addlInstrDietaryHint,
+              'dietary restrictions, food allergies, religious dietary requirements, and food preferences',
+              l10n.addlInstrDietaryDescription,
+            ),
+            _buildSection(
+              'Religious & Spiritual',
+              l10n.addlInstrReligiousTitle,
+              _religiousCtrl,
+              l10n.addlInstrReligiousHint,
+              'religious affiliation, spiritual practices, need for chaplain or clergy access during treatment',
+              l10n.addlInstrReligiousDescription,
+            ),
+            _buildSection(
+              'Children & Custody',
+              l10n.addlInstrChildrenTitle,
+              _childrenCustodyCtrl,
+              l10n.addlInstrChildrenHint,
+              'instructions for the care and custody of minor children if you are hospitalized',
+              l10n.addlInstrChildrenDescription,
+            ),
+            _buildSection(
+              'Family Notification',
+              l10n.addlInstrFamilyNotifyTitle,
+              _familyNotificationCtrl,
+              l10n.addlInstrFamilyNotifyHint,
+              'who should be notified of your hospitalization, how to contact them, and what information may be shared',
+              l10n.addlInstrFamilyNotifyDescription,
+            ),
+            _buildRecordsDisclosureSection(),
+            _buildSection(
+              'Pet Care',
+              l10n.reviewStepPetCare,
+              _petCustodyCtrl,
+              l10n.addlInstrPetCareHint,
+              'instructions for care and custody of pets if you are hospitalized',
+              l10n.addlInstrPetCareDescription,
+            ),
+            _buildSection(
+              'Reproductive Health Care',
+              l10n.addlInstrReproTitle,
+              _reproductiveCtrl,
+              l10n.addlInstrReproHint,
+              'reproductive health care preferences during a mental health '
+              'crisis — for example, pregnancy testing before medication '
+              'changes, contraception preferences, or reproductive health '
+              'conditions your treatment team should be aware of',
+              l10n.addlInstrReproDescription,
+            ),
+            _buildSection(
+              'Other Instructions',
+              l10n.addlInstrOtherTitle,
+              _otherCtrl,
+              l10n.addlInstrOtherHint,
+              'any additional instructions for your treatment team or agent not addressed in the sections above',
+              l10n.addlInstrOtherDescription,
+            ),
+          ]),
 
           // Optional add-ons, moved here from Settings (2026-06-13). Each opens
           // its own full screen, which keeps the complete explanation; these
@@ -521,6 +529,38 @@ class _AdditionalInstructionsStepState
               ),
               const SizedBox(width: 8),
               Icon(Icons.chevron_right, color: p.textMuted, size: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The topic sections as one card with dividers between them. A transparent
+/// Material keeps each tile's tap ink visible on the card; the clip keeps it
+/// inside the rounded corners.
+class _TopicList extends StatelessWidget {
+  const _TopicList({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Theme.of(context).mhadPalette;
+    return DesignCard(
+      padding: EdgeInsets.zero,
+      hoverLift: false,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(DesignTokens.cardRadius),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            children: [
+              for (final (i, child) in children.indexed) ...[
+                if (i > 0) Divider(height: 1, thickness: 1, color: p.border),
+                child,
+              ],
             ],
           ),
         ),

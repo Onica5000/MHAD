@@ -28,6 +28,7 @@ import 'package:mhad/domain/model/directive.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/ui/widgets/fda_label_dialog.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// "Are you experiencing these side effects?" — for the user's CURRENT
 /// medications the AI lists common, well-documented side effects; the user
@@ -259,7 +260,7 @@ class _SideEffectsScreenState extends ConsumerState<SideEffectsScreen> {
             child: _loading
                 ? const PageLoading()
                 : ListView(
-                    padding: DesignTokens.pagePadding,
+                    padding: readingPagePadding(context),
                     children: [
                       PageHero(
                         art: AppArt.flowSideEffects,

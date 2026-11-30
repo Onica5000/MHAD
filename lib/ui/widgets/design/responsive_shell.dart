@@ -6,6 +6,9 @@ import 'package:mhad/ui/route_titles.dart';
 import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/widgets/design/bottom_nav.dart';
 import 'package:mhad/ui/widgets/design/web_sidebar.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
+
+export 'package:mhad/ui/widgets/design/reading_width.dart' show kReadingMaxWidth;
 
 /// Width threshold at which we switch from the mobile layout to the desktop
 /// fixed-sidebar layout. Matches the prototype's web breakpoint.
@@ -29,12 +32,8 @@ const double kWideLayoutBreakpoint = 1000;
 // screens (content floated in a centered island, detached from the sidebar)
 // and over-widened prose to ~1100px.
 
-/// Reading measure for [WebCenter]-style screens — prose, forms, flow, and
-/// single-column detail screens. Mirrors the prototype's 620–720px column;
-/// 760 also matches the repo's existing wizard form-column width. Centered in
-/// the content area, so the surplus falls as symmetric gutters — the design's
-/// editorial intent for these screens.
-const double kReadingMaxWidth = 760;
+// The reading measure, [kReadingMaxWidth], lives in reading_width.dart (one
+// definition, also used by pages that centre themselves); exported below.
 
 /// Upper bound for FILL screens. The prototype fills 100% with no cap, but it
 /// was drawn at 1200px artboards; on a real ultra-wide monitor an unbounded
@@ -314,10 +313,15 @@ class ResponsiveShell extends StatelessWidget {
                 // child an exact width so it can never self-collapse.
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final cap = fills ? kFillMaxWidth : kReadingMaxWidth;
-                    final w = constraints.maxWidth < cap
+                    // Both kinds get the content area (up to kFillMaxWidth).
+                    // READING pages keep their [kReadingMaxWidth] column
+                    // through [ReadingInset] instead of a 760px box, so their
+                    // scrollbar sits at the window edge and the wheel scrolls
+                    // over the margins too (visual review, 2026-11-23).
+                    final w = constraints.maxWidth < kFillMaxWidth
                         ? constraints.maxWidth
-                        : cap;
+                        : kFillMaxWidth;
+                    final inset = fills ? 0.0 : readingInsetFor(w);
                     // The gutters beside a capped page take the page
                     // background (they used to show the bare white canvas,
                     // so reading routes looked like a floating strip).
@@ -326,14 +330,17 @@ class ResponsiveShell extends StatelessWidget {
                       child: ClipRect(
                         child: Align(
                           // FILL: flush to the sidebar (top-left).
-                          // READING: centered reading column.
+                          // READING: centered (only on ultra-wide windows).
                           alignment:
                               fills ? Alignment.topLeft : Alignment.topCenter,
                           child: SizedBox(
                             width: w,
-                            child: FocusTraversalOrder(
-                              order: const NumericFocusOrder(1),
-                              child: FocusTraversalGroup(child: page),
+                            child: ReadingInset(
+                              inset: inset,
+                              child: FocusTraversalOrder(
+                                order: const NumericFocusOrder(1),
+                                child: FocusTraversalGroup(child: page),
+                              ),
                             ),
                           ),
                         ),

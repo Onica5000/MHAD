@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mhad/ai/ai_assistant.dart';
 import 'package:mhad/ui/router.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// "Get help" / Facilitator mode (v2 prototype `m-facilitator`, v3 re-spec).
 ///
@@ -50,7 +51,7 @@ class FacilitatorScreen extends StatelessWidget {
           const BackLink(),
           Expanded(
             child: ListView(
-              padding: DesignTokens.pagePadding,
+              padding: readingPagePadding(context),
               children: [
                 PageHero(
                   art: AppArt.flowFacilitator,
@@ -80,12 +81,17 @@ class FacilitatorScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 // Referral partners come from app_data.json (assets/data) so the
-                // numbers/links can be updated without touching code.
+                // numbers/links can be updated without touching code. The
+                // number is the contact's own (one definition), not typed
+                // again into the line.
                 for (final partner in appData.referralPartners)
                   _ReferralRow(
                     label: partner.contact.name,
-                    sub: partner.sub.forLanguage(
-                        Localizations.localeOf(context).languageCode),
+                    sub: [
+                      partner.sub.forLanguage(
+                          Localizations.localeOf(context).languageCode),
+                      ?partner.contact.phone,
+                    ].join(' · '),
                     onCall: partner.contact.phone == null
                         ? null
                         : () => _tel(context, partner.contact.phone!),
@@ -322,7 +328,10 @@ class _ReferralRow extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Text(sub, style: Theme.of(context).textTheme.bodySmall),
+                    // No-break spaces round the "·": a wrap left it dangling at
+                    // a line end ("Statewide peer support ·" / number).
+                    Text(sub.replaceAll(' · ', '\u00A0·\u00A0'),
+                        style: Theme.of(context).textTheme.bodySmall),
                   ],
                 ),
               ),

@@ -76,7 +76,8 @@ Future<Uint8List> buildGettingReadyPdf(AppLocalizations l, {FormType? form}) asy
         ],
         pw.SizedBox(height: 14),
         pw.Text(
-          _safe(l.assistantNotLegalOrMedicalAdvice(appData.phoneOf('paProtectionAdvocacy'))),
+          _safe(l.notLegalAdviceContactOrg(
+              appData.nameOf('paProtectionAdvocacy'), appData.phoneOf('paProtectionAdvocacy'))),
           style: pw.TextStyle(fontSize: 9, color: kDarkGrey),
         ),
       ],

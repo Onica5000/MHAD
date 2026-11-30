@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mhad/data/app_data/app_data.dart' show appData;
 import 'package:mhad/ui/widgets/design/back_link.dart';
 import 'package:mhad/ui/widgets/design/page_hero.dart';
 import 'package:mhad/ui/theme/app_art.dart';
@@ -9,6 +10,7 @@ import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/utils/platform_utils.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// In-app privacy & permissions overview.
 ///
@@ -27,11 +29,152 @@ import 'package:mhad/utils/platform_utils.dart';
 ///
 /// Reachable from Settings → AI & Privacy → "Privacy & permissions".
 class PermissionsOverviewScreen extends StatelessWidget {
-  const PermissionsOverviewScreen({super.key});
+  const PermissionsOverviewScreen({super.key, this.web = kIsWeb});
+
+  /// The web layout (tests set it; `kIsWeb` is false under flutter_test).
+  final bool web;
 
   @override
   Widget build(BuildContext context) {
     final p = Theme.of(context).mhadPalette;
+    final l = context.l10n;
+    // Copy-and-paste AI (what people see) vs the hidden API path: the API
+    // path has a camera button and no paste step (every paste flow is
+    // `!apiModeVisible`), so the page follows the same switch.
+    final api = appData.ai.apiModeVisible;
+    final osManaged = platformIsMobile
+        ? l.permissionsOverviewAvailableOsManaged
+        : l.permissionsOverviewNotApplicableOnThisPlatform;
+
+    // One definition per permission. Web: never a "native app" or a "later
+    // release" (only the web app exists; user, 2026-11-23); native-only
+    // promises would read as claims there, so web cards carry none.
+    final biometrics = _Permission(
+      icon: Icons.fingerprint,
+      title: web
+          ? l.permissionsOverviewBiometrics
+          : l.permissionsOverviewBiometricsPasscode,
+      usedFor: web
+          ? l.permissionsOverviewBiometricsWebUsedFor
+          : l.permissionsOverviewUnlockingEncryptedOnDeviceStorage,
+      promises: web ? const [] : [
+        l.permissionsOverviewUsedOnlyToVerifyYour,
+        l.permissionsOverviewBiometricDataNeverLeavesThe,
+        l.permissionsOverviewNoBiometricDataIsSent,
+        l.permissionsOverviewFallsBackToAPasscode,
+      ],
+      statusLine: web ? l.permissionsOverviewNotUsed : osManaged,
+      inUse: !web && platformIsMobile,
+    );
+    final notifications = _Permission(
+      icon: Icons.notifications_outlined,
+      title: l.permissionsOverviewNotifications,
+      usedFor: web
+          ? l.permissionsOverviewNotificationsWebUsedFor
+          : l.permissionsOverviewRemindingYouAboutWitnessSigning,
+      promises: web ? const [] : [
+        l.permissionsOverviewYouChooseWhichRemindersTo,
+        l.permissionsOverviewNotificationsAreScheduledLocallyOn,
+        l.permissionsOverviewNoContentPiiDirectiveText,
+        l.permissionsOverviewDisablePerCategoryInDevice,
+      ],
+      statusLine: web ? l.permissionsOverviewNotUsed : osManaged,
+      inUse: !web && platformIsMobile,
+    );
+    // Copy-and-paste: photos are attached in the person's own AI. The API
+    // path's Autofill has a "Take a photo" button (code review, 2026-11-23).
+    final camera = _Permission(
+      icon: Icons.camera_alt_outlined,
+      title: l.permissionsOverviewCamera,
+      usedFor: web
+          ? (api
+              ? l.permissionsOverviewCameraApiUsedFor
+              : l.permissionsOverviewCameraWebUsedFor)
+          : l.permissionsOverviewSnappingAPhotoOfYour,
+      promises: web ? const [] : [
+        l.permissionsOverviewPhotoIsSentToAi,
+        l.permissionsOverviewPhotoIsDiscardedRightAfter,
+        l.permissionsOverviewNothingIsSavedToYour,
+        l.permissionsOverviewYouReviewEveryFieldBefore,
+      ],
+      statusLine: web
+          ? (api
+              ? l.permissionsOverviewCameraApiStatus
+              : l.permissionsOverviewNotUsed)
+          : l.permissionsOverviewNotYetWiredFeatureIn,
+      inUse: web && api,
+    );
+    // The web app's dictation (voice_record_overlay) uses the browser's own
+    // speech service — what the privacy policy says.
+    final microphone = _Permission(
+      icon: Icons.mic_outlined,
+      title: l.permissionsOverviewMicrophone,
+      usedFor: web
+          ? l.permissionsOverviewMicWebUsedFor
+          : l.permissionsOverviewSpeakingLongFormAnswersE,
+      promises: web
+          ? [
+              l.permissionsOverviewMicWebAsksFirst,
+              l.permissionsOverviewMicWebSpeechService,
+              l.permissionsOverviewMicWebNothingKept,
+              if (api) l.permissionsOverviewMicApiNote,
+            ]
+          : [
+              l.permissionsOverviewAudioIsProcessedOnDevice,
+              l.permissionsOverviewIfSentToAiFor,
+              l.permissionsOverviewTranscriptStaysInYourSession,
+              l.permissionsOverviewToggleOffAtAnyTime,
+            ],
+      statusLine: web
+          ? l.permissionsOverviewMicWebStatus
+          : l.permissionsOverviewNotYetWiredFeatureIn,
+      inUse: web,
+    );
+    final contacts = _Permission(
+      icon: Icons.contacts_outlined,
+      title: l.permissionsOverviewContacts,
+      usedFor: web
+          ? l.permissionsOverviewContactsWebUsedFor
+          : l.permissionsOverviewPickingAnAgentOrWitness,
+      promises: web ? const [] : [
+        l.permissionsOverviewWeNeverUploadYourContacts,
+        l.permissionsOverviewSearchRunsLocallyOnThis,
+        l.permissionsOverviewOnlyTheContactYouPick,
+        l.permissionsOverviewYouCanRevokeAccessIn,
+      ],
+      statusLine: web
+          ? l.permissionsOverviewNotUsed
+          : l.permissionsOverviewNotYetWiredFeatureIn,
+      inUse: false,
+    );
+    // "Paste the answer" reads the clipboard; Chrome / Edge ask first,
+    // Firefox / Safari confirm the paste (code review, 2026-11-23).
+    final clipboard = _Permission(
+      icon: Icons.content_paste_outlined,
+      title: l.permissionsOverviewClipboard,
+      usedFor: l.permissionsOverviewClipboardWebUsedFor,
+      promises: [
+        l.permissionsOverviewClipboardOnlyOnTap,
+        l.permissionsOverviewClipboardCleared,
+        l.permissionsOverviewClipboardByHand,
+      ],
+      statusLine: l.permissionsOverviewClipboardStatus,
+      inUse: true,
+    );
+
+    // Web: what PA MHAD asks for first (the intro names them), then ONE card
+    // for everything it never uses — four separate "Not used" cards were most
+    // of the page (2026-11-23). Other builds keep a card per permission.
+    final List<_Permission> cards;
+    final List<_Permission> notUsed;
+    if (web) {
+      cards = [microphone, if (api) camera else clipboard];
+      notUsed = [biometrics, notifications, if (!api) camera, contacts];
+    } else {
+      cards = [biometrics, notifications, camera, microphone, contacts];
+      notUsed = const [];
+    }
+
     return Scaffold(
       backgroundColor: p.scaffoldBackground,
       // Prototype ScrPermission (mobile-extra2.jsx L114-200) uses CrisisBar
@@ -40,143 +183,160 @@ class PermissionsOverviewScreen extends StatelessWidget {
       body: Column(children: [
         const BackLink(),
         Expanded(child: ListView(
-        padding: DesignTokens.pagePadding,
+        padding: readingPagePadding(context),
         children: [
           PageHero(
             art: AppArt.miscPrivacy,
-            eyebrow: context.l10n.permissionsOverviewWhatThisAppMayAsk,
+            eyebrow: l.permissionsOverviewWhatThisAppMayAsk,
             title: EditorialHeading(
-              text: context.l10n.permissionsOverviewOnlyWhatWeNeed,
+              text: l.permissionsOverviewOnlyWhatWeNeed,
             ),
-            lead: kIsWeb
-                ? context.l10n.permissionsOverviewWebIntro
-                : context.l10n.permissionsOverviewPaMhadRequestsSystemPermissions,
+            lead: web
+                ? (api
+                    ? l.permissionsOverviewWebIntroApi
+                    : l.permissionsOverviewWebIntro)
+                : l.permissionsOverviewPaMhadRequestsSystemPermissions,
           ),
           const SizedBox(height: 20),
-          _PermissionCard(
-            icon: Icons.fingerprint,
-            title: context.l10n.permissionsOverviewBiometricsPasscode,
-            // Web: what PA MHAD does and doesn't do — never a "native app" or a
-            // "later release" (only the web app exists; user, 2026-11-23).
-            usedFor: kIsWeb
-                ? context.l10n.permissionsOverviewBiometricsWebUsedFor
-                : context.l10n.permissionsOverviewUnlockingEncryptedOnDeviceStorage,
-            // Native-only promises would read as claims on the web.
-            promises: kIsWeb ? const <String>[] : [
-              context.l10n.permissionsOverviewUsedOnlyToVerifyYour,
-              context.l10n.permissionsOverviewBiometricDataNeverLeavesThe,
-              context.l10n.permissionsOverviewNoBiometricDataIsSent,
-              context.l10n.permissionsOverviewFallsBackToAPasscode,
-            ],
-            statusLine: kIsWeb
-                ? context.l10n.permissionsOverviewNotUsed
-                : platformIsMobile
-                    ? context.l10n.permissionsOverviewAvailableOsManaged
-                    : context.l10n.permissionsOverviewNotApplicableOnThisPlatform,
-            statusOk: !kIsWeb && platformIsMobile,
-          ),
-          const SizedBox(height: 12),
-          _PermissionCard(
-            icon: Icons.notifications_outlined,
-            title: context.l10n.permissionsOverviewNotifications,
-            usedFor: kIsWeb
-                ? context.l10n.permissionsOverviewNotificationsWebUsedFor
-                : context.l10n.permissionsOverviewRemindingYouAboutWitnessSigning,
-            promises: kIsWeb ? const <String>[] : [
-              context.l10n.permissionsOverviewYouChooseWhichRemindersTo,
-              context.l10n.permissionsOverviewNotificationsAreScheduledLocallyOn,
-              context.l10n.permissionsOverviewNoContentPiiDirectiveText,
-              context.l10n.permissionsOverviewDisablePerCategoryInDevice,
-            ],
-            statusLine: kIsWeb
-                ? context.l10n.permissionsOverviewNotUsed
-                : platformIsMobile
-                    ? context.l10n.permissionsOverviewAvailableOsManaged
-                    : context.l10n.permissionsOverviewNotApplicableOnThisPlatform,
-            statusOk: !kIsWeb && platformIsMobile,
-          ),
-          const SizedBox(height: 12),
-          _PermissionCard(
-            icon: Icons.camera_alt_outlined,
-            title: context.l10n.permissionsOverviewCamera,
-            usedFor: kIsWeb
-                ? context.l10n.permissionsOverviewCameraWebUsedFor
-                : context.l10n.permissionsOverviewSnappingAPhotoOfYour,
-            // The web app never uses the camera: with the copy-and-paste AI,
-            // photos are attached in the person's own AI service.
-            promises: kIsWeb ? const <String>[] : [
-              context.l10n.permissionsOverviewPhotoIsSentToAi,
-              context.l10n.permissionsOverviewPhotoIsDiscardedRightAfter,
-              context.l10n.permissionsOverviewNothingIsSavedToYour,
-              context.l10n.permissionsOverviewYouReviewEveryFieldBefore,
-            ],
-            statusLine: kIsWeb
-                ? context.l10n.permissionsOverviewNotUsed
-                : context.l10n.permissionsOverviewNotYetWiredFeatureIn,
-            statusOk: false,
-          ),
-          const SizedBox(height: 12),
-          _PermissionCard(
-            icon: Icons.mic_outlined,
-            title: context.l10n.permissionsOverviewMicrophone,
-            // The web app's dictation (voice_record_overlay) uses the
-            // browser's own speech service — what the privacy policy says.
-            usedFor: kIsWeb
-                ? context.l10n.permissionsOverviewMicWebUsedFor
-                : context.l10n.permissionsOverviewSpeakingLongFormAnswersE,
-            promises: kIsWeb
-                ? [
-                    context.l10n.permissionsOverviewMicWebAsksFirst,
-                    context.l10n.permissionsOverviewMicWebSpeechService,
-                    context.l10n.permissionsOverviewMicWebNothingKept,
-                  ]
-                : [
-                    context.l10n.permissionsOverviewAudioIsProcessedOnDevice,
-                    context.l10n.permissionsOverviewIfSentToAiFor,
-                    context.l10n.permissionsOverviewTranscriptStaysInYourSession,
-                    context.l10n.permissionsOverviewToggleOffAtAnyTime,
-                  ],
-            statusLine: kIsWeb
-                ? context.l10n.permissionsOverviewMicWebStatus
-                : context.l10n.permissionsOverviewNotYetWiredFeatureIn,
-            statusOk: kIsWeb,
-          ),
-          const SizedBox(height: 12),
-          _PermissionCard(
-            icon: Icons.contacts_outlined,
-            title: context.l10n.permissionsOverviewContacts,
-            usedFor: kIsWeb
-                ? context.l10n.permissionsOverviewContactsWebUsedFor
-                : context.l10n.permissionsOverviewPickingAnAgentOrWitness,
-            promises: kIsWeb ? const <String>[] : [
-              context.l10n.permissionsOverviewWeNeverUploadYourContacts,
-              context.l10n.permissionsOverviewSearchRunsLocallyOnThis,
-              context.l10n.permissionsOverviewOnlyTheContactYouPick,
-              context.l10n.permissionsOverviewYouCanRevokeAccessIn,
-            ],
-            statusLine: kIsWeb
-                ? context.l10n.permissionsOverviewNotUsed
-                : context.l10n.permissionsOverviewNotYetWiredFeatureIn,
-            statusOk: false,
-          ),
+          for (final (i, c) in cards.indexed) ...[
+            if (i > 0) const SizedBox(height: 12),
+            _PermissionCard(
+              icon: c.icon,
+              title: c.title,
+              usedFor: c.usedFor,
+              promises: c.promises,
+              statusLine: c.statusLine,
+              statusOk: c.inUse,
+            ),
+          ],
+          if (notUsed.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _NotUsedCard(items: notUsed),
+          ],
           const SizedBox(height: 20),
           InfoBanner(
             icon: Icons.settings_outlined,
             variant: InfoBannerVariant.info,
-            text: kIsWeb
-                ? context.l10n.permissionsOverviewManagedByBrowser
-                : context.l10n.permissionsOverviewPermissionsAreManagedByYour,
+            text: web
+                ? l.permissionsOverviewManagedByBrowser
+                : l.permissionsOverviewPermissionsAreManagedByYour,
           ),
           const SizedBox(height: 12),
           InfoBanner(
             icon: Icons.shield_outlined,
             variant: InfoBannerVariant.success,
-            text:
-                context.l10n.permissionsOverviewNoAnalyticsNoTrackingPixels,
+            text: l.permissionsOverviewNoAnalyticsNoTrackingPixels,
           ),
         ],
       )),
       ]),
+    );
+  }
+}
+
+/// One permission: what it's for, the promises, and whether PA MHAD uses it.
+class _Permission {
+  const _Permission({
+    required this.icon,
+    required this.title,
+    required this.usedFor,
+    required this.promises,
+    required this.statusLine,
+    required this.inUse,
+  });
+
+  final IconData icon;
+  final String title;
+  final String usedFor;
+  final List<String> promises;
+  final String statusLine;
+  final bool inUse;
+}
+
+/// Web: every permission PA MHAD never asks for, in one card — each with
+/// what happens instead (your own AI, typing the details, the passphrase).
+class _NotUsedCard extends StatelessWidget {
+  const _NotUsedCard({required this.items});
+
+  final List<_Permission> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Theme.of(context).mhadPalette;
+    return DesignCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: p.primaryLight,
+                  borderRadius: BorderRadius.circular(DesignTokens.inputRadius),
+                ),
+                alignment: Alignment.center,
+                child: Icon(Icons.block, size: 22, color: p.onPrimaryLight),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  context.l10n.permissionsOverviewNotUsed,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: p.text,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          for (final item in items) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Divider(height: 1, thickness: 1, color: p.border),
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Same 44px column as the header's icon, so the names line
+                // up with the title.
+                SizedBox(
+                  width: 44,
+                  child: Icon(item.icon, size: 22, color: p.textMuted),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.title,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: p.text,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        item.usedFor,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: p.text,
+                          height: MhadType.leadingParagraph,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

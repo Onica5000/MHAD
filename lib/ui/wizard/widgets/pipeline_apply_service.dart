@@ -332,13 +332,11 @@ extension _PipelineApplyLogic on _PipelineScreenState {
       if (directive != null && directive.effectiveCondition.isEmpty) {
         await repo.updateEffectiveCondition(
           id,
+          // Written into the directive, so in the person's language (the
+          // language rule, 2026-11-29); it was always English.
           ecEdited.isNotEmpty
               ? ecEdited
-              : 'This directive becomes effective when I am unable to make '
-                  'mental health treatment decisions as determined by a '
-                  'psychiatrist and one other qualified professional after '
-                  'examining me. '
-                  'Relevant conditions: ${condNames.join(", ")}.',
+              : l10n.autofillEffectiveConditionFallback(condNames.join(', ')),
         );
         applied++;
       }
@@ -430,10 +428,11 @@ extension _PipelineApplyLogic on _PipelineScreenState {
       // Facility NOTES describe the kind of setting (not a facility name),
       // so they can't go into the name columns — keep them, labeled, in
       // "Other instructions".
+      // The labels go into the directive: the person's language.
       addSmart('Facility Notes (preferred)', 'other',
-          label: 'Preferred facility type');
+          label: l10n.autofillLabelPreferredFacilityType);
       addSmart('Facility Notes (avoid)', 'other',
-          label: 'Facility settings to avoid');
+          label: l10n.autofillLabelFacilitySettingsToAvoid);
       // NOT applied on purpose: 'ECT Guidance', 'Experimental Studies
       // Guidance', 'Drug Trials Guidance' — neutral drafting guidance the
       // user reads (marked guidance-only in the results UI); AI meta-text

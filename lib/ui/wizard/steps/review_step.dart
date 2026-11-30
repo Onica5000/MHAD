@@ -538,7 +538,11 @@ class _ReviewRow extends StatelessWidget {
     final p = theme.mhadPalette;
     final dark = theme.brightness == Brightness.dark;
 
+    // Three states: filled (check), a blocker (warning — counted in the
+    // banner) and an optional section left empty (a neutral dash: it showed
+    // the warning icon under a green "Everything looks good" banner).
     final ok = data.ok && data.hasContent;
+    final blocker = !data.ok;
     final okColor = dark
         ? SemanticColors.successTextDark
         : SemanticColors.successTextLight;
@@ -621,9 +625,17 @@ class _ReviewRow extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Icon(
-                ok ? Icons.check_rounded : Icons.warning_amber_rounded,
+                ok
+                    ? Icons.check_rounded
+                    : blocker
+                        ? Icons.warning_amber_rounded
+                        : Icons.remove_rounded,
                 size: 18,
-                color: ok ? okColor : warnColor,
+                color: ok
+                    ? okColor
+                    : blocker
+                        ? warnColor
+                        : p.textMuted,
               ),
             ),
             // Edit affordance (only when a jump callback is wired).

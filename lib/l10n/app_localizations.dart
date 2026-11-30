@@ -1115,7 +1115,7 @@ abstract class AppLocalizations {
   /// No description provided for @personalInfoStepZipHint.
   ///
   /// In en, this message translates to:
-  /// **'12345 or 12345-6789'**
+  /// **'12345'**
   String get personalInfoStepZipHint;
 
   /// No description provided for @personalInfoStepZipHelper.
@@ -1343,7 +1343,7 @@ abstract class AppLocalizations {
   /// No description provided for @agentAuthLimitationsLabel.
   ///
   /// In en, this message translates to:
-  /// **'Additional limitations or instructions'**
+  /// **'Other limits or instructions'**
   String get agentAuthLimitationsLabel;
 
   /// No description provided for @guardianNomNoPreference.
@@ -1367,7 +1367,7 @@ abstract class AppLocalizations {
   /// No description provided for @guardianNomSameAsPrimaryHint.
   ///
   /// In en, this message translates to:
-  /// **'The simplest path. The court is not required to follow this, but it is strong guidance.'**
+  /// **'The simplest path. The court must follow your nomination unless there’s good cause not to.'**
   String get guardianNomSameAsPrimaryHint;
 
   /// No description provided for @guardianNomSameAsAlternate.
@@ -1397,7 +1397,7 @@ abstract class AppLocalizations {
   /// No description provided for @guardianNomHelp.
   ///
   /// In en, this message translates to:
-  /// **'Your nomination is not binding — the court will consider it but makes the final decision on who to appoint.'**
+  /// **'If a court ever appoints a guardian, it must follow your most recent nomination, except for good cause or disqualification.'**
   String get guardianNomHelp;
 
   /// No description provided for @guardianNomOptionalIntro.
@@ -1421,7 +1421,7 @@ abstract class AppLocalizations {
   /// No description provided for @guardianNomPickWhatFits.
   ///
   /// In en, this message translates to:
-  /// **'Pick what fits — your nomination is guidance for the court, not a binding instruction.'**
+  /// **'Pick what fits. The court must follow your nomination unless there’s good cause not to or the person is disqualified.'**
   String get guardianNomPickWhatFits;
 
   /// No description provided for @guardianNomNomineeFullName.
@@ -1475,7 +1475,7 @@ abstract class AppLocalizations {
   /// No description provided for @diagnosesSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search a condition (e.g. depression, ADHD)…'**
+  /// **'Search a condition…'**
   String get diagnosesSearchHint;
 
   /// No description provided for @diagnosesClearSearch.
@@ -1553,7 +1553,7 @@ abstract class AppLocalizations {
   /// No description provided for @diagnosesDoctorNameHint.
   ///
   /// In en, this message translates to:
-  /// **'Type a name to search the provider registry'**
+  /// **'Search by name…'**
   String get diagnosesDoctorNameHint;
 
   /// No description provided for @diagnosesNpiNote.
@@ -1679,7 +1679,7 @@ abstract class AppLocalizations {
   /// No description provided for @allergiesSearchDrugHint.
   ///
   /// In en, this message translates to:
-  /// **'Search a drug or class…'**
+  /// **'Drug or class…'**
   String get allergiesSearchDrugHint;
 
   /// No description provided for @allergiesSearchFoodHint.
@@ -2609,7 +2609,7 @@ abstract class AppLocalizations {
   /// No description provided for @effCondTriggerTwoSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'The standard PA Act 194 trigger — two qualified professionals certify you can’t make mental-health treatment decisions.'**
+  /// **'The standard PA trigger — after examining you, a psychiatrist and one other qualified professional find you can’t make mental health treatment decisions.'**
   String get effCondTriggerTwoSubtitle;
 
   /// No description provided for @effCondTriggerCourtTitle.
@@ -3067,12 +3067,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Learn more'**
   String get wizardHelpLearnMore;
-
-  /// No description provided for @wizardHelpQuestionsContact.
-  ///
-  /// In en, this message translates to:
-  /// **'Questions? Contact PA Protection & Advocacy: {phone}'**
-  String wizardHelpQuestionsContact(String phone);
 
   /// No description provided for @neverWantCrossAddTitle.
   ///
@@ -3824,6 +3818,24 @@ abstract class AppLocalizations {
   /// **'AI could not generate additional suggestions.'**
   String get pipelineNoAdditionalSuggestions;
 
+  /// Written INTO the directive by Autofill (the person’s own words, first person) when the AI gave conditions but no effective-condition text. In the person’s language — the language rule, 2026-11-29.
+  ///
+  /// In en, this message translates to:
+  /// **'This directive becomes effective when I am unable to make mental health treatment decisions as determined by a psychiatrist and one other qualified professional after examining me. Relevant conditions: {conditions}.'**
+  String autofillEffectiveConditionFallback(String conditions);
+
+  /// Label Autofill writes into “Other instructions” before the facility notes (a kind of setting, not a facility name). In the person’s language.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred facility type'**
+  String get autofillLabelPreferredFacilityType;
+
+  /// Label Autofill writes into “Other instructions” before the notes on settings to avoid. In the person’s language.
+  ///
+  /// In en, this message translates to:
+  /// **'Facility settings to avoid'**
+  String get autofillLabelFacilitySettingsToAvoid;
+
   /// No description provided for @pipelineAutofillProblem.
   ///
   /// In en, this message translates to:
@@ -4253,13 +4265,13 @@ abstract class AppLocalizations {
   /// No description provided for @pickTargetOtherSub.
   ///
   /// In en, this message translates to:
-  /// **'Notes, old directive…'**
+  /// **'Notes · old directive · more'**
   String get pickTargetOtherSub;
 
   /// No description provided for @pickTargetOtherSubMobile.
   ///
   /// In en, this message translates to:
-  /// **'Old directive, notes…'**
+  /// **'Old directive · notes · more'**
   String get pickTargetOtherSubMobile;
 
   /// No description provided for @pickWhatYouCanAdd.
@@ -4838,23 +4850,23 @@ abstract class AppLocalizations {
   /// **'Guardian'**
   String get reviewSectionGuardian;
 
-  /// No description provided for @reviewAiReadThisPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'AI READ THIS PHOTO'**
-  String get reviewAiReadThisPhoto;
-
-  /// No description provided for @reviewHeresWhatWeRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Here’s what we read.'**
-  String get reviewHeresWhatWeRead;
-
   /// No description provided for @reviewHowToIntro.
   ///
   /// In en, this message translates to:
-  /// **'These are the details the AI pulled from your document. Here’s how to use this page:'**
+  /// **'These are the details your AI pulled from your document. Here’s how to use this page:'**
   String get reviewHowToIntro;
+
+  /// Autofill review: the small pill above the heading. Any source (photo, PDF, recording, pasted text) — it used to say “AI read this photo” even for a PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'FROM YOUR AI'**
+  String get reviewFromYourAi;
+
+  /// Autofill review heading. The person’s own AI read the document (copy-and-paste, or their own key), not PA MHAD.
+  ///
+  /// In en, this message translates to:
+  /// **'Here’s what your AI found.'**
+  String get reviewHeresWhatYourAiFound;
 
   /// No description provided for @reviewHowToChecked.
   ///
@@ -5417,8 +5429,14 @@ abstract class AppLocalizations {
   /// Permissions screen intro on the web (replaces the native intro).
   ///
   /// In en, this message translates to:
-  /// **'PA MHAD asks your browser for one permission: the microphone, and only when you tap the microphone to dictate. Nothing is collected in the background.'**
+  /// **'PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate, and reading what you copied, when you tap “Paste the answer”. Nothing is collected in the background.'**
   String get permissionsOverviewWebIntro;
+
+  /// Permissions page intro when the hidden AI-key path is shown (appData.ai.apiModeVisible): it has a camera button and no paste step.
+  ///
+  /// In en, this message translates to:
+  /// **'PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate or record, and the camera, when you take a photo for Autofill. Nothing is collected in the background.'**
+  String get permissionsOverviewWebIntroApi;
 
   /// No description provided for @permissionsOverviewWhatThisAppMayAsk.
   ///
@@ -5431,6 +5449,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Biometrics / passcode'**
   String get permissionsOverviewBiometricsPasscode;
+
+  /// Permissions page, the biometrics card's title on the web (no passcode there — the progress passphrase is separate).
+  ///
+  /// In en, this message translates to:
+  /// **'Biometrics'**
+  String get permissionsOverviewBiometrics;
 
   /// No description provided for @permissionsOverviewNotifications.
   ///
@@ -5455,6 +5479,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contacts'**
   String get permissionsOverviewContacts;
+
+  /// Permissions page, Clipboard card title (web).
+  ///
+  /// In en, this message translates to:
+  /// **'Clipboard'**
+  String get permissionsOverviewClipboard;
+
+  /// Permissions page, Clipboard card: what it is used for.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the answer you copied from your AI, when you tap “Paste the answer”.'**
+  String get permissionsOverviewClipboardWebUsedFor;
+
+  /// Permissions page, Clipboard card promise.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only when you tap “Paste the answer” — never in the background'**
+  String get permissionsOverviewClipboardOnlyOnTap;
+
+  /// Permissions page, Clipboard card promise (the handoff panel clears the clipboard after a paste).
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared after a paste, so the answer doesn’t linger'**
+  String get permissionsOverviewClipboardCleared;
+
+  /// Permissions page, Clipboard card promise.
+  ///
+  /// In en, this message translates to:
+  /// **'Rather not allow it? Paste into the box by hand instead'**
+  String get permissionsOverviewClipboardByHand;
+
+  /// Permissions page, Clipboard card status.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for “Paste the answer” — your browser may ask first'**
+  String get permissionsOverviewClipboardStatus;
 
   /// No description provided for @makeItFindableADirectiveOnlyHelpsIf.
   ///
@@ -5930,11 +5990,17 @@ abstract class AppLocalizations {
   /// **'Copy to a new directive'**
   String get pastDirectiveDetailCopyToANewDirective;
 
-  /// No description provided for @pastDirectiveDetailStartWithTheseAnswersComing.
+  /// Past directive: subtitle of “Copy to a new directive” (it now works: a new editable draft; signatures never carry over).
   ///
   /// In en, this message translates to:
-  /// **'Start with these answers — coming with the renewal flow'**
-  String get pastDirectiveDetailStartWithTheseAnswersComing;
+  /// **'Start a new draft with these answers, then sign it with two witnesses.'**
+  String get pastDirectiveDetailStartWithTheseAnswers;
+
+  /// Snackbar after “Copy to a new directive”.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied as a new draft. Review it, then print, sign and date it with two witnesses — the old signature doesn’t carry over.'**
+  String get pastDirectiveDetailCopiedAsDraft;
 
   /// No description provided for @pastDirectiveDetailOpenThePdf.
   ///
@@ -5953,6 +6019,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete from this device'**
   String get pastDirectiveDetailDeleteFromThisDevice2;
+
+  /// Past directive: subtitle of “Delete from this device”. Revoking is a separate step (telling your provider), so deleting the app’s copy never revokes.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes PA MHAD’s copy only — it doesn’t revoke a signed directive.'**
+  String get pastDirectiveDetailDeleteOnlyAppCopy;
 
   /// No description provided for @pastDirectiveDetailSignedBy.
   ///
@@ -7388,12 +7460,6 @@ abstract class AppLocalizations {
   /// **'API key settings'**
   String get assistantApiKeySettings;
 
-  /// No description provided for @assistantDisclaimerNotLegalOrMedical.
-  ///
-  /// In en, this message translates to:
-  /// **'Disclaimer: Not legal or medical advice. For legal questions contact PA Protection and Advocacy: {phone} '**
-  String assistantDisclaimerNotLegalOrMedical(String phone);
-
   /// No description provided for @assistantAskAQuestionAboutYour.
   ///
   /// In en, this message translates to:
@@ -7681,24 +7747,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resources & assistance'**
   String get legalSheetResourcesAssistance;
-
-  /// No description provided for @legalSheetPaProtectionAdvocacy.
-  ///
-  /// In en, this message translates to:
-  /// **'PA Protection & Advocacy'**
-  String get legalSheetPaProtectionAdvocacy;
-
-  /// No description provided for @legalSheetPaMentalHealthConsumersAssociation.
-  ///
-  /// In en, this message translates to:
-  /// **'PA Mental Health Consumers’ Association'**
-  String get legalSheetPaMentalHealthConsumersAssociation;
-
-  /// No description provided for @legalSheetMentalHealthAssociationInPennsylvania.
-  ///
-  /// In en, this message translates to:
-  /// **'Mental Health Association in Pennsylvania'**
-  String get legalSheetMentalHealthAssociationInPennsylvania;
 
   /// No description provided for @legalSheet988SuicideCrisisLifeline.
   ///
@@ -8639,7 +8687,7 @@ abstract class AppLocalizations {
   /// Permissions screen footer on the web.
   ///
   /// In en, this message translates to:
-  /// **'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone.'**
+  /// **'Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review them or turn any of them off.'**
   String get permissionsOverviewManagedByBrowser;
 
   /// No description provided for @permissionsOverviewNoAnalyticsNoTrackingPixels.
@@ -9274,12 +9322,6 @@ abstract class AppLocalizations {
   /// **'Revoke now'**
   String get revocationRevokeNow;
 
-  /// No description provided for @pastDirectiveDetailTheDirectiveRemainsRegardless.
-  ///
-  /// In en, this message translates to:
-  /// **'The directive remains {status} regardless'**
-  String pastDirectiveDetailTheDirectiveRemainsRegardless(Object status);
-
   /// No description provided for @pinDialogShowPasscode.
   ///
   /// In en, this message translates to:
@@ -9367,14 +9409,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'● {nameToUpperCase} · PII STRIPPED'**
   String learnAiPanelPiiStripped(Object nameToUpperCase);
-
-  /// No description provided for @educationArticleDetailQuestionsContactPaProtectionAdvocacy.
-  ///
-  /// In en, this message translates to:
-  /// **'Questions? Contact PA Protection & Advocacy: {paProtectionAdvocacy}'**
-  String educationArticleDetailQuestionsContactPaProtectionAdvocacy(
-    Object paProtectionAdvocacy,
-  );
 
   /// No description provided for @audioGuideExample.
   ///
@@ -9484,12 +9518,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{trimmedCount} older messages were trimmed to fit within the AI’s context limit. Recent messages are preserved.'**
   String assistantOlderMessagesWereTrimmedTo(Object trimmedCount);
-
-  /// No description provided for @assistantNotLegalOrMedicalAdvice.
-  ///
-  /// In en, this message translates to:
-  /// **'Not legal or medical advice. For legal questions contact PA Protection & Advocacy: {paProtectionAdvocacy}'**
-  String assistantNotLegalOrMedicalAdvice(Object paProtectionAdvocacy);
 
   /// No description provided for @assistantFreeTierRequestsMinRequests.
   ///
@@ -9826,7 +9854,7 @@ abstract class AppLocalizations {
   /// No description provided for @feAiUnreachable.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t reach the AI service. Check your internet connection. If you are using the web app, this provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.'**
+  /// **'Couldn’t reach the AI service. Check your internet connection. This provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.'**
   String get feAiUnreachable;
 
   /// No description provided for @feNoInternet.
@@ -9844,7 +9872,7 @@ abstract class AppLocalizations {
   /// No description provided for @feBlocked.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, and if you are on the web app try Gemini or Claude, which work in the browser.'**
+  /// **'Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, or try Gemini or Claude, which work in the browser.'**
   String get feBlocked;
 
   /// No description provided for @feRateLimited.
@@ -9910,7 +9938,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionsOverviewUnlockingEncryptedOnDeviceStorage.
   ///
   /// In en, this message translates to:
-  /// **'Unlocking encrypted on-device storage (native app only; not used by the web app).'**
+  /// **'Unlocking encrypted storage on this device.'**
   String get permissionsOverviewUnlockingEncryptedOnDeviceStorage;
 
   /// No description provided for @permissionsOverviewUsedOnlyToVerifyYour.
@@ -9952,7 +9980,7 @@ abstract class AppLocalizations {
   /// Permissions page, Biometrics card.
   ///
   /// In en, this message translates to:
-  /// **'PA MHAD never asks for your fingerprint or face.'**
+  /// **'PA MHAD never asks for your fingerprint or face. The passphrase that can lock your saved progress is separate: it’s used only in your browser and never stored.'**
   String get permissionsOverviewBiometricsWebUsedFor;
 
   /// Permissions page, Notifications card (the calendar file is the renewal reminder on Download & print).
@@ -9967,10 +9995,22 @@ abstract class AppLocalizations {
   /// **'PA MHAD doesn’t use your camera. To fill in from a photo, attach it in your own AI on the Autofill page — on a phone, your AI’s app can take the photo.'**
   String get permissionsOverviewCameraWebUsedFor;
 
+  /// Permissions page, Camera card when the AI-key path is shown (it has a camera button).
+  ///
+  /// In en, this message translates to:
+  /// **'Taking a photo of a document for Autofill (the “Take a photo” button).'**
+  String get permissionsOverviewCameraApiUsedFor;
+
+  /// Permissions page, Camera status when the AI-key path is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for Autofill photos — your browser asks first'**
+  String get permissionsOverviewCameraApiStatus;
+
   /// Permissions page, Contacts card.
   ///
   /// In en, this message translates to:
-  /// **'PA MHAD never reads your address book — you type each person’s details.'**
+  /// **'PA MHAD never reads your address book. You enter each person’s details, or Autofill fills them from a document you attach in your own AI.'**
   String get permissionsOverviewContactsWebUsedFor;
 
   /// No description provided for @permissionsOverviewRemindingYouAboutWitnessSigning.
@@ -10006,7 +10046,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionsOverviewSnappingAPhotoOfYour.
   ///
   /// In en, this message translates to:
-  /// **'Snapping a photo of your ID, medication labels, or condition lists for AI-assisted field extraction. Coming in a later release.'**
+  /// **'Snapping a photo of your ID, medication labels, or condition lists for Autofill.'**
   String get permissionsOverviewSnappingAPhotoOfYour;
 
   /// No description provided for @permissionsOverviewPhotoIsSentToAi.
@@ -10036,13 +10076,13 @@ abstract class AppLocalizations {
   /// No description provided for @permissionsOverviewNotYetWiredFeatureIn.
   ///
   /// In en, this message translates to:
-  /// **'Not yet wired — feature in a future release'**
+  /// **'Not available'**
   String get permissionsOverviewNotYetWiredFeatureIn;
 
   /// No description provided for @permissionsOverviewSpeakingLongFormAnswersE.
   ///
   /// In en, this message translates to:
-  /// **'Speaking long-form answers (e.g. “anything else”) instead of typing. Coming in a later release.'**
+  /// **'Speaking long-form answers (e.g. “anything else”) instead of typing.'**
   String get permissionsOverviewSpeakingLongFormAnswersE;
 
   /// Microphone card 'used for' on the web.
@@ -10068,6 +10108,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PA MHAD keeps no audio — you review the text in the field'**
   String get permissionsOverviewMicWebNothingKept;
+
+  /// Permissions page, Microphone card, only when the AI-key path is shown (it can record for transcription).
+  ///
+  /// In en, this message translates to:
+  /// **'With your own AI key set up, a recording can also be sent to that AI service to transcribe'**
+  String get permissionsOverviewMicApiNote;
 
   /// No description provided for @permissionsOverviewMicWebStatus.
   ///
@@ -10102,7 +10148,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionsOverviewPickingAnAgentOrWitness.
   ///
   /// In en, this message translates to:
-  /// **'Picking an agent or witness from your address book instead of typing their details. Coming in a later release.'**
+  /// **'Picking an agent or witness from your address book instead of typing their details.'**
   String get permissionsOverviewPickingAnAgentOrWitness;
 
   /// No description provided for @permissionsOverviewWeNeverUploadYourContacts.
@@ -10495,6 +10541,12 @@ abstract class AppLocalizations {
   /// **'No results found.'**
   String get educationNoResultsFound;
 
+  /// Learn, phones: under the first dozen cards, shows the rest (one column of all cards put the topic index ~20,000px down).
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String learnShowAllCards(int count);
+
   /// No description provided for @educationNoResultsFor.
   ///
   /// In en, this message translates to:
@@ -10632,6 +10684,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your rights under Act 194'**
   String get legalSheetYourRightsUnderAct194;
+
+  /// Footer line on Learn articles and wizard help. {org} is an organization's name (stays in English), {phone} its number.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions? Contact {org}: {phone}'**
+  String questionsContactOrg(String org, String phone);
+
+  /// Disclaimer under AI answers, Ask AI and Getting ready. {org} is an organization's name (stays in English), {phone} its number.
+  ///
+  /// In en, this message translates to:
+  /// **'Not legal or medical advice. For legal questions, contact {org}: {phone}'**
+  String notLegalAdviceContactOrg(String org, String phone);
+
+  /// Under a renamed organization: the name the official booklet uses ({name} stays in English).
+  ///
+  /// In en, this message translates to:
+  /// **'Formerly {name}'**
+  String contactFormerlyNamed(String name);
 
   /// No description provided for @legalSheet247FreeConfidential.
   ///
@@ -11608,7 +11678,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepSubtitleGuardianNomination.
   ///
   /// In en, this message translates to:
-  /// **'Rare, but worth planning for. A court appoints a guardian and must choose the person you nominate unless there’s good reason not to — and you decide whether a guardian could override this directive.'**
+  /// **'Rare, but worth planning for: who a court should appoint as your guardian, and whether a guardian could override this directive.'**
   String get stepSubtitleGuardianNomination;
 
   /// No description provided for @stepSubtitleWhereIWantCare.
@@ -11626,7 +11696,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepSubtitleMedications.
   ///
   /// In en, this message translates to:
-  /// **'What you take now (for your care team) plus the medications you refuse, limit, or prefer. Providers must follow your refusals and limits, except in the narrow cases Act 194 allows.'**
+  /// **'What you take now (for your care team), plus the medications you refuse, limit, or prefer.'**
   String get stepSubtitleMedications;
 
   /// No description provided for @stepSubtitleAllergies.
@@ -11638,7 +11708,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepSubtitleProceduresResearch.
   ///
   /// In en, this message translates to:
-  /// **'Three treatments under PA law need your explicit consent. Set each one — your agent can decide them only if you choose “My agent will decide”.'**
+  /// **'Under PA law, these three treatments need your specific instructions — set each one.'**
   String get stepSubtitleProceduresResearch;
 
   /// No description provided for @stepSubtitleAnythingElse.
@@ -11854,7 +11924,7 @@ abstract class AppLocalizations {
   /// No description provided for @llmNetworkError.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t reach {provider} ({detail}). Check your internet connection. If you are on the web app, this provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.'**
+  /// **'Couldn’t reach {provider} ({detail}). Check your internet connection. This provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.'**
   String llmNetworkError(String provider, String detail);
 
   /// No description provided for @llmKeyRejected.
@@ -11902,7 +11972,7 @@ abstract class AppLocalizations {
   /// No description provided for @importNewerVersion.
   ///
   /// In en, this message translates to:
-  /// **'This file was made by a newer version of the app. Please update to open it.'**
+  /// **'This file was saved by a newer version of PA MHAD. Reload this page to get the latest version, then open the file again.'**
   String get importNewerVersion;
 
   /// No description provided for @importNoDirectiveData.
@@ -12067,12 +12137,6 @@ abstract class AppLocalizations {
   /// **'Huge'**
   String get accessibilitySettingsTextSizeHuge;
 
-  /// No description provided for @accessibilitySettingsSpanishReviewNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'The Spanish translation was made with machine assistance and has not yet been reviewed by a native speaker. If any wording is unclear, switch to English to check it. Your directive PDF is always generated in English.'**
-  String get accessibilitySettingsSpanishReviewNotice;
-
   /// No description provided for @settingsThemeAuto.
   ///
   /// In en, this message translates to:
@@ -12090,18 +12154,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get settingsThemeDark;
-
-  /// Settings header status on the web when no locked copy is kept.
-  ///
-  /// In en, this message translates to:
-  /// **'● KEPT IN THIS TAB'**
-  String get settingsStatusWebTab;
-
-  /// Settings header status on the web when the person keeps a passphrase-locked progress copy.
-  ///
-  /// In en, this message translates to:
-  /// **'● LOCKED COPY ON THIS DEVICE'**
-  String get settingsStatusWebLocked;
 
   /// No description provided for @settingsStatusNative.
   ///
@@ -12234,6 +12286,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FROM THE OFFICIAL BOOKLET'**
   String get educationSourceOfficialBooklet;
+
+  /// Heading of the note under a booklet section where today's facts differ from the 2005 booklet.
+  ///
+  /// In en, this message translates to:
+  /// **'Current information'**
+  String get learnCurrentInfoTitle;
+
+  /// When the note's facts were last checked; {date} is a full date in the reader's language.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {date}'**
+  String learnCurrentInfoChecked(String date);
+
+  /// Tooltip on a source link in the current-information note; {site} is a website name.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {site}'**
+  String learnCurrentInfoOpenSource(String site);
 
   /// No description provided for @commonLoading.
   ///

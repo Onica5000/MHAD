@@ -247,7 +247,7 @@
   "personalInfoStepAddress2": "Apt, suite, unit, etc.",
   "personalInfoStepCounty": "County",
   "personalInfoStepZip": "ZIP",
-  "personalInfoStepZipHint": "12345 or 12345-6789",
+  "personalInfoStepZipHint": "12345",
   "personalInfoStepZipHelper": "Tap the icon to fill city, county & state",
   "personalInfoStepZipTooltip": "Fill city, county & state from ZIP",
   "personalInfoStepPhoneInvalid": "Enter a valid 10-digit phone number",
@@ -285,20 +285,20 @@
   "agentAuthExamplesField": "Agent limitations",
   "agentAuthExample1": "My agent may not consent to electroconvulsive therapy (ECT) under any circumstances.",
   "agentAuthExample2": "My agent should consult with my therapist, Dr. Smith, before agreeing to any changes in my medication regimen.",
-  "agentAuthLimitationsLabel": "Additional limitations or instructions",
+  "agentAuthLimitationsLabel": "Other limits or instructions",
   "guardianNomNoPreference": "No preference",
   "guardianNomNoPreferenceHint": "Let the court decide who to appoint.",
   "guardianNomSameAsPrimary": "Same as my primary agent",
-  "guardianNomSameAsPrimaryHint": "The simplest path. The court is not required to follow this, but it is strong guidance.",
+  "guardianNomSameAsPrimaryHint": "The simplest path. The court must follow your nomination unless there’s good cause not to.",
   "guardianNomSameAsAlternate": "Same as my alternate agent",
   "guardianNomSameAsAlternateHint": "Use this if your alternate would be a better fit for a longer-term guardianship role.",
   "guardianNomDifferent": "Someone different",
   "guardianNomDifferentHint": "Choose another person — e.g. an attorney, sibling, or close friend not already named.",
-  "guardianNomHelp": "Your nomination is not binding — the court will consider it but makes the final decision on who to appoint.",
+  "guardianNomHelp": "If a court ever appoints a guardian, it must follow your most recent nomination, except for good cause or disqualification.",
   "guardianNomOptionalIntro": "This section is optional. You may nominate a guardian in case a court ever needs to appoint one for you.",
   "guardianNomGuardianVsAgent": "A guardian is different from your agent. A guardian is appointed by a court during formal incapacity proceedings. This nomination tells the court who you prefer.",
   "guardianNomPreferredGuardian": "Preferred guardian",
-  "guardianNomPickWhatFits": "Pick what fits — your nomination is guidance for the court, not a binding instruction.",
+  "guardianNomPickWhatFits": "Pick what fits. The court must follow your nomination unless there’s good cause not to or the person is disqualified.",
   "guardianNomNomineeFullName": "Nominee full name",
   "guardianNomRelationshipToYou": "Relationship to you",
   "guardianNomConditionsTitle": "Conditions on the guardianship",
@@ -312,7 +312,7 @@
       "name": {"type": "String"}
     }
   },
-  "diagnosesSearchHint": "Search a condition (e.g. depression, ADHD)…",
+  "diagnosesSearchHint": "Search a condition…",
   "diagnosesClearSearch": "Clear search",
   "diagnosesHelpText": "Search for your psychiatric and medical diagnoses using ICD-10 codes. These are the official medical classification codes used by healthcare providers. Adding your diagnoses helps your care team and agent understand your conditions.\n\nPsychiatric diagnoses (F-codes) and medical diagnoses are shown in separate sections.\n\nThis lookup is free and uses the NIH Clinical Tables Service — no AI tokens are used.",
   "diagnosesPsychiatric": "Psychiatric",
@@ -345,7 +345,7 @@
   },
   "diagnosesDoctorSection": "Primary care doctor · optional",
   "diagnosesDoctorName": "Doctor name",
-  "diagnosesDoctorNameHint": "Type a name to search the provider registry",
+  "diagnosesDoctorNameHint": "Search by name…",
   "diagnosesNpiNote": "Provider names from the NPI registry (NIH Clinical Tables). Verify details before relying on them.",
   "diagnosesSpecialty": "Specialty",
   "diagnosesDescribeSemantics": "Describe a condition to find its official name",
@@ -376,7 +376,7 @@
   "allergiesKindDrug": "Drug",
   "allergiesKindFood": "Food",
   "allergiesKindMaterial": "Material",
-  "allergiesSearchDrugHint": "Search a drug or class…",
+  "allergiesSearchDrugHint": "Drug or class…",
   "allergiesSearchFoodHint": "Search food allergens…",
   "allergiesSearchMaterialHint": "Search material allergens…",
   "allergiesSearchOtherHint": "Search other allergens…",
@@ -610,7 +610,7 @@
   "effCondHelpText": "Describe the circumstances under which you want this directive to take effect — for example, “when a psychiatrist and one other professional certify that I lack capacity to make treatment decisions.” Under PA Act 194, the declaration becomes operative when a psychiatrist and one of the following certify you lack capacity: another psychiatrist, a licensed psychologist, your family physician, your attending physician, or another mental health treatment professional.",
   "effCondTakeEffectWhen": "This directive should take effect when…",
   "effCondTriggerTwoTitle": "A psychiatrist + one other professional find I lack capacity",
-  "effCondTriggerTwoSubtitle": "The standard PA Act 194 trigger — two qualified professionals certify you can’t make mental-health treatment decisions.",
+  "effCondTriggerTwoSubtitle": "The standard PA trigger — after examining you, a psychiatrist and one other qualified professional find you can’t make mental health treatment decisions.",
   "effCondTriggerCourtTitle": "A court determines I lack capacity",
   "effCondTriggerCommitTitle": "I am involuntarily committed",
   "effCondAnythingElseTitle": "Anything else about timing (optional)",
@@ -734,12 +734,6 @@
   "wizardHelpA11y": "Help for this step. Opens help sheet.",
   "wizardHelpButton": "Help",
   "wizardHelpLearnMore": "Learn more",
-  "wizardHelpQuestionsContact": "Questions? Contact PA Protection & Advocacy: {phone}",
-  "@wizardHelpQuestionsContact": {
-    "placeholders": {
-      "phone": {"type": "String"}
-    }
-  },
   "neverWantCrossAddTitle": "Add to “Medications I never want”?",
   "neverWantCrossAddBodySingle": "You listed a drug allergy. Do you also want to refuse it as a medication, adding it to your “Medications I never want” list?",
   "neverWantCrossAddBodyMulti": "You listed these drug allergies. Choose any you also want to refuse as medications — they’ll be added to your “Medications I never want” list.",
@@ -916,6 +910,23 @@
   "voiceStartRecording": "Start recording",
   "pipelineGeneratingSuggestions": "AI is generating personalized suggestions…",
   "pipelineNoAdditionalSuggestions": "AI could not generate additional suggestions.",
+  "autofillEffectiveConditionFallback": "This directive becomes effective when I am unable to make mental health treatment decisions as determined by a psychiatrist and one other qualified professional after examining me. Relevant conditions: {conditions}.",
+  "@autofillEffectiveConditionFallback": {
+    "description": "Written INTO the directive by Autofill (the person’s own words, first person) when the AI gave conditions but no effective-condition text. In the person’s language — the language rule, 2026-11-29.",
+    "placeholders": {
+      "conditions": {
+        "type": "String"
+      }
+    }
+  },
+  "autofillLabelPreferredFacilityType": "Preferred facility type",
+  "@autofillLabelPreferredFacilityType": {
+    "description": "Label Autofill writes into “Other instructions” before the facility notes (a kind of setting, not a facility name). In the person’s language."
+  },
+  "autofillLabelFacilitySettingsToAvoid": "Facility settings to avoid",
+  "@autofillLabelFacilitySettingsToAvoid": {
+    "description": "Label Autofill writes into “Other instructions” before the notes on settings to avoid. In the person’s language."
+  },
   "pipelineAutofillProblem": "Autofill hit a problem. {error}",
   "@pipelineAutofillProblem": {
     "placeholders": {
@@ -1063,8 +1074,8 @@
   "pickTargetConditions": "Conditions list",
   "pickTargetConditionsSub": "Diagnoses · allergies",
   "pickTargetOther": "Anything else",
-  "pickTargetOtherSub": "Notes, old directive…",
-  "pickTargetOtherSubMobile": "Old directive, notes…",
+  "pickTargetOtherSub": "Notes · old directive · more",
+  "pickTargetOtherSubMobile": "Old directive · notes · more",
   "pickWhatYouCanAdd": "What you can add",
   "pickWhatYouCanDrop": "What you can drop here",
   "pickOnAPhone": "On a phone instead?",
@@ -1186,9 +1197,15 @@
   "reviewSectionUlyssesOptin": "Self-binding",
   "reviewSectionConsent": "Consent",
   "reviewSectionGuardian": "Guardian",
-  "reviewAiReadThisPhoto": "AI READ THIS PHOTO",
-  "reviewHeresWhatWeRead": "Here’s what we read.",
-  "reviewHowToIntro": "These are the details the AI pulled from your document. Here’s how to use this page:",
+  "reviewHowToIntro": "These are the details your AI pulled from your document. Here’s how to use this page:",
+  "reviewFromYourAi": "FROM YOUR AI",
+  "@reviewFromYourAi": {
+    "description": "Autofill review: the small pill above the heading. Any source (photo, PDF, recording, pasted text) — it used to say “AI read this photo” even for a PDF."
+  },
+  "reviewHeresWhatYourAiFound": "Here’s what your AI found.",
+  "@reviewHeresWhatYourAiFound": {
+    "description": "Autofill review heading. The person’s own AI read the document (copy-and-paste, or their own key), not PA MHAD."
+  },
   "reviewHowToChecked": "A checked box means it will be added to your form. Uncheck anything you don’t want.",
   "reviewHowToEdit": "Tap any field to edit its wording before it’s added.",
   "reviewHowToGrouped": "Results are grouped by form section (the same steps you’ll see next). A “Replaces what you have” note means it would overwrite something you already entered — those start unchecked.",
@@ -1397,16 +1414,48 @@
   "crisisPlanDonTDoThese": "Don’t do these",
   "crisisPlanTypeAShortNote": "Type a short note",
   "permissionsOverviewPaMhadRequestsSystemPermissions": "PA MHAD requests system permissions only for features you actively use. Nothing is collected in the background. Each section below explains exactly what a permission unlocks, what the app does with the result, and what it never does.",
-  "permissionsOverviewWebIntro": "PA MHAD asks your browser for one permission: the microphone, and only when you tap the microphone to dictate. Nothing is collected in the background.",
+  "permissionsOverviewWebIntro": "PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate, and reading what you copied, when you tap “Paste the answer”. Nothing is collected in the background.",
   "@permissionsOverviewWebIntro": {
     "description": "Permissions screen intro on the web (replaces the native intro)."
   },
+  "permissionsOverviewWebIntroApi": "PA MHAD asks your browser for two permissions, and only when you use them: the microphone, when you tap it to dictate or record, and the camera, when you take a photo for Autofill. Nothing is collected in the background.",
+  "@permissionsOverviewWebIntroApi": {
+    "description": "Permissions page intro when the hidden AI-key path is shown (appData.ai.apiModeVisible): it has a camera button and no paste step."
+  },
   "permissionsOverviewWhatThisAppMayAsk": "What this app may ask for",
   "permissionsOverviewBiometricsPasscode": "Biometrics / passcode",
+  "permissionsOverviewBiometrics": "Biometrics",
+  "@permissionsOverviewBiometrics": {
+    "description": "Permissions page, the biometrics card's title on the web (no passcode there — the progress passphrase is separate)."
+  },
   "permissionsOverviewNotifications": "Notifications",
   "permissionsOverviewCamera": "Camera",
   "permissionsOverviewMicrophone": "Microphone",
   "permissionsOverviewContacts": "Contacts",
+  "permissionsOverviewClipboard": "Clipboard",
+  "@permissionsOverviewClipboard": {
+    "description": "Permissions page, Clipboard card title (web)."
+  },
+  "permissionsOverviewClipboardWebUsedFor": "Reading the answer you copied from your AI, when you tap “Paste the answer”.",
+  "@permissionsOverviewClipboardWebUsedFor": {
+    "description": "Permissions page, Clipboard card: what it is used for."
+  },
+  "permissionsOverviewClipboardOnlyOnTap": "Read only when you tap “Paste the answer” — never in the background",
+  "@permissionsOverviewClipboardOnlyOnTap": {
+    "description": "Permissions page, Clipboard card promise."
+  },
+  "permissionsOverviewClipboardCleared": "Cleared after a paste, so the answer doesn’t linger",
+  "@permissionsOverviewClipboardCleared": {
+    "description": "Permissions page, Clipboard card promise (the handoff panel clears the clipboard after a paste)."
+  },
+  "permissionsOverviewClipboardByHand": "Rather not allow it? Paste into the box by hand instead",
+  "@permissionsOverviewClipboardByHand": {
+    "description": "Permissions page, Clipboard card promise."
+  },
+  "permissionsOverviewClipboardStatus": "Used for “Paste the answer” — your browser may ask first",
+  "@permissionsOverviewClipboardStatus": {
+    "description": "Permissions page, Clipboard card status."
+  },
   "makeItFindableADirectiveOnlyHelpsIf": "A directive only helps if the people treating you can find it when you cannot speak for yourself. Take a few minutes now to put copies where they will be looked for.",
   "makeItFindableThisIsGeneralInformationAbout": "This is general information about keeping your directive accessible, not legal advice.",
   "makeItFindableCrisisReadiness": "Crisis readiness",
@@ -1486,10 +1535,21 @@
   "pastDirectiveDetailActions": "Actions",
   "pastDirectiveDetailLoadingThisDirective": "Loading this directive",
   "pastDirectiveDetailCopyToANewDirective": "Copy to a new directive",
-  "pastDirectiveDetailStartWithTheseAnswersComing": "Start with these answers — coming with the renewal flow",
+  "pastDirectiveDetailStartWithTheseAnswers": "Start a new draft with these answers, then sign it with two witnesses.",
+  "@pastDirectiveDetailStartWithTheseAnswers": {
+    "description": "Past directive: subtitle of “Copy to a new directive” (it now works: a new editable draft; signatures never carry over)."
+  },
+  "pastDirectiveDetailCopiedAsDraft": "Copied as a new draft. Review it, then print, sign and date it with two witnesses — the old signature doesn’t carry over.",
+  "@pastDirectiveDetailCopiedAsDraft": {
+    "description": "Snackbar after “Copy to a new directive”."
+  },
   "pastDirectiveDetailOpenThePdf": "Open the PDF",
   "pastDirectiveDetailPrintOrSaveForYour": "Print or save for your records",
   "pastDirectiveDetailDeleteFromThisDevice2": "Delete from this device",
+  "pastDirectiveDetailDeleteOnlyAppCopy": "Removes PA MHAD’s copy only — it doesn’t revoke a signed directive.",
+  "@pastDirectiveDetailDeleteOnlyAppCopy": {
+    "description": "Past directive: subtitle of “Delete from this device”. Revoking is a separate step (telling your provider), so deleting the app’s copy never revokes."
+  },
   "pastDirectiveDetailSignedBy": "SIGNED BY",
   "pastDirectiveDetailWitness1": "WITNESS 1",
   "pastDirectiveDetailWitness2": "WITNESS 2",
@@ -1729,12 +1789,6 @@
   "assistantSuggestedQuestions": "Suggested questions:",
   "assistantClearConversation2": "Clear conversation",
   "assistantApiKeySettings": "API key settings",
-  "assistantDisclaimerNotLegalOrMedical": "Disclaimer: Not legal or medical advice. For legal questions contact PA Protection and Advocacy: {phone} ",
-  "@assistantDisclaimerNotLegalOrMedical": {
-    "placeholders": {
-      "phone": {"type": "String"}
-    }
-  },
   "assistantAskAQuestionAboutYour": "Ask a question about your directive…",
   "assistantSend": "Send",
   "directiveFormChoiceWithAPoaOnlyForm": "With a POA-only form, your agent will have authority to make mental health care decisions on your behalf, but the document will not include your personal treatment preferences.\n\nConsider using the Combined form instead to document both your preferences AND appoint an agent. This gives your care team the most guidance.",
@@ -1783,9 +1837,6 @@
   "legalSheetRevocation": "Revocation",
   "legalSheetPrivacyAiFeatures": "Privacy & AI features",
   "legalSheetResourcesAssistance": "Resources & assistance",
-  "legalSheetPaProtectionAdvocacy": "PA Protection & Advocacy",
-  "legalSheetPaMentalHealthConsumersAssociation": "PA Mental Health Consumers’ Association",
-  "legalSheetMentalHealthAssociationInPennsylvania": "Mental Health Association in Pennsylvania",
   "legalSheet988SuicideCrisisLifeline": "988 Suicide & Crisis Lifeline",
   "legalSheetThisAppHelpsPennsylvaniaResidents": "This app helps Pennsylvania residents document their treatment preferences under ",
   "legalSheetPaAct194Of2004": "PA Act 194 of 2004",
@@ -1991,7 +2042,7 @@
   "crisisPlanHeadsUpThisSectionIs": "Heads up: this section is yours alone — it isn’t required by PA Act 194, but in practice it’s the part agents and ER staff read first.",
   "permissionsOverviewOnlyWhatWeNeed": "Only what we need.",
   "permissionsOverviewPermissionsAreManagedByYour": "Permissions are managed by your device, not by this app. Open your device’s Settings → PA MHAD to grant, revoke, or review any of the above at any time.",
-  "permissionsOverviewManagedByBrowser": "Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review or turn off the microphone.",
+  "permissionsOverviewManagedByBrowser": "Permissions are managed by your browser, not by this app. Use the site settings next to the address bar to review them or turn any of them off.",
   "@permissionsOverviewManagedByBrowser": {
     "description": "Permissions screen footer on the web."
   },
@@ -2217,12 +2268,6 @@
   "revocationTapToInclude": "Tap to include",
   "revocationRevoking": "Revoking…",
   "revocationRevokeNow": "Revoke now",
-  "pastDirectiveDetailTheDirectiveRemainsRegardless": "The directive remains {status} regardless",
-  "@pastDirectiveDetailTheDirectiveRemainsRegardless": {
-    "placeholders": {
-      "status": {"type": "Object"}
-    }
-  },
   "pinDialogShowPasscode": "Show passcode",
   "pinDialogHidePasscode": "Hide passcode",
   "modeSelectionOnTheWebYourData": "On the web your data is kept in memory only and is never sent to a server, so encrypted on-device (Private mode) storage is not available here.",
@@ -2268,12 +2313,6 @@
   "@learnAiPanelPiiStripped": {
     "placeholders": {
       "nameToUpperCase": {"type": "Object"}
-    }
-  },
-  "educationArticleDetailQuestionsContactPaProtectionAdvocacy": "Questions? Contact PA Protection & Advocacy: {paProtectionAdvocacy}",
-  "@educationArticleDetailQuestionsContactPaProtectionAdvocacy": {
-    "placeholders": {
-      "paProtectionAdvocacy": {"type": "Object"}
     }
   },
   "audioGuideExample": "Example (don’t read this aloud): {example}",
@@ -2355,12 +2394,6 @@
   "@assistantOlderMessagesWereTrimmedTo": {
     "placeholders": {
       "trimmedCount": {"type": "Object"}
-    }
-  },
-  "assistantNotLegalOrMedicalAdvice": "Not legal or medical advice. For legal questions contact PA Protection & Advocacy: {paProtectionAdvocacy}",
-  "@assistantNotLegalOrMedicalAdvice": {
-    "placeholders": {
-      "paProtectionAdvocacy": {"type": "Object"}
     }
   },
   "assistantFreeTierRequestsMinRequests": "{model} free tier:\n{maxRpm} requests/min\n{maxRpd} requests/day\n{tpmK}K tokens/min\n{contextK}K max context",
@@ -2564,10 +2597,10 @@
       "macShortcut": {"type": "String"}
     }
   },
-  "feAiUnreachable": "Couldn’t reach the AI service. Check your internet connection. If you are using the web app, this provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.",
+  "feAiUnreachable": "Couldn’t reach the AI service. Check your internet connection. This provider may also be blocked by your browser’s security policy — Gemini and Claude both work in the browser.",
   "feNoInternet": "No internet connection. Please check your network and try again.",
   "feTimeout": "The request timed out. Please check your connection and try again.",
-  "feBlocked": "Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, and if you are on the web app try Gemini or Claude, which work in the browser.",
+  "feBlocked": "Couldn’t reach the AI service — the request was blocked or the connection failed. Check your internet connection, or try Gemini or Claude, which work in the browser.",
   "feRateLimited": "Too many requests. Please wait a moment and try again.",
   "feKeyRejected": "Your API key was rejected. Open AI setup and check the key is correct, still active, and belongs to the selected provider.",
   "feModelUnavailable": "The selected AI model isn’t available — it may have been retired. Pick a different model in AI setup.",
@@ -2588,7 +2621,7 @@
       "error": {"type": "String"}
     }
   },
-  "permissionsOverviewUnlockingEncryptedOnDeviceStorage": "Unlocking encrypted on-device storage (native app only; not used by the web app).",
+  "permissionsOverviewUnlockingEncryptedOnDeviceStorage": "Unlocking encrypted storage on this device.",
   "permissionsOverviewUsedOnlyToVerifyYour": "Used only to verify your identity on unlock",
   "permissionsOverviewBiometricDataNeverLeavesThe": "Biometric data never leaves the OS keystore",
   "permissionsOverviewNoBiometricDataIsSent": "No biometric data is sent to any server",
@@ -2598,7 +2631,7 @@
   "@permissionsOverviewNotUsed": {
     "description": "Permissions page: status of a permission PA MHAD never asks for (biometrics, notifications, camera, contacts)."
   },
-  "permissionsOverviewBiometricsWebUsedFor": "PA MHAD never asks for your fingerprint or face.",
+  "permissionsOverviewBiometricsWebUsedFor": "PA MHAD never asks for your fingerprint or face. The passphrase that can lock your saved progress is separate: it’s used only in your browser and never stored.",
   "@permissionsOverviewBiometricsWebUsedFor": {
     "description": "Permissions page, Biometrics card."
   },
@@ -2610,7 +2643,15 @@
   "@permissionsOverviewCameraWebUsedFor": {
     "description": "Permissions page, Camera card (copy-and-paste AI: photos go to the person's own AI)."
   },
-  "permissionsOverviewContactsWebUsedFor": "PA MHAD never reads your address book — you type each person’s details.",
+  "permissionsOverviewCameraApiUsedFor": "Taking a photo of a document for Autofill (the “Take a photo” button).",
+  "@permissionsOverviewCameraApiUsedFor": {
+    "description": "Permissions page, Camera card when the AI-key path is shown (it has a camera button)."
+  },
+  "permissionsOverviewCameraApiStatus": "Used for Autofill photos — your browser asks first",
+  "@permissionsOverviewCameraApiStatus": {
+    "description": "Permissions page, Camera status when the AI-key path is shown."
+  },
+  "permissionsOverviewContactsWebUsedFor": "PA MHAD never reads your address book. You enter each person’s details, or Autofill fills them from a document you attach in your own AI.",
   "@permissionsOverviewContactsWebUsedFor": {
     "description": "Permissions page, Contacts card."
   },
@@ -2619,13 +2660,13 @@
   "permissionsOverviewNotificationsAreScheduledLocallyOn": "Notifications are scheduled locally on this device",
   "permissionsOverviewNoContentPiiDirectiveText": "No content (PII, directive text) is in any notification body",
   "permissionsOverviewDisablePerCategoryInDevice": "Disable per-category in device Settings → Notifications",
-  "permissionsOverviewSnappingAPhotoOfYour": "Snapping a photo of your ID, medication labels, or condition lists for AI-assisted field extraction. Coming in a later release.",
+  "permissionsOverviewSnappingAPhotoOfYour": "Snapping a photo of your ID, medication labels, or condition lists for Autofill.",
   "permissionsOverviewPhotoIsSentToAi": "Photo is sent to AI only to read it",
   "permissionsOverviewPhotoIsDiscardedRightAfter": "Photo is discarded right after extraction",
   "permissionsOverviewNothingIsSavedToYour": "Nothing is saved to your device’s photo library by default",
   "permissionsOverviewYouReviewEveryFieldBefore": "You review every field before it’s used",
-  "permissionsOverviewNotYetWiredFeatureIn": "Not yet wired — feature in a future release",
-  "permissionsOverviewSpeakingLongFormAnswersE": "Speaking long-form answers (e.g. “anything else”) instead of typing. Coming in a later release.",
+  "permissionsOverviewNotYetWiredFeatureIn": "Not available",
+  "permissionsOverviewSpeakingLongFormAnswersE": "Speaking long-form answers (e.g. “anything else”) instead of typing.",
   "permissionsOverviewMicWebUsedFor": "Dictating an answer instead of typing it (the microphone button by a field).",
   "@permissionsOverviewMicWebUsedFor": {
     "description": "Microphone card 'used for' on the web."
@@ -2633,12 +2674,16 @@
   "permissionsOverviewMicWebAsksFirst": "Your browser asks before the microphone is used",
   "permissionsOverviewMicWebSpeechService": "Your browser’s speech service turns speech into text (Chrome sends the audio to Google, Edge to Microsoft)",
   "permissionsOverviewMicWebNothingKept": "PA MHAD keeps no audio — you review the text in the field",
+  "permissionsOverviewMicApiNote": "With your own AI key set up, a recording can also be sent to that AI service to transcribe",
+  "@permissionsOverviewMicApiNote": {
+    "description": "Permissions page, Microphone card, only when the AI-key path is shown (it can record for transcription)."
+  },
   "permissionsOverviewMicWebStatus": "Used for dictation — your browser asks first",
   "permissionsOverviewAudioIsProcessedOnDevice": "Audio is processed on-device when possible",
   "permissionsOverviewIfSentToAiFor": "If sent to AI for transcription, it isn’t stored",
   "permissionsOverviewTranscriptStaysInYourSession": "Transcript stays in your session — never uploaded",
   "permissionsOverviewToggleOffAtAnyTime": "Toggle off at any time in Settings",
-  "permissionsOverviewPickingAnAgentOrWitness": "Picking an agent or witness from your address book instead of typing their details. Coming in a later release.",
+  "permissionsOverviewPickingAnAgentOrWitness": "Picking an agent or witness from your address book instead of typing their details.",
   "permissionsOverviewWeNeverUploadYourContacts": "We never upload your contacts",
   "permissionsOverviewSearchRunsLocallyOnThis": "Search runs locally on this device",
   "permissionsOverviewOnlyTheContactYouPick": "Only the contact you pick is brought into the directive",
@@ -2738,6 +2783,15 @@
   },
   "homeHeroYourMhad": "Your directive",
   "educationNoResultsFound": "No results found.",
+  "learnShowAllCards": "Show all ({count})",
+  "@learnShowAllCards": {
+    "description": "Learn, phones: under the first dozen cards, shows the rest (one column of all cards put the topic index ~20,000px down).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "educationNoResultsFor": "No results for “{query}”",
   "@educationNoResultsFor": {
     "placeholders": {
@@ -2781,6 +2835,39 @@
   "legalSheetBoldUploadingIsNeverRequired": "Uploading is never required",
   "legalSheetBoldTheseLookupsSendOnlyThe": "These lookups send only the term, code, name or ZIP code being searched",
   "legalSheetYourRightsUnderAct194": "Your rights under Act 194",
+  "questionsContactOrg": "Questions? Contact {org}: {phone}",
+  "@questionsContactOrg": {
+    "description": "Footer line on Learn articles and wizard help. {org} is an organization's name (stays in English), {phone} its number.",
+    "placeholders": {
+      "org": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "notLegalAdviceContactOrg": "Not legal or medical advice. For legal questions, contact {org}: {phone}",
+  "@notLegalAdviceContactOrg": {
+    "description": "Disclaimer under AI answers, Ask AI and Getting ready. {org} is an organization's name (stays in English), {phone} its number.",
+    "placeholders": {
+      "org": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "contactFormerlyNamed": "Formerly {name}",
+  "@contactFormerlyNamed": {
+    "description": "Under a renamed organization: the name the official booklet uses ({name} stays in English).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "legalSheet247FreeConfidential": "24/7, free, confidential",
   "legalSheetCallOrText988": "Call or text 988",
   "crisisPlanTheFirstThingsINotice": "The first things I notice when my mood shifts.",
@@ -3490,12 +3577,12 @@
   "stepSubtitleAboutYou": "Just the basics so this document is uniquely yours. Have your ID handy? Autofill can fill these in from a photo of it.",
   "stepSubtitleWhenItKicksIn": "The conditions under which your directive becomes active. You can pick more than one.",
   "stepSubtitlePeopleITrust": "They speak for you if you can’t. You can name a primary, an alternate, and set limits on what they decide.",
-  "stepSubtitleGuardianNomination": "Rare, but worth planning for. A court appoints a guardian and must choose the person you nominate unless there’s good reason not to — and you decide whether a guardian could override this directive.",
+  "stepSubtitleGuardianNomination": "Rare, but worth planning for: who a court should appoint as your guardian, and whether a guardian could override this directive.",
   "stepSubtitleWhereIWantCare": "Facilities you prefer — and any you specifically want to avoid — plus room and environment preferences.",
   "stepSubtitleDiagnoses": "Help your care team see the whole picture in a crisis. Search by name — we attach the ICD-10 code your doctors use.",
-  "stepSubtitleMedications": "What you take now (for your care team) plus the medications you refuse, limit, or prefer. Providers must follow your refusals and limits, except in the narrow cases Act 194 allows.",
+  "stepSubtitleMedications": "What you take now (for your care team), plus the medications you refuse, limit, or prefer.",
   "stepSubtitleAllergies": "Drug allergies, sensitivities, past adverse reactions. This is the most-checked section by ER staff.",
-  "stepSubtitleProceduresResearch": "Three treatments under PA law need your explicit consent. Set each one — your agent can decide them only if you choose “My agent will decide”.",
+  "stepSubtitleProceduresResearch": "Under PA law, these three treatments need your specific instructions — set each one.",
   "stepSubtitleAnythingElse": "Free-form preferences not covered above. This is your voice — write it how you’d say it.",
   "stepSubtitleReviewAndSign": "One last look, then we’ll make your signing packet. Tap any section to edit.",
   "formTypeNameCombined": "Combined Declaration & Power of Attorney",
@@ -3606,7 +3693,7 @@
       "model": {"type": "String"}
     }
   },
-  "llmNetworkError": "Couldn’t reach {provider} ({detail}). Check your internet connection. If you are on the web app, this provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.",
+  "llmNetworkError": "Couldn’t reach {provider} ({detail}). Check your internet connection. This provider may also be blocked by your browser’s CORS policy — Gemini and Claude both work in the browser.",
   "@llmNetworkError": {
     "placeholders": {
       "provider": {"type": "String"},
@@ -3631,7 +3718,7 @@
   "importFileCorrupted": "The file is corrupted.",
   "importNotDirectiveFile": "This is not a directive file.",
   "importNotMhadFile": "This is not an MHAD directive file.",
-  "importNewerVersion": "This file was made by a newer version of the app. Please update to open it.",
+  "importNewerVersion": "This file was saved by a newer version of PA MHAD. Reload this page to get the latest version, then open the file again.",
   "importNoDirectiveData": "The file contains no directive data.",
   "breachNoticeDefaultTitle": "Notice of a data security incident",
   "@breachNoticeDefaultTitle": {
@@ -3665,18 +3752,9 @@
   "accessibilitySettingsTextSizeDefault": "Default",
   "accessibilitySettingsTextSizeLarge": "Large",
   "accessibilitySettingsTextSizeHuge": "Huge",
-  "accessibilitySettingsSpanishReviewNotice": "The Spanish translation was made with machine assistance and has not yet been reviewed by a native speaker. If any wording is unclear, switch to English to check it. Your directive PDF is always generated in English.",
   "settingsThemeAuto": "Auto",
   "settingsThemeLight": "Light",
   "settingsThemeDark": "Dark",
-  "settingsStatusWebTab": "● KEPT IN THIS TAB",
-  "@settingsStatusWebTab": {
-    "description": "Settings header status on the web when no locked copy is kept."
-  },
-  "settingsStatusWebLocked": "● LOCKED COPY ON THIS DEVICE",
-  "@settingsStatusWebLocked": {
-    "description": "Settings header status on the web when the person keeps a passphrase-locked progress copy."
-  },
   "settingsStatusNative": "● {mode} MODE · {auth}",
   "@settingsStatusNative": {
     "placeholders": {
@@ -3711,6 +3789,28 @@
   "educationCategoryFaq": "FAQ",
   "educationSourceBeyondBooklet": "BEYOND THE BOOKLET",
   "educationSourceOfficialBooklet": "FROM THE OFFICIAL BOOKLET",
+  "learnCurrentInfoTitle": "Current information",
+  "@learnCurrentInfoTitle": {
+    "description": "Heading of the note under a booklet section where today's facts differ from the 2005 booklet."
+  },
+  "learnCurrentInfoChecked": "Checked {date}",
+  "@learnCurrentInfoChecked": {
+    "description": "When the note's facts were last checked; {date} is a full date in the reader's language.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "learnCurrentInfoOpenSource": "Open {site}",
+  "@learnCurrentInfoOpenSource": {
+    "description": "Tooltip on a source link in the current-information note; {site} is a website name.",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
   "commonLoading": "Loading",
   "fdaLabelDialogAdverseReactions": "Adverse reactions (side effects)",
   "fdaLabelDialogDrugInteractions": "Drug interactions",

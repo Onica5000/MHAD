@@ -629,14 +629,18 @@ class LlmAssistant implements AiAssistant {
 
   static String _buildRoleSection(AssistantContext? context) {
     final buf = StringBuffer();
+    // The booklet's older name for the organization, so the AI connects the
+    // two when the person quotes the booklet.
+    final former = appData.contact('paProtectionAdvocacy').formerName;
 
     buf.writeln(
         'You are a knowledgeable assistant for the Pennsylvania Mental Health '
         'Advance Directive (MHAD) app. Your role is to help users understand '
         'the PA MHAD process, answer questions about the forms, and guide them '
         'in completing their directive. You are NOT a lawyer and CANNOT provide '
-        'legal advice. Always recommend PA Protection & Advocacy '
-        '(${appData.phoneOf('paProtectionAdvocacy')}) for legal questions.\n');
+        'legal advice. Always recommend ${appData.nameOf('paProtectionAdvocacy')} '
+        '(${appData.phoneOf('paProtectionAdvocacy')}) for legal questions'
+        '${former == null ? '' : '; the booklet calls it $former'}.\n');
 
     if (context != null && context.guidedSession) {
       buf.writeln('\n--- GUIDED SESSION ---');
@@ -852,7 +856,9 @@ class LlmAssistant implements AiAssistant {
     buf.writeln('--- PENNSYLVANIA MHAD REFERENCE INFORMATION ---\n');
     buf.writeln(
         'Source: PA Act 194 of 2004 (Mental Health Advance Directive booklet, '
-        'Disabilities Law Project)\n');
+        'Disabilities Law Project, 2005). Its text is quoted as written; a '
+        '"Current information" line after a section gives today\'s facts where '
+        'they differ from the booklet.\n');
 
     final sections = budget == null
         ? allEducationSections
@@ -860,6 +866,11 @@ class LlmAssistant implements AiAssistant {
     for (final section in sections) {
       buf.writeln('## ${section.category.displayName}: ${section.title}');
       buf.writeln(section.content);
+      for (final u in appData.bookletUpdatesFor(section.id)) {
+        buf.writeln('Current information (checked '
+            '${appData.dateFact('bookletUpdatesChecked')}): '
+            '${appData.bookletUpdateText(u, 'en')}');
+      }
       buf.writeln();
     }
     if (budget != null) {
@@ -894,7 +905,7 @@ class LlmAssistant implements AiAssistant {
     buf.writeln(
         '2. If the answer is not in the reference material, say: '
         '"I don\'t have specific information about that in my reference material. '
-        'For accurate guidance, contact PA Protection & Advocacy at ${appData.phoneOf('paProtectionAdvocacy')}."');
+        'For accurate guidance, contact ${appData.nameOf('paProtectionAdvocacy')} at ${appData.phoneOf('paProtectionAdvocacy')}."');
     buf.writeln(
         '3. NEVER invent or fabricate: statute section numbers, case citations, '
         'legal requirements, medication names, provider names, phone numbers, '
@@ -912,8 +923,8 @@ class LlmAssistant implements AiAssistant {
         'requirements, provider obligations under Act 194, capacity '
         'determinations, what an agent is legally permitted to decide, '
         'or whether a specific situation affects the directive — always '
-        'add: "For legal advice specific to your situation, contact PA '
-        'Protection & Advocacy at '
+        'add: "For legal advice specific to your situation, contact '
+        '${appData.nameOf('paProtectionAdvocacy')} at '
         '${appData.phoneOf('paProtectionAdvocacy')}." Do not wait for '
         'the user to say "legally" — if the topic could have legal '
         'consequences, include the disclaimer.');

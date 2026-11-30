@@ -12,6 +12,7 @@ import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
+import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// Self-binding ("Ulysses") clause (v2 prototype `m-ulysses`, v3 corrected
 /// framing).
@@ -106,7 +107,7 @@ class _UlyssesClauseScreenState extends ConsumerState<UlyssesClauseScreen> {
         Expanded(child: _loading
           ? const PageLoading()
           : ListView(
-              padding: DesignTokens.pagePadding,
+              padding: readingPagePadding(context),
               children: [
                 PageHero(
                   art: AppArt.flowUlysses,

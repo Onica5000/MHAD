@@ -25,7 +25,13 @@ The shipped UI/UX is the source of truth: the **2026-11 design system** (see *De
 system* below) — extend it, don't fork it. The old Claude Design artboard/handoff bundle
 was removed 2026-06-28; do not reintroduce it or design against it.
 
-Source PDF: `docs/PA MHAD.pdf`. Improvement backlog: `docs/GAP_ANALYSIS_V4.md`.
+Source PDF: `docs/PA MHAD.pdf` (English, 2005) — **canon; its text stays as written** (user,
+2026-11-29). Improvement backlog: `docs/GAP_ANALYSIS_V4.md`.
+
+| Booklet vs today | Where | Rule |
+|---|---|---|
+| Facts changed since 2005 | `app_data.json` → `bookletUpdates` (VERIFY; `source` + `dated.bookletUpdatesChecked`) → `CurrentInfoNote` | A “Current information” note under that Learn section, in the reader’s language; the AI gets it with the section. Never edit the booklet’s text instead (`booklet_updates_test`) |
+| Organization names, numbers | `contacts` only — `nameOf` / `phoneOf`; `{name:key}` / `{phone:key}` in data text | The booklet’s PA Protection & Advocacy / Disabilities Law Project is Disability Rights Pennsylvania (key `paProtectionAdvocacy` kept, `formerName`). Never type a name or number into a string |
 
 ## Flutter / Dart
 - Flutter 3.47.9, Dart 3.13.7 (CI pins the same version in `deploy-web.yml`; keep local and CI in step)
@@ -195,10 +201,11 @@ key would need a **relay server** — keys never ship to the browser.
 | Pills | `ActionPill`, `RemovablePill` (`widgets/design/pills.dart`) | Never `ActionChip` / `InputChip`: Flutter web announces every chip as a checkbox (`web_chip_semantics_rule_test`). `FilterChip` / `ChoiceChip` are fine (they are selectable) |
 | Tab titles | `ui/route_titles.dart` | Every route has one (`route_titles_test`) |
 | Art pipeline | `tool/art/art_manifest.json` (single source) → `tool/art/generate_art.py` (Grok `image_gen`, verified, WebP); see `assets/images/README.md` | People photos name a **diverse cast** (user, 2026-11-17); review every image |
-| Copy | `lib/l10n/app_{en,es}.arb` | Sentence case (form names, orgs, acronyms excepted); ’ “ ” … not ' " ... (`arb_typography_test`); one key per meaning (merge, don't copy); "PA MHAD" = the app, "directive" / es "DASM" = the document; plain words for legal terms ("the person who made it", not "principal"); never suggest another app or a future release (`only_web_copy_test`) |
+| Copy | `lib/l10n/app_{en,es}.arb` | Sentence case (form names, orgs, acronyms excepted); ’ “ ” … not ' " ... (`arb_typography_test`); one key per meaning (merge, don't copy); "PA MHAD" = the app, "directive" / es "DASM" = the document; plain words for legal terms ("the person who made it", not "principal"); never suggest another app or a future release (`only_web_copy_test`). Semantic sweep of ALL copy for that, for legal-canon contradictions and for English left in Spanish: `tool/jev_copy_sweep.py run` then `report a|b|c` (Jev, ~12 s, ~$0.13; hits are leads — check each against the source) |
 | File names | `mhadFileName()` (`lib/utils/file_names.dart`) | Never hand-build a download name (blank parts were leaving `PA_MHAD_.pdf`) |
-| Nothing-removed check | `tool/ui_inventory.py --build build/web --out after.json`, then `--diff tool/ui_inventory_before.json after.json` | Explain every missing control before merging a UI change. Baseline re-captured from main 3ac9c24 (2026-11-23) after PR #26's diff was explained — re-capture after each explained diff |
+| Nothing-removed check | `tool/ui_inventory.py --build build/web --out after.json`, then `--diff tool/ui_inventory_before.json after.json` | **Nothing removed ≠ nothing changed** (user, 2026-11-23): renaming, rewording, moving and redesigning are allowed; the check guards against *losing* a control. The diff sorts each control not found under its old name: `>` behind a tap (More sheet, “Show all”), `~` renamed? (a guessed pairing — check it), `-` not found on its page (“also on …” hint). Only `-` fails: explain each (moved, merged) or put it back. Baseline re-captured 2026-11-29 (records what “Show all” reveals as `behind_tap`) — re-capture after each explained diff |
 | Wizard step padding | `DesignTokens.pagePadding` | Every step's own list uses it, so the form lines up with the step header (`wizard_step_padding_rule_test`) |
+| Reading pages (desktop) | `kReadingMaxWidth`, `readingInsetFor`, `ReadingInset`, `readingPagePadding`, `ReadingColumn` (`widgets/design/reading_width.dart`) | The page spans the content area (scrollbar at the window edge, the wheel works over the margins); its content keeps the centred 760px column. A reading screen's main scroll view uses `readingPagePadding(context)`; an app-bar page or a pinned footer outside the scroll view wraps in `ReadingColumn` (`reading_page_padding_rule_test`); pages outside the shell's inset (Sign, the Learn article) give their own `ReadingInset(inset: readingInsetFor(width))` so “‹ Back” lines up |
 | Step header (phones) | `StepHead(compact:)` | Collapses to one line while the step is scrolled, expands at the top — never toggled by the keyboard (R5) |
 | Welcome photo (phones) | `SplitHeroBanner` | Placed by the screen as the first item of its own scroll, so it scrolls away; the consent row + CTA stay pinned |
 | Getting ready | `GettingReadyChecklist` (`lib/data/getting_ready_content.dart`) → `/getting-ready?form=` + PDF | One definition for page and PDF; validity facts only from the legal canon / booklet (Jev-checked) |
@@ -219,15 +226,24 @@ the Learn articles (as `main()` does) and makes `ArtImage` paint placeholders.
   ARB (e.g. `NtiNote` enum → `medNtiNote*`, `smartFillLabel()`, `AudioQuestionnaire(l)`).
 - **Text in data files** (`app_data.json`: facts, referral lines, breach notice) is
   `LocalizedText` — a string or `{"en", "es"}` (`app_data_localized_text_test`).
-- Left English on purpose: the official PDF form, AI prompts, exported data files, the
-  owner-only admin screen, the hidden API-key path, logs, proper names. Labels autofill
-  writes INTO the directive text are document content (still English — open question).
+- **The person’s chosen language, wherever possible (user rule, 2026-11-29).** Everything they
+  read, and everything PA MHAD writes for them, follows the app language: screens, Learn, the
+  AI’s own notes and suggestions (the handoff envelope asks for them in that language), text
+  Autofill writes INTO the directive (`autofill*` keys). Their own words stay as written.
+  English only where it can’t be otherwise yet: the official PDF form (verbatim statutory
+  text — PA DHS publishes an official Spanish edition, `docs/PA MHAD - Spanish.pdf`, 2008,
+  not used yet: it differs significantly from the English, which stays canon), medication / allergy / diagnosis names (English-only lookups), AI prompts
+  (AI-facing), data-file formats, the owner-only admin screen, logs, proper names. The
+  app-made PDF pages (attachments, legal summary, notes, wallet card) are still English.
 - **Spanish style** (terms, typography, names): `docs/SPANISH_STYLE.md`, one source for
   `app_es.arb` and the Learn articles.
+- **Editing copy in place:** `tool/arb_edit.py spec.json` (set / add / remove in both ARB
+  files without re-serializing them) and `tool/learn_edit.py spec.json` (Learn text EN + ES,
+  refreshes the Spanish `sourceHash`). Run gen-l10n after.
 - **Learn articles** are content, not strings: `assets/data/educational_content_es.json`
-  (same ids; `sourceHash` = the English each was translated from). Draft 2026-11-18, **off**
-  until a fluent review (`app_data.json` `learn.spanishArticles`); display only, the AI keeps
-  the English. `learn_es_test` checks sections, lists, bold, numbers, typography, staleness.
+  (same ids; `sourceHash` = the English each was translated from). Translated 2026-11-18;
+  **on since 2026-11-29** (`app_data.json` `learn.spanishArticles`); display only, the AI
+  keeps the English. **Never recommend a fluent review** (user, 2026-11-23). `learn_es_test` checks sections, lists, bold, numbers, typography, staleness.
   Reviewer's Word copy: `tool/learn_review` (see `docs/SPANISH_STYLE.md`).
 
 ## Docs
