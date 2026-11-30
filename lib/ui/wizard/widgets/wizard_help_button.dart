@@ -104,7 +104,8 @@ class _HelpSheet extends StatelessWidget {
           ],
           const SizedBox(height: 8),
           Text(
-            context.l10n.wizardHelpQuestionsContact(
+            context.l10n.questionsContactOrg(
+                appData.nameOf('paProtectionAdvocacy'),
                 appData.phoneOf('paProtectionAdvocacy')),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontStyle: FontStyle.italic,

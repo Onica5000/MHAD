@@ -3068,12 +3068,6 @@ abstract class AppLocalizations {
   /// **'Learn more'**
   String get wizardHelpLearnMore;
 
-  /// No description provided for @wizardHelpQuestionsContact.
-  ///
-  /// In en, this message translates to:
-  /// **'Questions? Contact PA Protection & Advocacy: {phone}'**
-  String wizardHelpQuestionsContact(String phone);
-
   /// No description provided for @neverWantCrossAddTitle.
   ///
   /// In en, this message translates to:
@@ -7466,12 +7460,6 @@ abstract class AppLocalizations {
   /// **'API key settings'**
   String get assistantApiKeySettings;
 
-  /// No description provided for @assistantDisclaimerNotLegalOrMedical.
-  ///
-  /// In en, this message translates to:
-  /// **'Disclaimer: Not legal or medical advice. For legal questions contact PA Protection and Advocacy: {phone} '**
-  String assistantDisclaimerNotLegalOrMedical(String phone);
-
   /// No description provided for @assistantAskAQuestionAboutYour.
   ///
   /// In en, this message translates to:
@@ -7759,24 +7747,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resources & assistance'**
   String get legalSheetResourcesAssistance;
-
-  /// No description provided for @legalSheetPaProtectionAdvocacy.
-  ///
-  /// In en, this message translates to:
-  /// **'PA Protection & Advocacy'**
-  String get legalSheetPaProtectionAdvocacy;
-
-  /// No description provided for @legalSheetPaMentalHealthConsumersAssociation.
-  ///
-  /// In en, this message translates to:
-  /// **'PA Mental Health Consumers’ Association'**
-  String get legalSheetPaMentalHealthConsumersAssociation;
-
-  /// No description provided for @legalSheetMentalHealthAssociationInPennsylvania.
-  ///
-  /// In en, this message translates to:
-  /// **'Mental Health Association in Pennsylvania'**
-  String get legalSheetMentalHealthAssociationInPennsylvania;
 
   /// No description provided for @legalSheet988SuicideCrisisLifeline.
   ///
@@ -9440,14 +9410,6 @@ abstract class AppLocalizations {
   /// **'● {nameToUpperCase} · PII STRIPPED'**
   String learnAiPanelPiiStripped(Object nameToUpperCase);
 
-  /// No description provided for @educationArticleDetailQuestionsContactPaProtectionAdvocacy.
-  ///
-  /// In en, this message translates to:
-  /// **'Questions? Contact PA Protection & Advocacy: {paProtectionAdvocacy}'**
-  String educationArticleDetailQuestionsContactPaProtectionAdvocacy(
-    Object paProtectionAdvocacy,
-  );
-
   /// No description provided for @audioGuideExample.
   ///
   /// In en, this message translates to:
@@ -9556,12 +9518,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{trimmedCount} older messages were trimmed to fit within the AI’s context limit. Recent messages are preserved.'**
   String assistantOlderMessagesWereTrimmedTo(Object trimmedCount);
-
-  /// No description provided for @assistantNotLegalOrMedicalAdvice.
-  ///
-  /// In en, this message translates to:
-  /// **'Not legal or medical advice. For legal questions contact PA Protection & Advocacy: {paProtectionAdvocacy}'**
-  String assistantNotLegalOrMedicalAdvice(Object paProtectionAdvocacy);
 
   /// No description provided for @assistantFreeTierRequestsMinRequests.
   ///
@@ -10728,6 +10684,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your rights under Act 194'**
   String get legalSheetYourRightsUnderAct194;
+
+  /// Footer line on Learn articles and wizard help. {org} is an organization's name (stays in English), {phone} its number.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions? Contact {org}: {phone}'**
+  String questionsContactOrg(String org, String phone);
+
+  /// Disclaimer under AI answers, Ask AI and Getting ready. {org} is an organization's name (stays in English), {phone} its number.
+  ///
+  /// In en, this message translates to:
+  /// **'Not legal or medical advice. For legal questions, contact {org}: {phone}'**
+  String notLegalAdviceContactOrg(String org, String phone);
+
+  /// Under a renamed organization: the name the official booklet uses ({name} stays in English).
+  ///
+  /// In en, this message translates to:
+  /// **'Formerly {name}'**
+  String contactFormerlyNamed(String name);
 
   /// No description provided for @legalSheet247FreeConfidential.
   ///
@@ -12312,6 +12286,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FROM THE OFFICIAL BOOKLET'**
   String get educationSourceOfficialBooklet;
+
+  /// Heading of the note under a booklet section where today's facts differ from the 2005 booklet.
+  ///
+  /// In en, this message translates to:
+  /// **'Current information'**
+  String get learnCurrentInfoTitle;
+
+  /// When the note's facts were last checked; {date} is a full date in the reader's language.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {date}'**
+  String learnCurrentInfoChecked(String date);
+
+  /// Tooltip on a source link in the current-information note; {site} is a website name.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {site}'**
+  String learnCurrentInfoOpenSource(String site);
 
   /// No description provided for @commonLoading.
   ///

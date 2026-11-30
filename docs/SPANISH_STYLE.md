@@ -62,8 +62,9 @@ under stress, some with limited formal schooling.
 
 ## Names
 
-- Organization, hospital, program and website names stay in English (PA Protection &
-  Advocacy, Disabilities Law Project, PMHCA, NAMI). A short Spanish explanation may follow in
+- Organization, hospital, program and website names stay in English (Disability Rights
+  Pennsylvania, PMHCA, NAMI — and the booklet's old names, PA Protection & Advocacy and
+  Disabilities Law Project). A short Spanish explanation may follow in
   parentheses the first time.
 - A law's name: translated, with the official English name in parentheses the first time,
   e.g. "Ley de Procedimientos de Salud Mental (Mental Health Procedures Act)";

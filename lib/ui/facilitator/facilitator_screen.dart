@@ -81,12 +81,17 @@ class FacilitatorScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 // Referral partners come from app_data.json (assets/data) so the
-                // numbers/links can be updated without touching code.
+                // numbers/links can be updated without touching code. The
+                // number is the contact's own (one definition), not typed
+                // again into the line.
                 for (final partner in appData.referralPartners)
                   _ReferralRow(
                     label: partner.contact.name,
-                    sub: partner.sub.forLanguage(
-                        Localizations.localeOf(context).languageCode),
+                    sub: [
+                      partner.sub.forLanguage(
+                          Localizations.localeOf(context).languageCode),
+                      ?partner.contact.phone,
+                    ].join(' · '),
                     onCall: partner.contact.phone == null
                         ? null
                         : () => _tel(context, partner.contact.phone!),

@@ -189,6 +189,7 @@ class _AiHandoffPanelState extends ConsumerState<AiHandoffPanel> {
     final prompt = buildHandoffPrompt(
       task,
       languageCode: Localizations.localeOf(context).languageCode,
+      paName: appData.nameOf('paProtectionAdvocacy'),
       paPhone: appData.phoneOf('paProtectionAdvocacy'),
     );
     await Clipboard.setData(ClipboardData(text: prompt));

@@ -12,7 +12,7 @@ import 'package:mhad/utils/launch_utils.dart';
 bool _crisisSheetOpen = false;
 
 /// Shows the crisis resources bottom sheet (988, Crisis Text Line, SAMHSA,
-/// PA Protection & Advocacy). Mirrors the prototype's `ScrCrisis`. A no-op if
+/// Disability Rights Pennsylvania). Mirrors the prototype's `ScrCrisis`. A no-op if
 /// the sheet is already open, so repeated taps only ever show one.
 Future<void> showCrisisSheet(BuildContext context) async {
   if (_crisisSheetOpen) return;
@@ -131,7 +131,7 @@ class _CrisisSheet extends StatelessWidget {
                     copyValue: appData.phoneOf('samhsa')),
               ),
               _CrisisRow(
-                name: 'PA Protection & Advocacy',
+                name: appData.nameOf('paProtectionAdvocacy'),
                 detail: context.l10n.crisisSheetKnowYourRights(appData.phoneOf('paProtectionAdvocacy')),
                 icon: Icons.shield_outlined,
                 onTap: () => _launch(context,

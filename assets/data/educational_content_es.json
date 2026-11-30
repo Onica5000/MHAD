@@ -94,8 +94,8 @@
     "faq_out_of_state": {
       "category": "faq",
       "title": "¿Mi directiva de PA será reconocida si viajo o me mudo a otro estado?",
-      "content": "La ley de Pensilvania (20 Pa.C.S. §5845) establece que una directiva anticipada de salud mental firmada en otro estado es válida en PA si era válida donde fue firmada. Sin embargo, lo contrario no está garantizado: otros estados no están obligados a honrar una directiva de Pensilvania de la misma manera en que lo están los proveedores de PA, aunque muchos extienden un “reconocimiento razonable” a las directivas de otros estados como práctica clínica.\n\nSi viaja o se muda entre estados:\n\n• Lleve una copia de su directiva de PA Y una breve hoja de presentación que la identifique como una “directiva anticipada de salud mental bajo la Ley 194 de Pensilvania de 2004 (Ley 194 de 2004, Act 194) (20 Pa.C.S. Ch. 58)”.\n• Lleve la tarjeta de billetera y los nombres y números de teléfono de su agente de PA.\n• Si se establece en otro estado, considere firmar una nueva directiva bajo la ley de ese estado además de la de PA.\n• Consulte las leyes del otro estado o consulte con un abogado sobre el reconocimiento transfronterizo.\n\nPara preguntas específicas sobre reconocimiento transfronterizo, comuníquese con PA Protection & Advocacy (1-800-692-7443).",
-      "sourceHash": "169b610cf9da"
+      "content": "La ley de Pensilvania (20 Pa.C.S. §5845) establece que una directiva anticipada de salud mental firmada en otro estado es válida en PA si era válida donde fue firmada. Sin embargo, lo contrario no está garantizado: otros estados no están obligados a honrar una directiva de Pensilvania de la misma manera en que lo están los proveedores de PA, aunque muchos extienden un “reconocimiento razonable” a las directivas de otros estados como práctica clínica.\n\nSi viaja o se muda entre estados:\n\n• Lleve una copia de su directiva de PA Y una breve hoja de presentación que la identifique como una “directiva anticipada de salud mental bajo la Ley 194 de Pensilvania de 2004 (Ley 194 de 2004, Act 194) (20 Pa.C.S. Ch. 58)”.\n• Lleve la tarjeta de billetera y los nombres y números de teléfono de su agente de PA.\n• Si se establece en otro estado, considere firmar una nueva directiva bajo la ley de ese estado además de la de PA.\n• Consulte las leyes del otro estado o consulte con un abogado sobre el reconocimiento transfronterizo.\n\nPara preguntas específicas sobre reconocimiento transfronterizo, comuníquese con Disability Rights Pennsylvania (antes conocida como PA Protection & Advocacy) al 1-800-692-7443.",
+      "sourceHash": "acaf2134d5be"
     },
     "faq_agent_unavailable": {
       "category": "faq",
@@ -484,8 +484,8 @@
     "glossary_pmhca": {
       "category": "glossary",
       "title": "PMHCA — PA Mental Health Consumers' Association",
-      "content": "PMHCA (Asociación de Consumidores de Salud Mental de PA) es una organización de todo el estado, dirigida por sus propios usuarios, que brinda apoyo entre pares, defensa de derechos y recursos de autoayuda para pennsilvanos con condiciones de salud mental. Línea de ayuda: 1-800-887-6422. Es un contacto útil para incluir en la sección de instrucciones adicionales de su directiva para especialistas de pares, grupos de recuperación y recursos comunitarios.",
-      "sourceHash": "a2745c34d9d1"
+      "content": "PMHCA (Asociación de Consumidores de Salud Mental de PA) es una organización de todo el estado, dirigida por sus propios usuarios, que brinda apoyo entre pares, defensa de derechos y recursos de autoayuda para pennsilvanos con condiciones de salud mental. Teléfono: 717-221-1022. Es un contacto útil para incluir en la sección de instrucciones adicionales de su directiva para especialistas de pares, grupos de recuperación y recursos comunitarios.",
+      "sourceHash": "34116693fef3"
     },
     "gloss_poa": {
       "category": "glossary",

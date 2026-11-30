@@ -1772,11 +1772,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wizardHelpLearnMore => 'Más información';
 
   @override
-  String wizardHelpQuestionsContact(String phone) {
-    return '¿Preguntas? Comuníquese con PA Protection & Advocacy: $phone';
-  }
-
-  @override
   String get neverWantCrossAddTitle =>
       '¿Añadir a “Medicamentos que nunca quiero”?';
 
@@ -4394,11 +4389,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get assistantApiKeySettings => 'Configuración de la clave de API';
 
   @override
-  String assistantDisclaimerNotLegalOrMedical(String phone) {
-    return 'Aviso: no es asesoramiento legal ni médico. Para preguntas legales, comuníquese con PA Protection and Advocacy: $phone ';
-  }
-
-  @override
   String get assistantAskAQuestionAboutYour =>
       'Haga una pregunta sobre su directiva…';
 
@@ -4564,17 +4554,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get legalSheetResourcesAssistance => 'Recursos y asistencia';
-
-  @override
-  String get legalSheetPaProtectionAdvocacy => 'PA Protection & Advocacy';
-
-  @override
-  String get legalSheetPaMentalHealthConsumersAssociation =>
-      'PA Mental Health Consumers’ Association';
-
-  @override
-  String get legalSheetMentalHealthAssociationInPennsylvania =>
-      'Mental Health Association in Pennsylvania';
 
   @override
   String get legalSheet988SuicideCrisisLifeline =>
@@ -5635,13 +5614,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String educationArticleDetailQuestionsContactPaProtectionAdvocacy(
-    Object paProtectionAdvocacy,
-  ) {
-    return '¿Preguntas? Comuníquese con PA Protection & Advocacy: $paProtectionAdvocacy';
-  }
-
-  @override
   String audioGuideExample(Object example) {
     return 'Ejemplo (no lo lea en voz alta): $example';
   }
@@ -5724,11 +5696,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String assistantOlderMessagesWereTrimmedTo(Object trimmedCount) {
     return 'Se recortaron $trimmedCount mensajes antiguos para ajustarse al límite de contexto de la IA. Los mensajes recientes se conservan.';
-  }
-
-  @override
-  String assistantNotLegalOrMedicalAdvice(Object paProtectionAdvocacy) {
-    return 'No es asesoramiento legal ni médico. Para preguntas legales, comuníquese con PA Protection & Advocacy: $paProtectionAdvocacy';
   }
 
   @override
@@ -6522,6 +6489,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get legalSheetYourRightsUnderAct194 => 'Sus derechos según la Ley 194';
+
+  @override
+  String questionsContactOrg(String org, String phone) {
+    return '¿Preguntas? Comuníquese con $org: $phone';
+  }
+
+  @override
+  String notLegalAdviceContactOrg(String org, String phone) {
+    return 'No es asesoramiento legal ni médico. Para preguntas legales, comuníquese con $org: $phone';
+  }
+
+  @override
+  String contactFormerlyNamed(String name) {
+    return 'Antes conocida como $name';
+  }
 
   @override
   String get legalSheet247FreeConfidential => '24/7, gratis y confidencial';
@@ -7539,6 +7521,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get educationSourceOfficialBooklet => 'DEL FOLLETO OFICIAL';
+
+  @override
+  String get learnCurrentInfoTitle => 'Información actual';
+
+  @override
+  String learnCurrentInfoChecked(String date) {
+    return 'Comprobado el $date';
+  }
+
+  @override
+  String learnCurrentInfoOpenSource(String site) {
+    return 'Abrir $site';
+  }
 
   @override
   String get commonLoading => 'Cargando';

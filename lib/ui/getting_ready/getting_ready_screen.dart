@@ -156,7 +156,8 @@ class _GettingReadyScreenState extends State<GettingReadyScreen> {
                   const SizedBox(height: 20),
                 ],
                 Text(
-                  l.assistantNotLegalOrMedicalAdvice(
+                  l.notLegalAdviceContactOrg(
+                      appData.nameOf('paProtectionAdvocacy'),
                       appData.phoneOf('paProtectionAdvocacy')),
                   style: TextStyle(
                       fontSize: 12, height: MhadType.leadingParagraph, color: p.textMuted),

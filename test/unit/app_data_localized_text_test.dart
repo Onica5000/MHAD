@@ -5,8 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mhad/data/app_data/app_data.dart';
 
 /// Reader-facing text in assets/data/app_data.json comes in English and
-/// Spanish ({"en", "es"}): the facts, the referral-partner lines, and an
-/// active breach notice. A plain string shows English to Spanish readers.
+/// Spanish ({"en", "es"}): the facts, the referral-partner lines, the notes on
+/// the booklet, and an active breach notice. A plain string shows English to
+/// Spanish readers.
 void main() {
   final json = jsonDecode(File('assets/data/app_data.json').readAsStringSync())
       as Map<String, dynamic>;
@@ -27,6 +28,13 @@ void main() {
   test('referral-partner lines are in English and Spanish', () {
     for (final p in (json['referralPartners'] as List).cast<Map>()) {
       expect(bilingual(p['sub']), isTrue, reason: 'referralPartners ${p['contact']}');
+    }
+  });
+
+  test('the notes on the booklet are in English and Spanish', () {
+    final notes = ((json['bookletUpdates'] as Map)['notes'] as List).cast<Map>();
+    for (final n in notes) {
+      expect(bilingual(n['text']), isTrue, reason: 'bookletUpdates ${n['id']}');
     }
   });
 

@@ -365,21 +365,29 @@ List<_SectionData> _buildSections(BuildContext context, MhadPalette p) {
       number: '08',
       title: context.l10n.legalSheetResourcesAssistance,
       body: [
+        // Names and numbers: one definition each, the contacts in
+        // app_data.json. A renamed organization also shows the name the
+        // official booklet uses, so a reader holding the booklet finds it.
         _Resource(
-            title: context.l10n.legalSheetPaProtectionAdvocacy,
-            sub: context.l10n.legalSheetYourRightsUnderAct194,
+            title: appData.nameOf('paProtectionAdvocacy'),
+            sub: [
+              context.l10n.legalSheetYourRightsUnderAct194,
+              if (appData.contact('paProtectionAdvocacy').formerName
+                  case final former?)
+                context.l10n.contactFormerlyNamed(former),
+            ].join(' · '),
             mono:
                 '${appData.phoneOf('paProtectionAdvocacy')} · TDD/TTY ${appData.contact('paProtectionAdvocacy').tdd ?? ''}',
             palette: p),
         const SizedBox(height: 12),
         _Resource(
-            title: context.l10n.legalSheetPaMentalHealthConsumersAssociation,
+            title: appData.nameOf('pmhca'),
             sub: null,
             mono: appData.phoneOf('pmhca'),
             palette: p),
         const SizedBox(height: 12),
         _Resource(
-            title: context.l10n.legalSheetMentalHealthAssociationInPennsylvania,
+            title: appData.nameOf('mhapa'),
             sub: null,
             mono: appData.phoneOf('mhapa'),
             palette: p),

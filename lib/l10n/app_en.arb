@@ -734,12 +734,6 @@
   "wizardHelpA11y": "Help for this step. Opens help sheet.",
   "wizardHelpButton": "Help",
   "wizardHelpLearnMore": "Learn more",
-  "wizardHelpQuestionsContact": "Questions? Contact PA Protection & Advocacy: {phone}",
-  "@wizardHelpQuestionsContact": {
-    "placeholders": {
-      "phone": {"type": "String"}
-    }
-  },
   "neverWantCrossAddTitle": "Add to “Medications I never want”?",
   "neverWantCrossAddBodySingle": "You listed a drug allergy. Do you also want to refuse it as a medication, adding it to your “Medications I never want” list?",
   "neverWantCrossAddBodyMulti": "You listed these drug allergies. Choose any you also want to refuse as medications — they’ll be added to your “Medications I never want” list.",
@@ -1795,12 +1789,6 @@
   "assistantSuggestedQuestions": "Suggested questions:",
   "assistantClearConversation2": "Clear conversation",
   "assistantApiKeySettings": "API key settings",
-  "assistantDisclaimerNotLegalOrMedical": "Disclaimer: Not legal or medical advice. For legal questions contact PA Protection and Advocacy: {phone} ",
-  "@assistantDisclaimerNotLegalOrMedical": {
-    "placeholders": {
-      "phone": {"type": "String"}
-    }
-  },
   "assistantAskAQuestionAboutYour": "Ask a question about your directive…",
   "assistantSend": "Send",
   "directiveFormChoiceWithAPoaOnlyForm": "With a POA-only form, your agent will have authority to make mental health care decisions on your behalf, but the document will not include your personal treatment preferences.\n\nConsider using the Combined form instead to document both your preferences AND appoint an agent. This gives your care team the most guidance.",
@@ -1849,9 +1837,6 @@
   "legalSheetRevocation": "Revocation",
   "legalSheetPrivacyAiFeatures": "Privacy & AI features",
   "legalSheetResourcesAssistance": "Resources & assistance",
-  "legalSheetPaProtectionAdvocacy": "PA Protection & Advocacy",
-  "legalSheetPaMentalHealthConsumersAssociation": "PA Mental Health Consumers’ Association",
-  "legalSheetMentalHealthAssociationInPennsylvania": "Mental Health Association in Pennsylvania",
   "legalSheet988SuicideCrisisLifeline": "988 Suicide & Crisis Lifeline",
   "legalSheetThisAppHelpsPennsylvaniaResidents": "This app helps Pennsylvania residents document their treatment preferences under ",
   "legalSheetPaAct194Of2004": "PA Act 194 of 2004",
@@ -2330,12 +2315,6 @@
       "nameToUpperCase": {"type": "Object"}
     }
   },
-  "educationArticleDetailQuestionsContactPaProtectionAdvocacy": "Questions? Contact PA Protection & Advocacy: {paProtectionAdvocacy}",
-  "@educationArticleDetailQuestionsContactPaProtectionAdvocacy": {
-    "placeholders": {
-      "paProtectionAdvocacy": {"type": "Object"}
-    }
-  },
   "audioGuideExample": "Example (don’t read this aloud): {example}",
   "@audioGuideExample": {
     "placeholders": {
@@ -2415,12 +2394,6 @@
   "@assistantOlderMessagesWereTrimmedTo": {
     "placeholders": {
       "trimmedCount": {"type": "Object"}
-    }
-  },
-  "assistantNotLegalOrMedicalAdvice": "Not legal or medical advice. For legal questions contact PA Protection & Advocacy: {paProtectionAdvocacy}",
-  "@assistantNotLegalOrMedicalAdvice": {
-    "placeholders": {
-      "paProtectionAdvocacy": {"type": "Object"}
     }
   },
   "assistantFreeTierRequestsMinRequests": "{model} free tier:\n{maxRpm} requests/min\n{maxRpd} requests/day\n{tpmK}K tokens/min\n{contextK}K max context",
@@ -2862,6 +2835,39 @@
   "legalSheetBoldUploadingIsNeverRequired": "Uploading is never required",
   "legalSheetBoldTheseLookupsSendOnlyThe": "These lookups send only the term, code, name or ZIP code being searched",
   "legalSheetYourRightsUnderAct194": "Your rights under Act 194",
+  "questionsContactOrg": "Questions? Contact {org}: {phone}",
+  "@questionsContactOrg": {
+    "description": "Footer line on Learn articles and wizard help. {org} is an organization's name (stays in English), {phone} its number.",
+    "placeholders": {
+      "org": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "notLegalAdviceContactOrg": "Not legal or medical advice. For legal questions, contact {org}: {phone}",
+  "@notLegalAdviceContactOrg": {
+    "description": "Disclaimer under AI answers, Ask AI and Getting ready. {org} is an organization's name (stays in English), {phone} its number.",
+    "placeholders": {
+      "org": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "contactFormerlyNamed": "Formerly {name}",
+  "@contactFormerlyNamed": {
+    "description": "Under a renamed organization: the name the official booklet uses ({name} stays in English).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "legalSheet247FreeConfidential": "24/7, free, confidential",
   "legalSheetCallOrText988": "Call or text 988",
   "crisisPlanTheFirstThingsINotice": "The first things I notice when my mood shifts.",
@@ -3783,6 +3789,28 @@
   "educationCategoryFaq": "FAQ",
   "educationSourceBeyondBooklet": "BEYOND THE BOOKLET",
   "educationSourceOfficialBooklet": "FROM THE OFFICIAL BOOKLET",
+  "learnCurrentInfoTitle": "Current information",
+  "@learnCurrentInfoTitle": {
+    "description": "Heading of the note under a booklet section where today's facts differ from the 2005 booklet."
+  },
+  "learnCurrentInfoChecked": "Checked {date}",
+  "@learnCurrentInfoChecked": {
+    "description": "When the note's facts were last checked; {date} is a full date in the reader's language.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "learnCurrentInfoOpenSource": "Open {site}",
+  "@learnCurrentInfoOpenSource": {
+    "description": "Tooltip on a source link in the current-information note; {site} is a website name.",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
   "commonLoading": "Loading",
   "fdaLabelDialogAdverseReactions": "Adverse reactions (side effects)",
   "fdaLabelDialogDrugInteractions": "Drug interactions",

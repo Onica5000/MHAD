@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mhad/ui/education/current_info_note.dart';
 import 'package:mhad/ui/education/learn_links.dart';
 import 'package:mhad/ui/ai/ai_step_helper.dart' show showAiSheet;
 import 'package:mhad/ui/ai/ai_question_handoff.dart';
@@ -140,6 +141,9 @@ class ArticleDetailScreen extends StatelessWidget {
               fontSize: 16, height: MhadType.leadingParagraph,
             ),
           ),
+          // Today's facts where they differ from the 2005 booklet; the
+          // booklet's text above stays as written (it is canon).
+          CurrentInfoNote(sectionId: section.id),
           const SizedBox(height: 24),
           // Glossary words this article uses: tap one for its meaning.
           if (terms.isNotEmpty) ...[
@@ -238,13 +242,15 @@ class ArticleDetailScreen extends StatelessWidget {
               ],
             ),
           ),
-          // P&A contact footer (carried over from the retired Material
+          // Advocacy contact footer (carried over from the retired Material
           // detail screen).
           const SizedBox(height: 24),
           const Divider(),
           const SizedBox(height: 8),
           Text(
-            context.l10n.educationArticleDetailQuestionsContactPaProtectionAdvocacy(appData.phoneOf('paProtectionAdvocacy')),
+            context.l10n.questionsContactOrg(
+                appData.nameOf('paProtectionAdvocacy'),
+                appData.phoneOf('paProtectionAdvocacy')),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontStyle: FontStyle.italic,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,

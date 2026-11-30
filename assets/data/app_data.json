@@ -1,7 +1,7 @@
 {
   "_meta": {
     "schemaVersion": 1,
-    "lastReviewed": "2026-06-15",
+    "lastReviewed": "2026-11-29",
     "note": "Source of truth for the app's dynamic/updatable facts. Edited via the admin propose/approve flow. 'autonomy': 'auto' = an AI may update without human sign-off; 'verify' = a human must approve the diff before it ships. Keep 'source' current so updates are checkable."
   },
   "ai": {
@@ -81,7 +81,8 @@
     "autonomy": "verify",
     "privacyPolicyVersion": "v1.5",
     "privacyPolicyUpdated": "2026-11",
-    "playStoreRulesAsOf": "Jan 2026"
+    "playStoreRulesAsOf": "Jan 2026",
+    "bookletUpdatesChecked": "2026-11-29"
   },
   "facts": {
     "_note": "Updatable user-facing factual copy (research stats, etc.). 'auto' tier for low-risk resource/research facts.",
@@ -134,6 +135,57 @@
     "_spanishArticles": "true = Spanish readers see assets/data/educational_content_es.json (translated from the English booklet text, 2026-11-18). On since 2026-11-29 (user). false = Spanish readers get the English articles.",
     "spanishArticles": true
   },
+  "bookletUpdates": {
+    "_note": "Where today's facts differ from the official booklet (docs/PA MHAD.pdf, 2005). The booklet stays canon and its text is shown as written; each note shows under the Learn sections in 'sections' (in the reader's language) and goes to the AI with them. {name:key} / {phone:key} / {tdd:key} / {office:key} are filled from 'contacts' (one definition of each number). VERIFY tier: re-check every 'source' and update dated.bookletUpdatesChecked before changing a note (booklet_updates_test).",
+    "autonomy": "verify",
+    "notes": [
+      {
+        "id": "actSigned",
+        "sections": ["intro_overview"],
+        "text": {
+          "en": "Act 194 was signed on November 30, 2004, not November 3 as the booklet says; the date comes from the statute’s own history. It took effect 60 days later, on January 29, 2005.",
+          "es": "La Ley 194 (Act 194) se firmó el 30 de noviembre de 2004, no el 3 de noviembre como dice el folleto; la fecha consta en el historial del propio estatuto. Entró en vigor 60 días después, el 29 de enero de 2005."
+        },
+        "source": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=20&div=0&chpt=58"
+      },
+      {
+        "id": "lawNotAmended",
+        "sections": ["intro_overview"],
+        "text": {
+          "en": "The law itself, 20 Pa.C.S. Chapter 58, has not been amended since it was enacted in 2004.",
+          "es": "La ley en sí, 20 Pa.C.S. capítulo 58, no se ha modificado desde que se promulgó en 2004."
+        },
+        "source": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=20&div=0&chpt=58"
+      },
+      {
+        "id": "effectiveDate",
+        "sections": ["faq_what_is"],
+        "text": {
+          "en": "The law took effect on January 29, 2005, 60 days after it was signed. This answer in the booklet says January 28; the booklet’s introduction says January 29.",
+          "es": "La ley entró en vigor el 29 de enero de 2005, 60 días después de firmarse. Esta respuesta del folleto dice 28 de enero; la introducción del folleto dice 29 de enero."
+        },
+        "source": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=20&div=0&chpt=58"
+      },
+      {
+        "id": "advocacyOrganizationName",
+        "sections": ["intro_contacts", "combined_execution", "decl_execution", "poa_execution"],
+        "text": {
+          "en": "The organization the booklet calls Pennsylvania Protection & Advocacy / Disabilities Law Project is now {name:paProtectionAdvocacy}, Pennsylvania’s designated protection and advocacy organization for people with disabilities. The booklet’s numbers still reach it: {phone:paProtectionAdvocacy} (voice), {tdd:paProtectionAdvocacy} (TDD) and {office:paProtectionAdvocacy}.",
+          "es": "La organización que el folleto llama Pennsylvania Protection & Advocacy / Disabilities Law Project ahora se llama {name:paProtectionAdvocacy} y es la organización designada en Pensilvania para proteger y defender los derechos de las personas con discapacidad. Los números del folleto siguen comunicando con ella: {phone:paProtectionAdvocacy} (voz), {tdd:paProtectionAdvocacy} (TDD) y {office:paProtectionAdvocacy}."
+        },
+        "source": "https://www.disabilityrightspa.org/contact-us/"
+      },
+      {
+        "id": "pmhcaPhone",
+        "sections": ["intro_contacts"],
+        "text": {
+          "en": "The phone number of the Pennsylvania Mental Health Consumers’ Association is now {phone:pmhca}. Its website no longer lists the booklet’s toll-free 1-800-88PMHCA; its email address has not changed.",
+          "es": "El teléfono de la Pennsylvania Mental Health Consumers’ Association es ahora el {phone:pmhca}. Su sitio web ya no indica el número gratuito del folleto, 1-800-88PMHCA; su correo electrónico no ha cambiado."
+        },
+        "source": "https://www.pmhca.org/"
+      }
+    ]
+  },
   "contacts": {
     "crisis988": {
       "name": "988 Suicide & Crisis Lifeline",
@@ -152,7 +204,7 @@
     },
     "samhsa": {
       "name": "SAMHSA National Helpline",
-      "phone": "18006624357",
+      "phone": "1-800-662-4357",
       "tagline": "treatment referrals",
       "autonomy": "auto",
       "source": "samhsa.gov"
@@ -173,13 +225,15 @@
     },
     "nami": {
       "name": "NAMI Helpline",
-      "phone": "18009506264",
+      "phone": "1-800-950-6264",
       "web": "https://namipa.org",
       "autonomy": "auto",
       "source": "nami.org"
     },
     "paProtectionAdvocacy": {
-      "name": "PA Protection & Advocacy",
+      "_note": "Key kept from the booklet's name for this organization. Checked 2026-11-29 on its contact page: these are the booklet's three numbers.",
+      "name": "Disability Rights Pennsylvania",
+      "formerName": "Pennsylvania Protection & Advocacy",
       "phone": "1-800-692-7443",
       "tdd": "1-877-375-7139",
       "office": "717-236-8110",
@@ -189,18 +243,20 @@
       "source": "disabilityrightspa.org"
     },
     "pmhca": {
-      "name": "PA Mental Health Consumers' Association",
-      "phone": "1-800-887-6422",
-      "office": "717-346-0549",
+      "_note": "Checked 2026-11-29: its website lists only this number (the booklet's 1-800-88PMHCA is gone). 717-346-0549, listed here before, is MHAPA's.",
+      "name": "PA Mental Health Consumers’ Association",
+      "phone": "717-221-1022",
       "web": "https://www.pmhca.org/",
       "tagline": "Statewide peer support",
       "autonomy": "auto",
       "source": "pmhca.org"
     },
     "mhapa": {
-      "name": "Mental Health Association in PA",
+      "_note": "Checked 2026-11-29: the booklet's numbers are current. www.mhapa.org does not resolve; the site is mhapa.org.",
+      "name": "Mental Health Association in Pennsylvania",
       "phone": "1-866-578-3659",
-      "web": "https://www.mhapa.org/",
+      "office": "717-346-0549",
+      "web": "https://mhapa.org/",
       "tagline": "Advocacy + education",
       "autonomy": "auto",
       "source": "mhapa.org"
@@ -224,22 +280,22 @@
     {
       "contact": "pmhca",
       "sub": {
-        "en": "Statewide peer support · 1-800-887-6422",
-        "es": "Apoyo entre pares en todo el estado · 1-800-887-6422"
+        "en": "Statewide peer support",
+        "es": "Apoyo entre pares en todo el estado"
       }
     },
     {
       "contact": "mhapa",
       "sub": {
-        "en": "Advocacy + education · 1-866-578-3659",
-        "es": "Defensa y educación · 1-866-578-3659"
+        "en": "Advocacy + education",
+        "es": "Defensa y educación"
       }
     },
     {
       "contact": "paProtectionAdvocacy",
       "sub": {
-        "en": "Your rights under Act 194 · 1-800-692-7443",
-        "es": "Sus derechos según la Ley 194 de 2004 (Act 194) · 1-800-692-7443"
+        "en": "Your rights under Act 194",
+        "es": "Sus derechos según la Ley 194 de 2004 (Act 194)"
       }
     },
     {

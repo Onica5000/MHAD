@@ -25,7 +25,13 @@ The shipped UI/UX is the source of truth: the **2026-11 design system** (see *De
 system* below) — extend it, don't fork it. The old Claude Design artboard/handoff bundle
 was removed 2026-06-28; do not reintroduce it or design against it.
 
-Source PDF: `docs/PA MHAD.pdf`. Improvement backlog: `docs/GAP_ANALYSIS_V4.md`.
+Source PDF: `docs/PA MHAD.pdf` (English, 2005) — **canon; its text stays as written** (user,
+2026-11-29). Improvement backlog: `docs/GAP_ANALYSIS_V4.md`.
+
+| Booklet vs today | Where | Rule |
+|---|---|---|
+| Facts changed since 2005 | `app_data.json` → `bookletUpdates` (VERIFY; `source` + `dated.bookletUpdatesChecked`) → `CurrentInfoNote` | A “Current information” note under that Learn section, in the reader’s language; the AI gets it with the section. Never edit the booklet’s text instead (`booklet_updates_test`) |
+| Organization names, numbers | `contacts` only — `nameOf` / `phoneOf`; `{name:key}` / `{phone:key}` in data text | The booklet’s PA Protection & Advocacy / Disabilities Law Project is Disability Rights Pennsylvania (key `paProtectionAdvocacy` kept, `formerName`). Never type a name or number into a string |
 
 ## Flutter / Dart
 - Flutter 3.47.9, Dart 3.13.7 (CI pins the same version in `deploy-web.yml`; keep local and CI in step)
@@ -226,7 +232,7 @@ the Learn articles (as `main()` does) and makes `ArtImage` paint placeholders.
   Autofill writes INTO the directive (`autofill*` keys). Their own words stay as written.
   English only where it can’t be otherwise yet: the official PDF form (verbatim statutory
   text — PA DHS publishes an official Spanish edition, `docs/PA MHAD - Spanish.pdf`, 2008,
-  not used yet), medication / allergy / diagnosis names (English-only lookups), AI prompts
+  not used yet: it differs significantly from the English, which stays canon), medication / allergy / diagnosis names (English-only lookups), AI prompts
   (AI-facing), data-file formats, the owner-only admin screen, logs, proper names. The
   app-made PDF pages (attachments, legal summary, notes, wallet card) are still English.
 - **Spanish style** (terms, typography, names): `docs/SPANISH_STYLE.md`, one source for

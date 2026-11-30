@@ -12,6 +12,10 @@ export 'package:mhad/data/app_data/localized_text.dart';
 /// A single contact / resource entry (crisis line, advocacy org, etc.).
 class ContactEntry {
   final String name;
+
+  /// The name the official 2005 booklet uses, when the organization has been
+  /// renamed since (e.g. Pennsylvania Protection & Advocacy).
+  final String? formerName;
   final String? phone;
   final String? tdd;
   final String? office;
@@ -21,6 +25,7 @@ class ContactEntry {
 
   const ContactEntry({
     required this.name,
+    this.formerName,
     this.phone,
     this.tdd,
     this.office,
@@ -31,12 +36,47 @@ class ContactEntry {
 
   factory ContactEntry.fromJson(Map<String, dynamic> m) => ContactEntry(
         name: (m['name'] ?? '').toString(),
+        formerName: m['formerName']?.toString(),
         phone: m['phone']?.toString(),
         tdd: m['tdd']?.toString(),
         office: m['office']?.toString(),
         web: m['web']?.toString(),
         tagline: m['tagline']?.toString(),
         availability: m['availability']?.toString(),
+      );
+}
+
+/// One place where today's facts differ from the official 2005 booklet
+/// (app_data.json "bookletUpdates", VERIFY tier). The booklet's own text stays
+/// as written — it is canon — and this note shows under the Learn sections in
+/// [sections], in the reader's language, and goes to the AI with them.
+class BookletUpdate {
+  final String id;
+
+  /// Learn section ids (assets/data/educational_content.json) it belongs to.
+  final List<String> sections;
+
+  /// `{"en", "es"}`; `{name:key}` / `{phone:key}` / `{tdd:key}` /
+  /// `{office:key}` are filled from the contacts ([AppData.bookletUpdateText]).
+  final LocalizedText text;
+
+  /// Where the current fact was checked (a web page).
+  final String source;
+
+  const BookletUpdate({
+    required this.id,
+    required this.sections,
+    required this.text,
+    required this.source,
+  });
+
+  factory BookletUpdate.fromJson(Map<String, dynamic> m) => BookletUpdate(
+        id: (m['id'] ?? '').toString(),
+        sections: [
+          for (final s in (m['sections'] as List?) ?? const []) s.toString(),
+        ],
+        text: LocalizedText.fromJson(m['text']),
+        source: (m['source'] ?? '').toString(),
       );
 }
 
@@ -349,21 +389,10 @@ class LegalFacts {
       );
 }
 
-/// The app's dynamic, updatable facts — loaded once from
-/// `assets/data/app_data.json` at startup (see [load]). This is the source of
-/// truth for data that drifts over time (contacts now; AI config and legal
-/// facts in later phases) so it can be changed via the admin propose/approve
-/// flow without code edits.
-///
-/// Exposed as a load-once singleton ([instance] / the top-level [appData]
-/// getter) because it's read from non-widget code too (PDF generators, AI
-/// prompt builders, services) that can't reach a Riverpod provider. The data is
-/// immutable at runtime in this phase; when the admin update flow can mutate it
-/// live, this can move behind a provider for reactivity.
 /// Learn article languages (app_data.json "learn", VERIFY tier).
 class LearnConfig {
-  /// Show the Spanish Learn articles to Spanish readers. Off until a fluent
-  /// reviewer approves the draft (assets/data/educational_content_es.json).
+  /// Show the Spanish Learn articles (assets/data/educational_content_es.json)
+  /// to Spanish readers — on since 2026-11-29.
   final bool spanishArticles;
 
   const LearnConfig({this.spanishArticles = false});
@@ -372,6 +401,17 @@ class LearnConfig {
       LearnConfig(spanishArticles: m['spanishArticles'] == true);
 }
 
+/// The app's dynamic, updatable facts — loaded once from
+/// `assets/data/app_data.json` at startup (see [load]). This is the source of
+/// truth for data that drifts over time (contacts, AI config, legal facts,
+/// notes on the booklet) so it can be changed via the admin propose/approve
+/// flow without code edits.
+///
+/// Exposed as a load-once singleton ([instance] / the top-level [appData]
+/// getter) because it's read from non-widget code too (PDF generators, AI
+/// prompt builders, services) that can't reach a Riverpod provider. The data is
+/// immutable at runtime in this phase; when the admin update flow can mutate it
+/// live, this can move behind a provider for reactivity.
 class AppData {
   final Map<String, ContactEntry> contacts;
   final List<ReferralPartner> referralPartners;
@@ -382,6 +422,9 @@ class AppData {
   final AppConfig config;
   final Map<String, String> dated;
   final Map<String, LocalizedText> facts;
+
+  /// Where today's facts differ from the official booklet, in file order.
+  final List<BookletUpdate> bookletUpdates;
 
   /// Active FTC HBNR breach notice, or null (the normal state). See
   /// [BreachNotice] and `docs/BREACH_PLAN.md`.
@@ -397,6 +440,7 @@ class AppData {
     this.config = const AppConfig(),
     this.dated = const {},
     this.facts = const {},
+    this.bookletUpdates = const [],
     this.breachNotice,
   });
 
@@ -435,9 +479,41 @@ class AppData {
   ContactEntry contact(String key) =>
       contacts[key] ?? const ContactEntry(name: '');
 
+  /// The organization's current name for [key] — the one definition every
+  /// screen, PDF page and AI prompt reads (e.g. `'paProtectionAdvocacy'` is
+  /// Disability Rights Pennsylvania now).
+  String nameOf(String key) => contact(key).name;
+
   /// Null-safe phone for [key] — empty string if absent (a `tel:` built from it
   /// just won't launch, rather than crashing or printing "null").
   String phoneOf(String key) => contact(key).phone ?? '';
+
+  /// The [bookletUpdates] for one Learn section, in file order.
+  List<BookletUpdate> bookletUpdatesFor(String sectionId) => [
+        for (final u in bookletUpdates)
+          if (u.sections.contains(sectionId)) u,
+      ];
+
+  /// A booklet note in [language], its contact references filled in.
+  String bookletUpdateText(BookletUpdate u, String language) =>
+      fillContactRefs(u.text.forLanguage(language));
+
+  /// `{name:key}`, `{phone:key}`, `{tdd:key}` or `{office:key}` in data text.
+  static final RegExp contactRef =
+      RegExp(r'\{(name|phone|tdd|office):(\w+)\}');
+
+  /// Replaces each [contactRef] in [text] with that contact's value, so a
+  /// number is written once (in `contacts`) however many notes mention it.
+  String fillContactRefs(String text) => text.replaceAllMapped(contactRef, (m) {
+        final c = contact(m[2]!);
+        return switch (m[1]) {
+          'name' => c.name,
+          'phone' => c.phone ?? '',
+          'tdd' => c.tdd ?? '',
+          'office' => c.office ?? '',
+          _ => m[0]!,
+        };
+      });
 
   /// Null-safe website URL for [key] — empty string if absent.
   String webOf(String key) => contact(key).web ?? '';
@@ -484,6 +560,11 @@ class AppData {
           if (!e.key.startsWith('_') && e.key != 'autonomy')
             e.key: LocalizedText.fromJson(e.value),
       },
+      bookletUpdates: [
+        for (final raw in ((json['bookletUpdates'] as Map?)?['notes'] as List?) ??
+            const [])
+          BookletUpdate.fromJson((raw as Map).cast<String, dynamic>()),
+      ],
       breachNotice: BreachNotice.fromJson(json['breachNotice']),
     );
   }
@@ -539,7 +620,8 @@ class AppData {
         'tagline': 'Text HOME to 741741',
       },
       'paProtectionAdvocacy': {
-        'name': 'PA Protection & Advocacy',
+        'name': 'Disability Rights Pennsylvania',
+        'formerName': 'Pennsylvania Protection & Advocacy',
         'phone': '1-800-692-7443',
         'tdd': '1-877-375-7139',
         'web': 'https://www.disabilityrightspa.org/',
