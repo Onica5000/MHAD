@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mhad/data/database/app_database.dart';
 import 'package:mhad/domain/model/directive.dart';
+import 'package:mhad/ui/export/pdf/form_lang.dart';
 import 'package:mhad/ui/export/pdf/pdf_generator.dart';
+import 'package:mhad/ui/export/pdf/wallet_card_generator.dart';
 
 /// PDF visual-verification harness — writes SIX artifacts to build/_pdfcmp/
 /// (filled + blank, for each of the three form types) so they can be
@@ -359,6 +361,24 @@ void main() {
       final path = legal
           ? 'build/_pdfcmp_es/legal_language_es.pdf'
           : 'build/_pdfcmp_es/app_pages_es.pdf';
+      File(path).writeAsBytesSync(bytes);
+      // ignore: avoid_print
+      print('WROTE $path (${bytes.length} bytes)');
+      expect(bytes, isNotEmpty);
+    }
+  });
+
+  // The wallet card in each language the person can pick (owner,
+  // 2026-11-30); rasterise both to check the Spanish still fits the card.
+  test('render the wallet card in English and Spanish', () async {
+    Directory('build/_pdfcmp_es').createSync(recursive: true);
+    for (final lang in FormLang.values) {
+      final bytes = await const WalletCardGenerator().generate(
+        directive: filledDirective(FormType.combined),
+        agents: agents,
+        lang: lang,
+      );
+      final path = 'build/_pdfcmp_es/wallet_card_${lang.name}.pdf';
       File(path).writeAsBytesSync(bytes);
       // ignore: avoid_print
       print('WROTE $path (${bytes.length} bytes)');

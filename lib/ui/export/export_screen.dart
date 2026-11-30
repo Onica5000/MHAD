@@ -19,6 +19,7 @@ import 'package:mhad/providers/app_providers.dart';
 import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/export/export_cards.dart';
 import 'package:mhad/ui/export/pdf_preview_screen.dart';
+import 'package:mhad/ui/export/pdf/form_lang.dart' show FormLang;
 import 'package:mhad/ui/export/pdf/pdf_generator.dart';
 import 'package:mhad/ui/export/pdf/pdf_helpers.dart';
 import 'package:mhad/ui/export/pdf/wallet_card_service.dart';
@@ -61,7 +62,14 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       _spanishReferenceChoice ??
       Localizations.localeOf(context).languageCode == 'es';
 
-  /// Whether the "editable copy" download is obfuscated (default) or plaintext.
+  /// The wallet card's language (owner, 2026-11-30: English or Spanish);
+  /// null until the person picks, so it follows the app language.
+  FormLang? _walletLangChoice;
+  FormLang get _walletLang =>
+      _walletLangChoice ??
+      (Localizations.localeOf(context).languageCode == 'es'
+          ? FormLang.es
+          : FormLang.en);
 
   /// Printed-copy types to produce. The user can tick more than one and get a
   /// separate PDF for each (e.g. a clean final copy AND a watermarked draft).
@@ -756,14 +764,42 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
           _railTitle(context.l10n.exportWalletCard),
           _railBody(context.l10n.exportACreditCardSizedSummary),
           const SizedBox(height: 8),
-          WalletCard(
-            principalName: _directive!.fullName.trim().isEmpty
-                ? context.l10n.exportWalletYourName
-                : _directive!.fullName,
-            agentName: _walletAgent?.fullName,
-            agentPhone: _walletAgent?.bestPhone,
-            validThrough: _walletValidThrough(context.l10n),
-            qrPayload: 'MHAD-${widget.directiveId}',
+          // The preview speaks the card's language, not the app's.
+          Localizations.override(
+            context: context,
+            locale: Locale(_walletLang.name),
+            child: Builder(
+              builder: (context) => WalletCard(
+                principalName: _directive!.fullName.trim().isEmpty
+                    ? context.l10n.exportWalletYourName
+                    : _directive!.fullName,
+                agentName: _walletAgent?.fullName,
+                agentPhone: _walletAgent?.bestPhone,
+                validThrough: _walletValidThrough(context.l10n),
+                qrPayload: 'MHAD-${widget.directiveId}',
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _railTitle(context.l10n.exportWalletCardLanguage),
+          _railBody(context.l10n.exportWalletCardLanguageHelp),
+          const SizedBox(height: 8),
+          SegmentedButton<FormLang>(
+            expandedInsets: EdgeInsets.zero,
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: FormLang.en,
+                label: Text(context.l10n.accessibilitySettingsEnglish),
+              ),
+              ButtonSegment(
+                value: FormLang.es,
+                label: Text(context.l10n.accessibilitySettingsEspaOl),
+              ),
+            ],
+            selected: {_walletLang},
+            onSelectionChanged: (s) =>
+                setState(() => _walletLangChoice = s.first),
           ),
           const SizedBox(height: 8),
           SizedBox(
@@ -1236,7 +1272,8 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     if (_directive == null) return;
     setState(() => _isGenerating = true);
     try {
-      await WalletCardService.generateAndShare(_directive!, _agents);
+      await WalletCardService.generateAndShare(_directive!, _agents,
+          lang: _walletLang);
     } catch (e) {
       debugPrint('Wallet-card export failed: $e');
       if (mounted) {

@@ -3811,6 +3811,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportOpenWalletCardPdf => 'Open wallet card (PDF)';
 
   @override
+  String get exportWalletCardLanguage => 'Card language';
+
+  @override
+  String get exportWalletCardLanguageHelp =>
+      'Hospital staff read this card. Choose the language that works for them — you can print one of each.';
+
+  @override
   String get exportDownload => 'Download';
 
   @override
@@ -8585,6 +8592,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get passphraseTip =>
       'Tip: three or four unrelated words, with a capital and a symbol, are easy to remember and hard to guess.';
+
+  @override
+  String get passphraseSaveChoice =>
+      'Let this browser’s password manager save it';
+
+  @override
+  String get passphraseSaveChoiceHelp =>
+      'Only on your own device. Left off, PA MHAD doesn’t ask the browser to keep the passphrase on this computer: type or paste it each time, and if the browser offers to save it anyway, decline.';
+
+  @override
+  String get passphraseExpiringNoManager =>
+      'PA MHAD doesn’t offer this passphrase to password managers: one would keep it after this copy is erased. If your browser offers to save it anyway, decline. A file you download is locked with it too; when you open that file, you can let the password manager save it.';
 
   @override
   String get passphraseLockProgress => 'Lock my progress';

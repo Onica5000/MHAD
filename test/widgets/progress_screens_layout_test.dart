@@ -9,6 +9,7 @@ import 'package:mhad/services/locked_progress/lock_crypto.dart';
 import 'package:mhad/services/locked_progress/locked_progress_store.dart';
 import 'package:mhad/services/locked_progress/progress_autosave.dart';
 import 'package:mhad/services/passphrase/passphrase_lists.dart';
+import 'package:mhad/ui/progress/passphrase_form.dart';
 import 'package:mhad/ui/progress/progress_screens.dart';
 
 /// The saved-progress pages lay out without overflow in English and Spanish,
@@ -69,14 +70,36 @@ void main() {
         expect(find.byType(Card), findsNWidgets(2));
       });
 
-      testWidgets('passphrase page lays out ($label)', (tester) async {
-        await pump(tester,
-            const PassphraseSetupScreen(actionLabel: 'Lock my progress'));
-        expect(tester.takeException(), isNull);
-        await tester.enterText(find.byType(TextField).first, 'Blue horse tea!');
-        await tester.pump();
-        expect(tester.takeException(), isNull, reason: 'with the gauge shown');
-      });
+      for (final use in PassphraseUse.values) {
+        testWidgets('passphrase page lays out (${use.name}, $label)',
+            (tester) async {
+          await pump(
+              tester,
+              PassphraseSetupScreen(
+                  actionLabel: 'Lock my progress', use: use));
+          expect(tester.takeException(), isNull);
+          await tester.enterText(
+              find.byType(TextField).first, 'Blue horse tea!');
+          await tester.pump();
+          expect(tester.takeException(), isNull,
+              reason: 'with the gauge shown');
+          // A downloaded file's passphrase gets the save choice; the copy
+          // kept here says why it isn't offered to password managers (V5-E2).
+          final note = find.text(
+              lookupAppLocalizations(locale).passphraseExpiringNoManager);
+          final want = use == PassphraseUse.document
+              ? find.byType(SavePassphraseChoice)
+              : note;
+          await tester.scrollUntilVisible(want, 200,
+              scrollable: find.byType(Scrollable).first);
+          expect(want, findsOneWidget);
+          expect(find.byType(SavePassphraseChoice),
+              use == PassphraseUse.document ? findsOneWidget : findsNothing);
+          expect(note,
+              use == PassphraseUse.document ? findsNothing : findsOneWidget);
+          expect(tester.takeException(), isNull);
+        });
+      }
 
       testWidgets('resume page lays out ($label)', (tester) async {
         final store = await waitingCopy(tester);

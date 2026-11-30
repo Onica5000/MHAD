@@ -1,9 +1,59 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mhad/l10n/l10n.dart';
 import 'package:mhad/services/passphrase/passphrase_lists.dart';
 import 'package:mhad/services/passphrase/passphrase_policy.dart';
 import 'package:mhad/services/passphrase/passphrase_strength.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
+
+/// What a passphrase locks, which decides whether the browser's password
+/// manager may keep it (gap audit V5-E2; owner, 2026-11-30).
+enum PassphraseUse {
+  /// The copy kept on this device for a short while. Never offered to a
+  /// password manager: a page can't make a saved password expire, so one
+  /// would keep it after the copy is erased. The fields carry no autofill
+  /// hint (`autocomplete="off"`) and nothing is submitted to the browser.
+  expiringCopy,
+
+  /// A downloaded locked file, which never expires. The person may let the
+  /// password manager save the passphrase ([SavePassphraseChoice], off by
+  /// default), so it can also be used without being saved on the machine.
+  /// The fields carry `new-password` / `current-password` in an
+  /// [AutofillGroup]; the browser is asked to save only when the person
+  /// chose to ([finishPassphraseAutofill]).
+  document,
+}
+
+/// Ends the browser's autofill context for the passphrase fields on screen:
+/// [save] asks the browser to offer saving them (its own prompt; the person
+/// still decides there), otherwise the fields are dropped unsaved. Call it
+/// once the passphrase is known to be right, before the fields close.
+void finishPassphraseAutofill({required bool save}) =>
+    TextInput.finishAutofillContext(shouldSave: save);
+
+/// The opt-in for [PassphraseUse.document]: may this browser's password
+/// manager save the passphrase? Off by default — on a shared computer the
+/// person types or pastes it each time.
+class SavePassphraseChoice extends StatelessWidget {
+  const SavePassphraseChoice(
+      {required this.value, required this.onChanged, super.key});
+
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return CheckboxListTile(
+      value: value,
+      onChanged: (v) => onChanged(v ?? false),
+      contentPadding: EdgeInsets.zero,
+      controlAffinity: ListTileControlAffinity.leading,
+      title: Text(l.passphraseSaveChoice),
+      subtitle: Text(l.passphraseSaveChoiceHelp),
+    );
+  }
+}
 
 /// A chosen passphrase and how strong it is.
 class ChosenPassphrase {
@@ -32,9 +82,12 @@ String crackTimeLabel(AppLocalizations l, CrackTime t) => switch (t) {
 /// [onChanged] gets the passphrase once every rule is met and both entries
 /// match, else null.
 class PassphraseForm extends StatefulWidget {
-  const PassphraseForm({required this.onChanged, super.key});
+  const PassphraseForm({required this.onChanged, required this.use, super.key});
 
   final ValueChanged<ChosenPassphrase?> onChanged;
+
+  /// Decides whether password managers see the fields ([PassphraseUse]).
+  final PassphraseUse use;
 
   @override
   State<PassphraseForm> createState() => _PassphraseFormState();
@@ -107,7 +160,10 @@ class _PassphraseFormState extends State<PassphraseForm> {
       );
     }
     final matches = _first.text.isNotEmpty && _first.text == _second.text;
-    return Column(
+    final hints = widget.use == PassphraseUse.document
+        ? const [AutofillHints.newPassword]
+        : null;
+    final fields = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TextField(
@@ -117,6 +173,7 @@ class _PassphraseFormState extends State<PassphraseForm> {
           autocorrect: false,
           enableSuggestions: false,
           keyboardType: TextInputType.visiblePassword,
+          autofillHints: hints,
           decoration: _decoration(l.passphraseFieldLabel),
         ),
         const SizedBox(height: 12),
@@ -128,8 +185,23 @@ class _PassphraseFormState extends State<PassphraseForm> {
           autocorrect: false,
           enableSuggestions: false,
           keyboardType: TextInputType.visiblePassword,
+          autofillHints: hints,
           decoration: _decoration(l.passphraseConfirmLabel),
         ),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (hints == null)
+          fields
+        else
+          // Leaving the page never saves by itself: the screen calls
+          // finishPassphraseAutofill with the person's choice.
+          AutofillGroup(
+            onDisposeAction: AutofillContextAction.cancel,
+            child: fields,
+          ),
         const SizedBox(height: 16),
         Text(l.passphraseNeeds, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 8),

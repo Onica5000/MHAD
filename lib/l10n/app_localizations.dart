@@ -6608,6 +6608,18 @@ abstract class AppLocalizations {
   /// **'Open wallet card (PDF)'**
   String get exportOpenWalletCardPdf;
 
+  /// Export page: label above the English / Español choice for the wallet card PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Card language'**
+  String get exportWalletCardLanguage;
+
+  /// Export page: why the wallet card has its own language choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital staff read this card. Choose the language that works for them — you can print one of each.'**
+  String get exportWalletCardLanguageHelp;
+
   /// No description provided for @exportDownload.
   ///
   /// In en, this message translates to:
@@ -14282,6 +14294,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tip: three or four unrelated words, with a capital and a symbol, are easy to remember and hard to guess.'**
   String get passphraseTip;
+
+  /// Checkbox under a downloaded file's passphrase (choosing it, or opening a file). Off by default.
+  ///
+  /// In en, this message translates to:
+  /// **'Let this browser’s password manager save it'**
+  String get passphraseSaveChoice;
+
+  /// Help under passphraseSaveChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on your own device. Left off, PA MHAD doesn’t ask the browser to keep the passphrase on this computer: type or paste it each time, and if the browser offers to save it anyway, decline.'**
+  String get passphraseSaveChoiceHelp;
+
+  /// Note on the passphrase page for the copy kept on this device (it expires), gap audit V5-E2.
+  ///
+  /// In en, this message translates to:
+  /// **'PA MHAD doesn’t offer this passphrase to password managers: one would keep it after this copy is erased. If your browser offers to save it anyway, decline. A file you download is locked with it too; when you open that file, you can let the password manager save it.'**
+  String get passphraseExpiringNoManager;
 
   /// No description provided for @passphraseLockProgress.
   ///

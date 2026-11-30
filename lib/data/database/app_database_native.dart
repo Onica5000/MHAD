@@ -5,10 +5,21 @@ import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:sqlite3/open.dart';
-import 'package:sqlcipher_flutter_libs/sqlcipher_flutter_libs.dart';
+import 'package:sqlite3/common.dart' show CommonDatabase;
 
 import 'app_database.dart';
+
+/// Throws unless [db] runs on SQLCipher. Plain SQLite ignores `PRAGMA key`,
+/// so a wrong build would quietly write the "encrypted" database in the
+/// clear (pubspec.yaml `hooks:` picks the library).
+void requireSqlCipher(CommonDatabase db) {
+  final rows = db.select('PRAGMA cipher_version');
+  final version = rows.isEmpty ? null : rows.first.values.first;
+  if (version is! String || version.isEmpty) {
+    throw StateError(
+        'SQLCipher is not loaded: the database would not be encrypted.');
+  }
+}
 
 /// Creates an AppDatabase backed by an unencrypted file (legacy / fallback).
 AppDatabase createAppDatabase() => AppDatabase(openConnection());
@@ -20,26 +31,15 @@ AppDatabase createMemoryDatabase() => AppDatabase(openMemoryConnection());
 AppDatabase createEncryptedDatabase(String encryptionKey) =>
     AppDatabase(openEncryptedConnection(encryptionKey));
 
-/// Registers the SQLCipher native library bundled by sqlcipher_flutter_libs.
-Future<void> _setupSqlCipher() async {
-  if (Platform.isAndroid) {
-    await applyWorkaroundToOpenSqlCipherOnOldAndroidVersions();
-    open.overrideFor(OperatingSystem.android, openCipherOnAndroid);
-  }
-}
-
-/// In-memory connection with SQLCipher library setup.
+/// In-memory connection. The SQLite library (SQLCipher, chosen in
+/// pubspec.yaml `hooks:`) is bundled by package:sqlite3's build hook.
 QueryExecutor openMemoryConnection() {
-  return LazyDatabase(() async {
-    await _setupSqlCipher();
-    return NativeDatabase.memory();
-  });
+  return LazyDatabase(() async => NativeDatabase.memory());
 }
 
 /// Unencrypted file-based connection.
 QueryExecutor openConnection() {
   return LazyDatabase(() async {
-    await _setupSqlCipher();
     final dir = await getApplicationDocumentsDirectory();
     final file = File(p.join(dir.path, 'mhad.db'));
     return NativeDatabase(file);
@@ -49,13 +49,13 @@ QueryExecutor openConnection() {
 /// Opens an encrypted SQLCipher database connection.
 QueryExecutor openEncryptedConnection(String key) {
   return LazyDatabase(() async {
-    await _setupSqlCipher();
     final dir = await getApplicationDocumentsDirectory();
     final file = File(p.join(dir.path, 'mhad_encrypted.db'));
 
     NativeDatabase openDb() => NativeDatabase(
           file,
           setup: (rawDb) {
+            requireSqlCipher(rawDb);
             rawDb.execute("PRAGMA key = '$key'");
             rawDb.select('SELECT count(*) FROM sqlite_master');
           },

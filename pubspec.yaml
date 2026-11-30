@@ -18,16 +18,13 @@ dependencies:
   # Navigation
   go_router: ^18.1.4
 
-  # Database (Drift = type-safe SQLite with code generation)
-  # sqlcipher_flutter_libs replaces sqlite3_flutter_libs + adds encryption support.
-  # We do NOT use drift_flutter (it pulls in sqlite3_flutter_libs causing DEX conflict).
-  drift: ^2.31.0
-  sqlite3: ^2.4.0
-  sqlcipher_flutter_libs: ^0.6.8
+  # Database (Drift = type-safe SQLite with code generation). sqlite3 3 bundles
+  # SQLite itself through a build hook (see `hooks:` at the end) — the old
+  # sqlcipher_flutter_libs plugin reached end of life (2026-11-30). The web
+  # app loads web/sqlite3.wasm, which must come from the same sqlite3 release.
+  drift: ^2.35.4
+  sqlite3: ^3.9.2
   path_provider: ^2.1.5
-
-  # Web database support (drift WASM)
-  sqlite3_web: ^0.2.0
 
   # AI (Gemini free tier)
   google_generative_ai: ^0.4.7
@@ -111,12 +108,9 @@ dev_dependencies:
 
   # Code generation
   build_runner: ^2.15.0
-  drift_dev: ^2.31.0
-  # Held below 10: with analyzer 10.2 (2026-11-30), drift_dev 2.31 generated
-  # app_database.g.dart with none of its foreign keys and no error
-  # (generated_database_test). Lift it together with the drift 2.35 /
-  # sqlite3 3 upgrade, and check that test after regenerating.
-  analyzer: ">=8.4.1 <10.0.0"
+  # After regenerating, run generated_database_test: drift_dev 2.31 with
+  # analyzer 10 once dropped every foreign key from the generated file.
+  drift_dev: ^2.35.3
 
   # App icon generation
   flutter_launcher_icons: ^0.14.1
@@ -183,3 +177,11 @@ flutter:
     - family: MHAD Math
       fonts:
         - asset: assets/fonts/NotoSansMath-MhadSubset.ttf
+
+# Native builds (deferred) keep an encrypted database: sqlite3's build hook
+# bundles SQLCipher instead of plain SQLite (`PRAGMA key`; checked in
+# app_database_native.dart). The web app doesn't use it (sqlite3.wasm).
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher

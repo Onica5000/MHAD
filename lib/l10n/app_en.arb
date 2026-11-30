@@ -1647,6 +1647,14 @@
   "exportHeadsUpTheLegalLanguage": "Heads up: the legal-language version is for reference only. Sign and use the plain-language official form.",
   "exportOpenPdf": "Open PDF",
   "exportOpenWalletCardPdf": "Open wallet card (PDF)",
+  "exportWalletCardLanguage": "Card language",
+  "@exportWalletCardLanguage": {
+    "description": "Export page: label above the English / Español choice for the wallet card PDF."
+  },
+  "exportWalletCardLanguageHelp": "Hospital staff read this card. Choose the language that works for them — you can print one of each.",
+  "@exportWalletCardLanguageHelp": {
+    "description": "Export page: why the wallet card has its own language choice."
+  },
   "exportDownload": "Download",
   "exportFhirJson": "FHIR JSON",
   "exportFhirXml": "FHIR XML",
@@ -4480,6 +4488,18 @@
   "crackTimeYears": "years",
   "crackTimeCenturies": "centuries",
   "passphraseTip": "Tip: three or four unrelated words, with a capital and a symbol, are easy to remember and hard to guess.",
+  "passphraseSaveChoice": "Let this browser’s password manager save it",
+  "@passphraseSaveChoice": {
+    "description": "Checkbox under a downloaded file's passphrase (choosing it, or opening a file). Off by default."
+  },
+  "passphraseSaveChoiceHelp": "Only on your own device. Left off, PA MHAD doesn’t ask the browser to keep the passphrase on this computer: type or paste it each time, and if the browser offers to save it anyway, decline.",
+  "@passphraseSaveChoiceHelp": {
+    "description": "Help under passphraseSaveChoice."
+  },
+  "passphraseExpiringNoManager": "PA MHAD doesn’t offer this passphrase to password managers: one would keep it after this copy is erased. If your browser offers to save it anyway, decline. A file you download is locked with it too; when you open that file, you can let the password manager save it.",
+  "@passphraseExpiringNoManager": {
+    "description": "Note on the passphrase page for the copy kept on this device (it expires), gap audit V5-E2."
+  },
   "passphraseLockProgress": "Lock my progress",
   "passphraseLockAndDownload": "Lock and download",
   "resumeTitle": "Welcome back",

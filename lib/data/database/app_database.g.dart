@@ -7473,7 +7473,7 @@ final class $$DirectivesTableReferences
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.agents,
-    aliasName: $_aliasNameGenerator(db.directives.id, db.agents.directiveId),
+    aliasName: 'directives__id__agents__directive_id',
   );
 
   $$AgentsTableProcessedTableManager get agentsRefs {
@@ -7492,10 +7492,7 @@ final class $$DirectivesTableReferences
   _medicationEntriesRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.medicationEntries,
-        aliasName: $_aliasNameGenerator(
-          db.directives.id,
-          db.medicationEntries.directiveId,
-        ),
+        aliasName: 'directives__id__medication_entries__directive_id',
       );
 
   $$MedicationEntriesTableProcessedTableManager get medicationEntriesRefs {
@@ -7515,10 +7512,7 @@ final class $$DirectivesTableReferences
   static MultiTypedResultKey<$DirectivePrefsTable, List<DirectivePref>>
   _directivePrefsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.directivePrefs,
-    aliasName: $_aliasNameGenerator(
-      db.directives.id,
-      db.directivePrefs.directiveId,
-    ),
+    aliasName: 'directives__id__directive_prefs__directive_id',
   );
 
   $$DirectivePrefsTableProcessedTableManager get directivePrefsRefs {
@@ -7540,10 +7534,7 @@ final class $$DirectivesTableReferences
   _additionalInstructionsTableRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.additionalInstructionsTable,
-        aliasName: $_aliasNameGenerator(
-          db.directives.id,
-          db.additionalInstructionsTable.directiveId,
-        ),
+        aliasName: 'directives__id__additional_instructions__directive_id',
       );
 
   $$AdditionalInstructionsTableTableProcessedTableManager
@@ -7564,7 +7555,7 @@ final class $$DirectivesTableReferences
   static MultiTypedResultKey<$WitnessesTable, List<WitnessesData>>
   _witnessesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.witnesses,
-    aliasName: $_aliasNameGenerator(db.directives.id, db.witnesses.directiveId),
+    aliasName: 'directives__id__witnesses__directive_id',
   );
 
   $$WitnessesTableProcessedTableManager get witnessesRefs {
@@ -7586,10 +7577,7 @@ final class $$DirectivesTableReferences
   _guardianNominationsRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.guardianNominations,
-        aliasName: $_aliasNameGenerator(
-          db.directives.id,
-          db.guardianNominations.directiveId,
-        ),
+        aliasName: 'directives__id__guardian_nominations__directive_id',
       );
 
   $$GuardianNominationsTableProcessedTableManager get guardianNominationsRefs {
@@ -7609,10 +7597,7 @@ final class $$DirectivesTableReferences
   static MultiTypedResultKey<$DiagnosisEntriesTable, List<DiagnosisEntry>>
   _diagnosisEntriesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.diagnosisEntries,
-    aliasName: $_aliasNameGenerator(
-      db.directives.id,
-      db.diagnosisEntries.directiveId,
-    ),
+    aliasName: 'directives__id__diagnosis_entries__directive_id',
   );
 
   $$DiagnosisEntriesTableProcessedTableManager get diagnosisEntriesRefs {
@@ -7633,10 +7618,7 @@ final class $$DirectivesTableReferences
   _directiveAllergiesRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.directiveAllergies,
-        aliasName: $_aliasNameGenerator(
-          db.directives.id,
-          db.directiveAllergies.directiveId,
-        ),
+        aliasName: 'directives__id__directive_allergies__directive_id',
       );
 
   $$DirectiveAllergiesTableProcessedTableManager get directiveAllergiesRefs {
@@ -8628,7 +8610,7 @@ class $$DirectivesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$DirectivesTable, Directive>(table),
                   $$DirectivesTableReferences(db, table, e),
                 ),
               )
@@ -8661,10 +8643,11 @@ class $$DirectivesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (agentsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Directive,
                           $DirectivesTable,
-                          Agent
+                          Agent,
+                          $AgentsTable
                         >(
                           currentTable: table,
                           referencedTable: $$DirectivesTableReferences
@@ -8675,17 +8658,16 @@ class $$DirectivesTableTableManager
                                 table,
                                 p0,
                               ).agentsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.directiveId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'directive_id',
                           typedResults: items,
                         ),
                       if (medicationEntriesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Directive,
                           $DirectivesTable,
-                          MedicationEntry
+                          MedicationEntry,
+                          $MedicationEntriesTable
                         >(
                           currentTable: table,
                           referencedTable: $$DirectivesTableReferences
@@ -8696,17 +8678,16 @@ class $$DirectivesTableTableManager
                                 table,
                                 p0,
                               ).medicationEntriesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.directiveId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'directive_id',
                           typedResults: items,
                         ),
                       if (directivePrefsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Directive,
                           $DirectivesTable,
-                          DirectivePref
+                          DirectivePref,
+                          $DirectivePrefsTable
                         >(
                           currentTable: table,
                           referencedTable: $$DirectivesTableReferences
@@ -8717,17 +8698,16 @@ class $$DirectivesTableTableManager
                                 table,
                                 p0,
                               ).directivePrefsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.directiveId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'directive_id',
                           typedResults: items,
                         ),
                       if (additionalInstructionsTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Directive,
                           $DirectivesTable,
-                          AdditionalInstructionsTableData
+                          AdditionalInstructionsTableData,
+                          $AdditionalInstructionsTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$DirectivesTableReferences
@@ -8738,17 +8718,16 @@ class $$DirectivesTableTableManager
                                 table,
                                 p0,
                               ).additionalInstructionsTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.directiveId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'directive_id',
                           typedResults: items,
                         ),
                       if (witnessesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Directive,
                           $DirectivesTable,
-                          WitnessesData
+                          WitnessesData,
+                          $WitnessesTable
                         >(
                           currentTable: table,
                           referencedTable: $$DirectivesTableReferences
@@ -8759,17 +8738,16 @@ class $$DirectivesTableTableManager
                                 table,
                                 p0,
                               ).witnessesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.directiveId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'directive_id',
                           typedResults: items,
                         ),
                       if (guardianNominationsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Directive,
                           $DirectivesTable,
-                          GuardianNomination
+                          GuardianNomination,
+                          $GuardianNominationsTable
                         >(
                           currentTable: table,
                           referencedTable: $$DirectivesTableReferences
@@ -8780,17 +8758,16 @@ class $$DirectivesTableTableManager
                                 table,
                                 p0,
                               ).guardianNominationsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.directiveId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'directive_id',
                           typedResults: items,
                         ),
                       if (diagnosisEntriesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Directive,
                           $DirectivesTable,
-                          DiagnosisEntry
+                          DiagnosisEntry,
+                          $DiagnosisEntriesTable
                         >(
                           currentTable: table,
                           referencedTable: $$DirectivesTableReferences
@@ -8801,17 +8778,16 @@ class $$DirectivesTableTableManager
                                 table,
                                 p0,
                               ).diagnosisEntriesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.directiveId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'directive_id',
                           typedResults: items,
                         ),
                       if (directiveAllergiesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Directive,
                           $DirectivesTable,
-                          DirectiveAllergy
+                          DirectiveAllergy,
+                          $DirectiveAllergiesTable
                         >(
                           currentTable: table,
                           referencedTable: $$DirectivesTableReferences
@@ -8822,10 +8798,8 @@ class $$DirectivesTableTableManager
                                 table,
                                 p0,
                               ).directiveAllergiesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.directiveId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'directive_id',
                           typedResults: items,
                         ),
                     ];
@@ -8901,9 +8875,7 @@ final class $$AgentsTableReferences
   $$AgentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $DirectivesTable _directiveIdTable(_$AppDatabase db) =>
-      db.directives.createAlias(
-        $_aliasNameGenerator(db.agents.directiveId, db.directives.id),
-      );
+      db.directives.createAlias('agents__directive_id__directives__id');
 
   $$DirectivesTableProcessedTableManager get directiveId {
     final $_column = $_itemColumn<int>('directive_id')!;
@@ -9303,8 +9275,10 @@ class $$AgentsTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $$AgentsTableReferences(db, table, e)),
+                (e) => (
+                  e.readTable<$AgentsTable, Agent>(table),
+                  $$AgentsTableReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback: ({directiveId = false}) {
@@ -9400,13 +9374,8 @@ final class $$MedicationEntriesTableReferences
     super.$_typedResult,
   );
 
-  static $DirectivesTable _directiveIdTable(_$AppDatabase db) =>
-      db.directives.createAlias(
-        $_aliasNameGenerator(
-          db.medicationEntries.directiveId,
-          db.directives.id,
-        ),
-      );
+  static $DirectivesTable _directiveIdTable(_$AppDatabase db) => db.directives
+      .createAlias('medication_entries__directive_id__directives__id');
 
   $$DirectivesTableProcessedTableManager get directiveId {
     final $_column = $_itemColumn<int>('directive_id')!;
@@ -9672,7 +9641,7 @@ class $$MedicationEntriesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$MedicationEntriesTable, MedicationEntry>(table),
                   $$MedicationEntriesTableReferences(db, table, e),
                 ),
               )
@@ -9789,10 +9758,8 @@ final class $$DirectivePrefsTableReferences
     super.$_typedResult,
   );
 
-  static $DirectivesTable _directiveIdTable(_$AppDatabase db) =>
-      db.directives.createAlias(
-        $_aliasNameGenerator(db.directivePrefs.directiveId, db.directives.id),
-      );
+  static $DirectivesTable _directiveIdTable(_$AppDatabase db) => db.directives
+      .createAlias('directive_prefs__directive_id__directives__id');
 
   $$DirectivesTableProcessedTableManager get directiveId {
     final $_column = $_itemColumn<int>('directive_id')!;
@@ -10276,7 +10243,7 @@ class $$DirectivePrefsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$DirectivePrefsTable, DirectivePref>(table),
                   $$DirectivePrefsTableReferences(db, table, e),
                 ),
               )
@@ -10385,13 +10352,8 @@ final class $$AdditionalInstructionsTableTableReferences
     super.$_typedResult,
   );
 
-  static $DirectivesTable _directiveIdTable(_$AppDatabase db) =>
-      db.directives.createAlias(
-        $_aliasNameGenerator(
-          db.additionalInstructionsTable.directiveId,
-          db.directives.id,
-        ),
-      );
+  static $DirectivesTable _directiveIdTable(_$AppDatabase db) => db.directives
+      .createAlias('additional_instructions__directive_id__directives__id');
 
   $$DirectivesTableProcessedTableManager get directiveId {
     final $_column = $_itemColumn<int>('directive_id')!;
@@ -10763,7 +10725,10 @@ class $$AdditionalInstructionsTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<
+                    $AdditionalInstructionsTableTable,
+                    AdditionalInstructionsTableData
+                  >(table),
                   $$AdditionalInstructionsTableTableReferences(db, table, e),
                 ),
               )
@@ -10868,9 +10833,7 @@ final class $$WitnessesTableReferences
   $$WitnessesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $DirectivesTable _directiveIdTable(_$AppDatabase db) =>
-      db.directives.createAlias(
-        $_aliasNameGenerator(db.witnesses.directiveId, db.directives.id),
-      );
+      db.directives.createAlias('witnesses__directive_id__directives__id');
 
   $$DirectivesTableProcessedTableManager get directiveId {
     final $_column = $_itemColumn<int>('directive_id')!;
@@ -11220,7 +11183,7 @@ class $$WitnessesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$WitnessesTable, WitnessesData>(table),
                   $$WitnessesTableReferences(db, table, e),
                 ),
               )
@@ -11338,13 +11301,8 @@ final class $$GuardianNominationsTableReferences
     super.$_typedResult,
   );
 
-  static $DirectivesTable _directiveIdTable(_$AppDatabase db) =>
-      db.directives.createAlias(
-        $_aliasNameGenerator(
-          db.guardianNominations.directiveId,
-          db.directives.id,
-        ),
-      );
+  static $DirectivesTable _directiveIdTable(_$AppDatabase db) => db.directives
+      .createAlias('guardian_nominations__directive_id__directives__id');
 
   $$DirectivesTableProcessedTableManager get directiveId {
     final $_column = $_itemColumn<int>('directive_id')!;
@@ -11815,7 +11773,9 @@ class $$GuardianNominationsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$GuardianNominationsTable, GuardianNomination>(
+                    table,
+                  ),
                   $$GuardianNominationsTableReferences(db, table, e),
                 ),
               )
@@ -11907,10 +11867,8 @@ final class $$DiagnosisEntriesTableReferences
     super.$_typedResult,
   );
 
-  static $DirectivesTable _directiveIdTable(_$AppDatabase db) =>
-      db.directives.createAlias(
-        $_aliasNameGenerator(db.diagnosisEntries.directiveId, db.directives.id),
-      );
+  static $DirectivesTable _directiveIdTable(_$AppDatabase db) => db.directives
+      .createAlias('diagnosis_entries__directive_id__directives__id');
 
   $$DirectivesTableProcessedTableManager get directiveId {
     final $_column = $_itemColumn<int>('directive_id')!;
@@ -12137,7 +12095,7 @@ class $$DiagnosisEntriesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$DiagnosisEntriesTable, DiagnosisEntry>(table),
                   $$DiagnosisEntriesTableReferences(db, table, e),
                 ),
               )
@@ -12243,13 +12201,8 @@ final class $$DirectiveAllergiesTableReferences
     super.$_typedResult,
   );
 
-  static $DirectivesTable _directiveIdTable(_$AppDatabase db) =>
-      db.directives.createAlias(
-        $_aliasNameGenerator(
-          db.directiveAllergies.directiveId,
-          db.directives.id,
-        ),
-      );
+  static $DirectivesTable _directiveIdTable(_$AppDatabase db) => db.directives
+      .createAlias('directive_allergies__directive_id__directives__id');
 
   $$DirectivesTableProcessedTableManager get directiveId {
     final $_column = $_itemColumn<int>('directive_id')!;
@@ -12566,7 +12519,9 @@ class $$DirectiveAllergiesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$DirectiveAllergiesTable, DirectiveAllergy>(
+                    table,
+                  ),
                   $$DirectiveAllergiesTableReferences(db, table, e),
                 ),
               )

@@ -1,7 +1,8 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/package_source.dart';
 
 /// The Export page's PDF preview (printing's web plugin) runs pdf.js. The app
 /// ships its own copy in web/pdfjs/ (index.html sets `dartPdfJsBaseUrl`), so
@@ -93,18 +94,5 @@ String _printingPdfJsVersion() {
 }
 
 /// The resolved printing package's lib/printing_web.dart.
-String _printingWebSource() {
-  final config = jsonDecode(
-          File('.dart_tool/package_config.json').readAsStringSync())
-      as Map<String, dynamic>;
-  final pkg = (config['packages'] as List)
-      .cast<Map<String, dynamic>>()
-      .firstWhere((p) => p['name'] == 'printing');
-  var root = Uri.parse(pkg['rootUri'] as String);
-  if (!root.path.endsWith('/')) root = root.replace(path: '${root.path}/');
-  if (!root.isAbsolute) {
-    root = Directory('.dart_tool').absolute.uri.resolveUri(root);
-  }
-  return File.fromUri(root.resolve('lib/printing_web.dart'))
-      .readAsStringSync();
-}
+String _printingWebSource() =>
+    packageFile('printing', 'lib/printing_web.dart').readAsStringSync();

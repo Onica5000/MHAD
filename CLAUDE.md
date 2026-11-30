@@ -78,7 +78,10 @@ lib/
 
 ## Key Packages
 - **State**: flutter_riverpod 3 (hand-written providers; `StateProvider`/`StateNotifierProvider`/`ChangeNotifierProvider` come from `package:flutter_riverpod/legacy.dart`). Auto-retry is disabled at the root `ProviderScope` (`retry: (_, _) => null`).
-- **Database**: drift + sqlcipher_flutter_libs (encrypted SQLite; code gen — run build_runner after schema changes)
+- **Database**: drift 2.35 + sqlite3 3 (code gen — run build_runner after schema changes). SQLite comes from
+  sqlite3's build hook: SQLCipher on native (pubspec `hooks:`; `requireSqlCipher` refuses plain SQLite,
+  `sqlcipher_test`) and `web/sqlite3.wasm` on the web, from the same sqlite3 release (`sqlite3_wasm_bundle_test`
+  checks its sha256 — download it from that release's GitHub page). `sqlcipher_flutter_libs` (EOL) was dropped 2026-11-30
 - **Navigation**: go_router
 - **AI**: multi-provider (BYO key) via `LlmClient` — Google Gemini (default, `google_generative_ai`), Anthropic Claude, OpenAI, xAI Grok (REST)
 - **PDF**: pdf + printing (pixel-perfect PDF generation)
@@ -88,8 +91,8 @@ lib/
 ## After Any Database Schema Change
 Run: `flutter pub run build_runner build --delete-conflicting-outputs`
 This regenerates `app_database.g.dart`.
-Then run `generated_database_test`: with `analyzer` 10 (2026-11-30) drift_dev 2.31 silently dropped every
-foreign key from the generated file, so `analyzer` is pinned below 10 in pubspec.yaml until drift moves to 2.35.
+Then run `generated_database_test`: drift_dev 2.31 with `analyzer` 10 once silently dropped every foreign key
+from the generated file (2026-11-30; drift 2.35 fixed it, the test stays).
 
 ## Form Types & Wizard Steps
 - COMBINED: all steps including agent designation, alternate agent, agent authority
@@ -180,6 +183,7 @@ key would need a **relay server** — keys never ship to the browser.
 | Life | `LockedProgressStore` | Expires `progressWindowMinutes` (30) after the page was last open. A closed tab can't erase it, so `sweep()` erases it unopened at the next start. 10 wrong passphrases erase it; one tab writes at a time |
 | Saving | `ProgressAutosave` | 2 s after any DB change; quietly when hidden (`WizardStepMixin.saveQuietly` — steps use `showWarnings` / `saveSubStep`, `quiet_save_rule_test`); 60 s heartbeat |
 | Passphrase | `services/passphrase/` | Min 4, no max; lowercase + capital + symbol or space; common-passphrase blocklist (zxcvbn-ts lists, MIT + ODC-BY notice); strength gauge; never stored |
+| Password managers | `PassphraseUse` (`ui/progress/passphrase_form.dart`) | Owner, 2026-11-30 (V5-E2): the copy kept here is **never** offered to one (no autofill hint, nothing submitted — a page can't make a saved password expire with the copy). A downloaded file's passphrase may be saved, **opt-in** (`SavePassphraseChoice`, off): `new-password` / `current-password` in an `AutofillGroup` that never saves by closing; the browser is asked only after the file opened (`finishPassphraseAutofill`). Off, it's used without being saved on the machine |
 | Files | `downloadLockedProgress`, `saved_file_import.dart` | Downloads are always locked (no expiry); older readable / app-key `.mhad` files still open |
 | Wording | ARB | Never an unqualified "Nothing is saved" ("unless you choose"); the window comes from the setting, never a typed "30" |
 
@@ -259,7 +263,8 @@ the Learn articles (as `main()` does) and makes `ArtImage` paint placeholders.
   legal-language version (ARB `pdf*` keys; `PdfGenerator.languageCode`, built in `inPersonLang` —
   Spanish header band, no reference-copy marks). The attachments are part of the signed packet, so
   they stay English like the form and get a Spanish copy in the reference appendix. The wallet card
-  is still English (owner to choose its language, V5-C4b).
+  is read by hospital staff: the person picks English or Spanish on Export (starts in the app
+  language; owner, 2026-11-30, V5-C4b).
 - **Spanish style** (terms, typography, names): `docs/SPANISH_STYLE.md`, one source for
   `app_es.arb` and the Learn articles.
 - **Editing copy in place:** `tool/arb_edit.py spec.json` (set / add / remove in both ARB

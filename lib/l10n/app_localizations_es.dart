@@ -3890,6 +3890,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportOpenWalletCardPdf => 'Abrir la tarjeta de billetera (PDF)';
 
   @override
+  String get exportWalletCardLanguage => 'Idioma de la tarjeta';
+
+  @override
+  String get exportWalletCardLanguageHelp =>
+      'El personal del hospital lee esta tarjeta. Elija el idioma que les sirva; puede imprimir una de cada uno.';
+
+  @override
   String get exportDownload => 'Descargar';
 
   @override
@@ -8737,6 +8744,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get passphraseTip =>
       'Consejo: tres o cuatro palabras sin relación entre sí, con una mayúscula y un símbolo, son fáciles de recordar y difíciles de adivinar.';
+
+  @override
+  String get passphraseSaveChoice =>
+      'Permitir que el administrador de contraseñas de este navegador la guarde';
+
+  @override
+  String get passphraseSaveChoiceHelp =>
+      'Solo en su propio dispositivo. Si lo deja desactivado, PA MHAD no le pide al navegador que guarde la frase de acceso en esta computadora: escríbala o péguela cada vez y, si el navegador ofrece guardarla de todos modos, no acepte.';
+
+  @override
+  String get passphraseExpiringNoManager =>
+      'PA MHAD no ofrece esta frase de acceso a los administradores de contraseñas: la conservarían después de que se borre esta copia. Si su navegador ofrece guardarla de todos modos, no acepte. Un archivo que descargue también queda bloqueado con ella; al abrir ese archivo, puede permitir que el administrador de contraseñas la guarde.';
 
   @override
   String get passphraseLockProgress => 'Bloquear mi progreso';

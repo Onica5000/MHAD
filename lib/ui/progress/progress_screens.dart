@@ -57,7 +57,9 @@ class _ProgressChoiceScreenState extends ConsumerState<ProgressChoiceScreen> {
     final chosen = await Navigator.of(context).push<ChosenPassphrase>(
       MaterialPageRoute(
         builder: (_) => PassphraseSetupScreen(
-            actionLabel: context.l10n.passphraseLockProgress),
+          actionLabel: context.l10n.passphraseLockProgress,
+          use: PassphraseUse.expiringCopy,
+        ),
       ),
     );
     if (chosen == null || !mounted) return;
@@ -174,10 +176,15 @@ class _ChoiceCard extends StatelessWidget {
 /// Choosing a passphrase ([PassphraseForm]). Pops the [ChosenPassphrase], or
 /// null if the person backed out.
 class PassphraseSetupScreen extends StatefulWidget {
-  const PassphraseSetupScreen({required this.actionLabel, super.key});
+  const PassphraseSetupScreen(
+      {required this.actionLabel, required this.use, super.key});
 
   /// "Lock my progress" or "Lock and download".
   final String actionLabel;
+
+  /// The copy kept here (never offered to password managers) or a
+  /// downloaded file (the person may let one save it).
+  final PassphraseUse use;
 
   @override
   State<PassphraseSetupScreen> createState() => _PassphraseSetupScreenState();
@@ -185,6 +192,14 @@ class PassphraseSetupScreen extends StatefulWidget {
 
 class _PassphraseSetupScreenState extends State<PassphraseSetupScreen> {
   ChosenPassphrase? _chosen;
+  bool _save = false;
+
+  void _done() {
+    if (widget.use == PassphraseUse.document) {
+      finishPassphraseAutofill(save: _save);
+    }
+    Navigator.of(context).pop(_chosen);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -201,11 +216,22 @@ class _PassphraseSetupScreenState extends State<PassphraseSetupScreen> {
           variant: InfoBannerVariant.warning,
         ),
         const SizedBox(height: 16),
-        PassphraseForm(onChanged: (c) => setState(() => _chosen = c)),
+        PassphraseForm(
+          use: widget.use,
+          onChanged: (c) => setState(() => _chosen = c),
+        ),
+        const SizedBox(height: 16),
+        if (widget.use == PassphraseUse.document)
+          SavePassphraseChoice(
+            value: _save,
+            onChanged: (v) => setState(() => _save = v),
+          )
+        else
+          Text(l.passphraseExpiringNoManager,
+              style: Theme.of(context).textTheme.bodyMedium),
         const SizedBox(height: 24),
         FilledButton.icon(
-          onPressed:
-              _chosen == null ? null : () => Navigator.of(context).pop(_chosen),
+          onPressed: _chosen == null ? null : _done,
           icon: const Icon(Icons.lock_outline),
           label: Text(widget.actionLabel),
         ),
