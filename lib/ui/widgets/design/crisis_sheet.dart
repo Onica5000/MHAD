@@ -106,7 +106,10 @@ class _CrisisSheet extends StatelessWidget {
               const SizedBox(height: 20),
               _CrisisRow(
                 name: context.l10n.legalSheet988SuicideCrisisLifeline,
-                detail: context.l10n.legalSheetCallOrText988,
+                // 988 answers in Spanish too (press 2 / text AYUDA) — said in
+                // the reader's own language (gap audit V5-C2).
+                detail: '${context.l10n.legalSheetCallOrText988} · '
+                    '${context.l10n.crisisSheet988Spanish}',
                 icon: Icons.phone_outlined,
                 accent: true,
                 // First action gets initial keyboard/screen-reader focus

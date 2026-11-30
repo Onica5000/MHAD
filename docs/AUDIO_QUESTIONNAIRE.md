@@ -1,5 +1,7 @@
 # Spoken Questionnaire for Audio Autofill
 
+> **Historical (written June 2026).** The app has changed since; the current source of truth is `lib/data/audio_questionnaire_content.dart` (voice questionnaire v2, 2026-11-22). Kept for the decisions it records (gap audit V5-H2).
+
 Read this out loud and answer each prompt in your own words, then upload the
 recording on the **Snap‑to‑fill** screen ("Have a photo handy?"). The AI
 transcribes what you say and fills the matching fields in your Pennsylvania

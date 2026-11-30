@@ -67,7 +67,7 @@ class FhirExportService {
     resource['policy'] = [
       {
         'authority': 'https://www.legis.state.pa.us',
-        'uri': 'https://www.legis.state.pa.us/cfdocs/legis/li/uconsCheck.cfm?yr=2004&sessInd=0&act=194',
+        'uri': 'https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2004&sessInd=0&actNum=194',
       }
     ];
     resource['policyRule'] = {

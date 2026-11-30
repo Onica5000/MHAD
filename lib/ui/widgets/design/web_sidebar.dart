@@ -561,7 +561,11 @@ class _RailButtonState extends State<_RailButton> {
                 if (focused) _tooltip.currentState?.ensureTooltipVisible();
               },
               borderRadius: BorderRadius.circular(DesignTokens.iconTileRadius),
+              // 48 x 48 everywhere: without the width, the two buttons below
+              // the list (Get help, 988) shrank to the 22px icon (gap audit
+              // V5-E1, WCAG 2.2 target size).
               child: SizedBox(
+                width: 48,
                 height: 48,
                 child: Stack(
                   alignment: Alignment.center,

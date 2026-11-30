@@ -90,9 +90,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
             ),
 
             _PolicySection(
-              title: context.l10n.privacyPolicyUsStateConsumerHealthData,
+              title: context.l10n.privacyPolicyHealthDataTitle,
               body:
-                  (appData.ai.apiModeVisible ? context.l10n.privacyPolicyThisAppMayBeSubject : context.l10n.privacyPolicyThisAppMayBeSubjectHandoff),
+                  (appData.ai.apiModeVisible ? context.l10n.privacyPolicyHealthDataPromises : context.l10n.privacyPolicyHealthDataPromisesHandoff),
               headingStyle: headingStyle,
               bodyStyle: bodyStyle,
             ),

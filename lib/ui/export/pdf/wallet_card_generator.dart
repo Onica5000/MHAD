@@ -107,14 +107,16 @@ class WalletCardGenerator {
 
                 pw.Spacer(),
 
-                // PA P&A contact (matches official card)
+                // Advocacy contact: the official card's sentence with the
+                // organization's current name (user, 2026-11-29: switch it);
+                // name and number come from the contacts.
                 pw.Container(
                   width: double.infinity,
                   padding: const pw.EdgeInsets.symmetric(vertical: 2),
                   child: pw.Text(
                     'If the hospital has questions about its legal '
                     'responsibilities to honor my decisions, it should '
-                    'contact Pennsylvania Protection and Advocacy at: ${appData.phoneOf('paProtectionAdvocacy')}',
+                    'contact ${appData.nameOf('paProtectionAdvocacy')} at: ${appData.phoneOf('paProtectionAdvocacy')}',
                     style: pw.TextStyle(
                       fontSize: 5.5,
                       fontStyle: pw.FontStyle.italic,

@@ -4101,16 +4101,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'International users (GDPR)';
 
   @override
+  String get privacyPolicyHealthDataTitle => 'How we treat your health data';
+
+  @override
+  String get privacyPolicyHealthDataPromises =>
+      'What you write in your directive is health data. (1) We collect mental-health treatment-preference data **solely** to help you create your advance directive. (2) We **do not sell** your health data — there is no commercial recipient. (3) Besides the lookups you start (a medication or condition name, a doctor’s name, or a ZIP code — see “No third-party tracking”), the only third party that may receive any of your text is the AI provider you choose (Google Gemini by default, or Anthropic, OpenAI, or xAI), and **only** if you opt in to AI features each session. (4) We use no analytics, advertising or tracking code, no tracking pixels and no cookies. (5) You can erase everything in this browser at any time with “Start over”, which also erases a locked copy kept on this device.\n\nFor questions about your privacy rights, contact the developer using the channels listed in the Contact section below.';
+
+  @override
+  String get privacyPolicyHealthDataPromisesHandoff =>
+      'What you write in your directive is health data. (1) We collect mental-health treatment-preference data **solely** to help you create your advance directive. (2) We **do not sell** your health data — there is no commercial recipient. (3) This app never sends your directive to a third party. The only things it sends are the lookups you start — a medication or condition name, a doctor’s name, or a ZIP code — to the services listed under “No third-party tracking”. If you choose to use the AI help, you copy instructions into an outside AI service yourself; that service receives **only** what you paste or attach there, and before your first copy in a session the app shows a notice that the service’s own terms apply. (4) We use no analytics, advertising or tracking code, no tracking pixels and no cookies. (5) You can erase everything in this browser at any time with “Start over”, which also erases a locked copy kept on this device.\n\nFor questions about your privacy rights, contact the developer using the channels listed in the Contact section below.';
+
+  @override
   String get privacyPolicyIfYouAreLocatedIn =>
       'If you are in the European Economic Area (EEA), the UK, or Switzerland, the General Data Protection Regulation (GDPR) may give you rights over your data. Here is how to use them in this app.\n\nLegal basis for processing: Your explicit consent, given through the in-app disclaimer and AI consent dialogs.\n\nYour rights:\n  - Right to access: Your data stays in your browser — you can see all of it in the app at any time.\n  - Right to erasure: Use “Start over” to erase everything in this browser, including a locked copy kept on this device; “Delete saved progress” erases just the locked copy.\n  - Right to data portability: Export your directives as PDF or FHIR JSON (a standard health-records format) at any time.\n  - Right to withdraw consent: Stop using AI features at any time; remove your API key to prevent further data transmission.\n  - Right to restriction: When you start, choose to keep nothing outside the browser tab.\n\nData sent to your chosen AI provider is processed under that provider’s own privacy policy and data processing terms. We cannot control or delete data once it has been sent.';
-
-  @override
-  String get privacyPolicyUsStateConsumerHealthData =>
-      'US state health-privacy laws (CA, WA, CT, NV)';
-
-  @override
-  String get privacyPolicyThisAppMayBeSubject =>
-      'This app may be subject to state consumer-health-data privacy laws such as Washington’s My Health My Data Act (MHMDA), Connecticut’s CTDPA health provisions and Nevada’s SB 370. California’s CCPA/CPRA treats health information as “sensitive personal information”.\n\nMental-health-directive content is health data under each of these laws (“consumer health data” in Washington, Connecticut and Nevada; “sensitive personal information” in California). Under all of them: (1) We collect mental-health treatment-preference data **solely** to help you create your advance directive. (2) We **do not sell** your health data — there is no commercial recipient. (3) Besides the lookups you start (a medication or condition name, a doctor’s name, or a ZIP code — see “No third-party tracking”), the only third party that may receive any of your text is the AI provider you choose (Google Gemini by default, or Anthropic, OpenAI, or xAI), and **only** if you opt in to AI features each session. (4) We use no analytics, advertising or tracking code, no tracking pixels and no cookies. (5) You can erase everything in this browser at any time with “Start over”, which also erases a locked copy kept on this device.\n\nWashington MHMDA includes a **private right of action**; we have designed the app to require explicit, per-session consent before any third-party transfer of consumer health data, and we treat written consent as conditional on the specific terms shown in the AI consent dialog.\n\nFor questions about your privacy rights, contact the developer using the channels listed in the Contact section below.';
 
   @override
   String get privacyPolicyMedicalReferenceLookupsUS =>
@@ -4146,7 +4149,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyThisAppIsNotHipaa =>
-      'This app is NOT HIPAA-compliant. It is not a covered entity or business associate under HIPAA. The app is intended for personal use by individuals preparing their own mental health advance directives.\n\nWhile this app implements privacy measures aligned with GDPR, CCPA, and MHMDA principles (as described above), it has not been independently audited or certified for compliance with these regulations. If you require verified regulatory compliance, consult with a privacy professional before use.';
+      'This app is NOT HIPAA-compliant. It is not a covered entity or business associate under HIPAA. The app is intended for personal use by individuals preparing their own mental health advance directives.\n\nWhile this app implements the privacy measures described above, it has not been independently audited or certified for compliance with any privacy regulation. If you require verified regulatory compliance, consult with a privacy professional before use.';
 
   @override
   String get privacyPolicyBreachNotification => 'Breach notification';
@@ -5217,6 +5220,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crisisSheetCall988Press1 => 'Call 988, press 1';
+
+  @override
+  String get crisisSheet988Spanish => 'Spanish: press 2, or text AYUDA to 988';
 
   @override
   String get crisisSheetCallTextChat => 'Call · text · chat';
@@ -8004,10 +8010,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyPolicyIfYouAreLocatedInHandoff =>
       'If you are in the European Economic Area (EEA), the UK, or Switzerland, the General Data Protection Regulation (GDPR) may give you rights over your data. Here is how to use them in this app.\n\nLegal basis for processing: Your explicit consent, given through the in-app disclaimer and the notice shown before you first copy anything to an outside AI service.\n\nYour rights:\n  - Right to access: Your data stays in your browser — you can see all of it in the app at any time.\n  - Right to erasure: Use “Start over” to erase everything in this browser, including a locked copy kept on this device; “Delete saved progress” erases just the locked copy.\n  - Right to data portability: Export your directives as PDF or FHIR JSON (a standard health-records format) at any time.\n  - Right to withdraw consent: Stop using the AI help at any time — this app never sends anything to an AI service itself.\n  - Right to restriction: When you start, choose to keep nothing outside the browser tab.\n\nData you paste or attach in an outside AI service is processed under that service’s own privacy policy and data processing terms. We cannot control or delete it once it has been sent.';
-
-  @override
-  String get privacyPolicyThisAppMayBeSubjectHandoff =>
-      'This app may be subject to state consumer-health-data privacy laws such as Washington’s My Health My Data Act (MHMDA), Connecticut’s CTDPA health provisions and Nevada’s SB 370. California’s CCPA/CPRA treats health information as “sensitive personal information”.\n\nMental-health-directive content is health data under each of these laws (“consumer health data” in Washington, Connecticut and Nevada; “sensitive personal information” in California). Under all of them: (1) We collect mental-health treatment-preference data **solely** to help you create your advance directive. (2) We **do not sell** your health data — there is no commercial recipient. (3) This app never sends your directive to a third party. The only things it sends are the lookups you start — a medication or condition name, a doctor’s name, or a ZIP code — to the services listed under “No third-party tracking”. If you choose to use the AI help, you copy instructions into an outside AI service yourself; that service receives **only** what you paste or attach there. (4) We use no analytics, advertising or tracking code, no tracking pixels and no cookies. (5) You can erase everything in this browser at any time with “Start over”, which also erases a locked copy kept on this device.\n\nWashington MHMDA includes a **private right of action**; we have designed the app so that it never transfers your directive to a third party itself, and so that, before you first copy anything to an outside AI service in a session, it shows a notice explaining that the service’s own terms apply.\n\nFor questions about your privacy rights, contact the developer using the channels listed in the Contact section below.';
 
   @override
   String get privacyPolicyYouCanDeleteAnyDirectiveHandoff =>

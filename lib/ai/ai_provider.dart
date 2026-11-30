@@ -35,7 +35,7 @@ enum AiProvider {
     label: 'Anthropic Claude',
     keyHint: 'Anthropic key (sk-ant-…)',
     host: 'api.anthropic.com',
-    getKeyUrl: 'https://console.anthropic.com/settings/keys',
+    getKeyUrl: 'https://platform.claude.com/settings/keys',
     models: [
       'claude-sonnet-5-5', // default — current Sonnet: speed + capability
       'claude-haiku-5-5', // fastest + cheapest (current Haiku)

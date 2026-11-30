@@ -8,7 +8,8 @@ import 'package:mhad/ui/theme/app_theme.dart';
 /// When [onStepTap] is provided the bars become tappable (and keyboard
 /// focusable) jump targets, giving narrow/mobile layouts the same free step
 /// navigation the desktop step rail has (2026-07-11 UX audit B7). The visual
-/// bar stays [height] tall; the hit area grows to a centered 20px band.
+/// bar stays [height] tall; the hit area grows to a centered 24px band (the
+/// WCAG 2.2 minimum target size; gap audit V5-E1).
 class StepDots extends StatelessWidget {
   final int current; // 1-based — the dot at position [current] is the last filled
   final int total;
@@ -58,7 +59,7 @@ class StepDots extends StatelessWidget {
                           onTap: () => onStepTap!(i),
                           borderRadius: BorderRadius.circular(DesignTokens.radiusXs),
                           child: SizedBox(
-                            height: 20,
+                            height: 24,
                             child: Center(child: bar(i)),
                           ),
                         ),
