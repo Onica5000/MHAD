@@ -81,6 +81,7 @@ Future<void> printBlankForm(
       includeCombined: type == FormType.combined,
       includeDeclaration: type == FormType.declaration,
       includePoa: type == FormType.poa,
+      languageCode: Localizations.localeOf(context).languageCode,
     );
     final bytes = await generator.generate(
       directive: _blankDirective(type),

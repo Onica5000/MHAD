@@ -259,6 +259,8 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       final guardian = _guardian;
       final medications = _medications;
       final witnesses = _witnesses;
+      // Read before the awaits below (the app-made pages follow it).
+      final languageCode = Localizations.localeOf(context).languageCode;
 
       // One PDF per ticked copy type (final / draft / draft-signed-available),
       // so the user can grab several at once. Suffix filenames only when more
@@ -276,6 +278,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
           draftMode: mode,
           legalLanguage: _legalLanguage,
           includeSpanishReference: _includeSpanishReference,
+          languageCode: languageCode,
         );
         final bytes = await runInBackground(() => generator.generate(
           directive: directive,
@@ -341,6 +344,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       draftMode: _previewMode,
       legalLanguage: _legalLanguage,
       includeSpanishReference: _includeSpanishReference,
+      languageCode: Localizations.localeOf(context).languageCode,
     );
     return runInBackground(() => generator.generate(
           directive: _directive!,
@@ -1129,6 +1133,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         includeNotes: _includeNotes,
         draftMode: _previewMode,
         includeSpanishReference: _includeSpanishReference,
+        languageCode: Localizations.localeOf(context).languageCode,
       );
       final pdfBytes = await runInBackground(() => generator.generate(
             directive: _directive!,

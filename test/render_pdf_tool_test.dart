@@ -331,4 +331,38 @@ void main() {
       expect(bytes, isNotEmpty);
     }
   });
+
+  // The pages PA MHAD writes for the person follow the app language (V5-C1):
+  // the legal summary, the checklist, and the legal-language version.
+  test('render the app-made pages in Spanish', () async {
+    Directory('build/_pdfcmp_es').createSync(recursive: true);
+    for (final legal in [false, true]) {
+      final bytes = await PdfGenerator(
+        includeCombined: true,
+        includeDeclaration: false,
+        includePoa: false,
+        includeSupplementary: !legal,
+        includeNotes: !legal,
+        legalLanguage: legal,
+        languageCode: 'es',
+      ).generate(
+        directive: filledDirective(FormType.combined),
+        agents: agents,
+        prefs: prefs,
+        additional: additional,
+        guardian: guardian,
+        medications: medications,
+        witnesses: witnesses,
+        diagnoses: const [],
+        allergies: allergies,
+      );
+      final path = legal
+          ? 'build/_pdfcmp_es/legal_language_es.pdf'
+          : 'build/_pdfcmp_es/app_pages_es.pdf';
+      File(path).writeAsBytesSync(bytes);
+      // ignore: avoid_print
+      print('WROTE $path (${bytes.length} bytes)');
+      expect(bytes, isNotEmpty);
+    }
+  });
 }

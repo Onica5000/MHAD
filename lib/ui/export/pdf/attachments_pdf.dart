@@ -4,6 +4,10 @@
 /// allergies & adverse reactions, the structured crisis plan, and the
 /// self-binding (Ulysses) acknowledgment. Rendered ONLY when data exists, so
 /// blank forms and directives without this data are unchanged.
+///
+/// They form part of the signed directive, so they stay English like the
+/// form; the Spanish reference copy (`inFormLang(FormLang.es)`) builds them
+/// again in Spanish through `tr(en, es)` (gap audit V5-C1).
 library;
 
 import 'dart:convert';
@@ -11,6 +15,7 @@ import 'dart:convert';
 import 'package:mhad/data/database/app_database.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'form_lang.dart';
 import 'pdf_helpers.dart';
 
 /// Whether any attachment content exists for this data set.
@@ -26,12 +31,13 @@ bool hasAttachmentContent({
 /// (same keys the crisis-plan screen persists). Empty on missing/malformed.
 List<(String, List<String>)> _parseCrisisPlan(String? raw) {
   if (raw == null || raw.isEmpty) return const [];
-  const labels = [
-    ('earlyWarning', 'Early warning signs'),
-    ('triggers', 'Things that trigger or worsen a crisis'),
-    ('helps', 'What helps during a crisis'),
-    ('sayToMe', 'Things to say to me'),
-    ('dontDo', 'Things NOT to do'),
+  final labels = [
+    ('earlyWarning', tr('Early warning signs', 'Señales de alerta temprana')),
+    ('triggers', tr('Things that trigger or worsen a crisis',
+        'Lo que desencadena o empeora una crisis')),
+    ('helps', tr('What helps during a crisis', 'Lo que ayuda durante una crisis')),
+    ('sayToMe', tr('Things to say to me', 'Cosas que me pueden decir')),
+    ('dontDo', tr('Things NOT to do', 'Lo que NO se debe hacer')),
   ];
   try {
     final m = jsonDecode(raw) as Map<String, dynamic>;
@@ -48,6 +54,22 @@ List<(String, List<String>)> _parseCrisisPlan(String? raw) {
     return const [];
   }
 }
+
+/// A stored allergy kind / severity (enum names: drug, food, material,
+/// other; mild, moderate, severe) as written on the page — unchanged in
+/// English, translated in the Spanish reference copy.
+String _allergyWord(String stored) => tr(
+    stored,
+    switch (stored) {
+      'drug' => 'medicamento',
+      'food' => 'alimento',
+      'material' => 'material',
+      'other' => 'otro',
+      'mild' => 'leve',
+      'moderate' => 'moderada',
+      'severe' => 'grave',
+      _ => stored,
+    });
 
 String _capitalize(String s) =>
     s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
@@ -67,16 +89,21 @@ List<pw.Page> buildAttachmentPages({
   }
 
   final label = draftLabel(draftMode);
-  final formTitle = label.isEmpty
-      ? 'Attachments to My Mental Health Advance Directive'
-      : 'Attachments to My Mental Health Advance Directive  ·  $label';
+  // Spanish uses the style guide's DASM: the full name ran into the header
+  // band's own title.
+  final title = tr('Attachments to My Mental Health Advance Directive',
+      'Anexos de mi DASM');
+  final formTitle = label.isEmpty ? title : '$title  ·  $label';
   final whose = directive.fullName.isNotEmpty
-      ? 'the Mental Health Advance Directive of ${directive.fullName}'
-      : 'my Mental Health Advance Directive';
+      ? tr('the Mental Health Advance Directive of ${directive.fullName}',
+          'la Directiva Anticipada de Salud Mental de ${directive.fullName}')
+      : tr('my Mental Health Advance Directive',
+          'mi Directiva Anticipada de Salud Mental');
   var attachmentNo = 0;
   String nextLabel() {
     attachmentNo++;
-    return 'Attachment ${String.fromCharCode(64 + attachmentNo)}';
+    final letter = String.fromCharCode(64 + attachmentNo);
+    return tr('Attachment $letter', 'Anexo $letter');
   }
 
   return [
@@ -86,48 +113,58 @@ List<pw.Page> buildAttachmentPages({
         margin: pageMargins,
         buildBackground: (ctx) => draftWatermark(draftMode),
       ),
-      header: (ctx) => pageHeader(formTitle),
-      footer: (ctx) =>
-          pageFooter('Page ${ctx.pageNumber} of ${ctx.pagesCount}'),
-      build: (ctx) => [
+      header: keepFormLang((ctx) => pageHeader(formTitle)),
+      footer: keepFormLang((ctx) => pageFooter(tr(
+          'Page ${ctx.pageNumber} of ${ctx.pagesCount}',
+          'Página ${ctx.pageNumber} de ${ctx.pagesCount}'))),
+      build: keepFormLang((ctx) => [
         pw.Center(
           child: pw.Text(
-            'ATTACHMENTS',
+            tr('ATTACHMENTS', 'ANEXOS'),
             style: boldStyle(fontSize: 13),
           ),
         ),
         pw.SizedBox(height: 4),
         pw.Text(
-          'The following pages accompany and form part of $whose. They record '
-          'information I provided for my care team; where they state a '
-          'preference, it carries the same intent as the instructions in the '
-          'form itself.',
+          tr(
+              'The following pages accompany and form part of $whose. They record '
+              'information I provided for my care team; where they state a '
+              'preference, it carries the same intent as the instructions in the '
+              'form itself.',
+              'Las páginas siguientes acompañan a $whose y forman parte de ella. '
+              'Recogen información que proporcioné para mi equipo de atención; '
+              'cuando expresan una preferencia, esta tiene la misma intención que '
+              'las instrucciones del propio formulario.'),
           style: bodyStyle(),
         ),
         pw.SizedBox(height: 10),
 
         // ── Allergies & adverse reactions ─────────────────────────────
         if (allergies.isNotEmpty) ...[
-          sectionHeader('${nextLabel()}: Allergies and Adverse Reactions'),
+          sectionHeader('${nextLabel()}: ${tr('Allergies and Adverse Reactions', 'Alergias y reacciones adversas')}'),
           pw.SizedBox(height: 4),
           pw.Text(
-            'Known allergies, sensitivities, and past adverse reactions. '
-            'Please check this list before administering any medication or '
-            'treatment.',
+            tr(
+                'Known allergies, sensitivities, and past adverse reactions. '
+                'Please check this list before administering any medication or '
+                'treatment.',
+                'Alergias, sensibilidades y reacciones adversas previas conocidas. '
+                'Revise esta lista antes de administrar cualquier medicamento o '
+                'tratamiento.'),
             style: bodyStyle(),
           ),
           pw.SizedBox(height: 6),
           for (final a in allergies) ...[
             pw.Text(
               '${a.substance}'
-              '${a.kind.isNotEmpty ? ' (${a.kind})' : ''}'
-              ' · severity: ${a.severity}',
+              '${a.kind.isNotEmpty ? ' (${_allergyWord(a.kind)})' : ''}'
+              ' · ${tr('severity', 'gravedad')}: ${_allergyWord(a.severity)}',
               style: boldStyle(),
             ),
             if (a.reactions.isNotEmpty)
-              pw.Text('Reactions: ${a.reactions}', style: bodyStyle()),
+              pw.Text('${tr('Reactions', 'Reacciones')}: ${a.reactions}', style: bodyStyle()),
             if (a.notes.isNotEmpty)
-              pw.Text('Notes: ${a.notes}', style: bodyStyle()),
+              pw.Text('${tr('Notes', 'Notas')}: ${a.notes}', style: bodyStyle()),
             pw.SizedBox(height: 5),
           ],
           pw.SizedBox(height: 6),
@@ -135,12 +172,16 @@ List<pw.Page> buildAttachmentPages({
 
         // ── Crisis plan ───────────────────────────────────────────────
         if (crisisPlan.isNotEmpty) ...[
-          sectionHeader('${nextLabel()}: Crisis Plan'),
+          sectionHeader('${nextLabel()}: ${tr('Crisis Plan', 'Plan de crisis')}'),
           pw.SizedBox(height: 4),
           pw.Text(
-            'My personal crisis plan. These points help my care team '
-            'recognize, avoid, and de-escalate a crisis in the way that '
-            'works for me.',
+            tr(
+                'My personal crisis plan. These points help my care team '
+                'recognize, avoid, and de-escalate a crisis in the way that '
+                'works for me.',
+                'Mi plan personal de crisis. Estos puntos ayudan a mi equipo de '
+                'atención a reconocer, evitar y calmar una crisis de la forma que '
+                'me funciona.'),
             style: bodyStyle(),
           ),
           pw.SizedBox(height: 6),
@@ -158,20 +199,28 @@ List<pw.Page> buildAttachmentPages({
 
         // ── Self-binding (Ulysses) acknowledgment ─────────────────────
         if (selfBinding) ...[
-          sectionHeader('${nextLabel()}: Self-Binding Acknowledgment'),
+          sectionHeader('${nextLabel()}: ${tr('Self-Binding Acknowledgment', 'Reconocimiento de autovinculación (Ulises)')}'),
           pw.SizedBox(height: 4),
           pw.Text(
-            'I acknowledge and intend that, under the Pennsylvania Mental '
-            'Health Advance Directive Act (Act 194 of 2004, 20 Pa.C.S. '
-            'Ch. 58), the instructions in my directive remain in effect '
-            'during a period in which I am incapable of making mental health '
-            'care decisions, even if I object at that time. I have made this '
-            'choice deliberately, while having the capacity to do so.',
+            tr(
+                'I acknowledge and intend that, under the Pennsylvania Mental '
+                'Health Advance Directive Act (Act 194 of 2004, 20 Pa.C.S. '
+                'Ch. 58), the instructions in my directive remain in effect '
+                'during a period in which I am incapable of making mental health '
+                'care decisions, even if I object at that time. I have made this '
+                'choice deliberately, while having the capacity to do so.',
+                'Reconozco, y es mi intención, que conforme a la Ley de '
+                'Directivas Anticipadas de Salud Mental de Pensilvania (Ley 194 '
+                'de 2004 (Act 194), 20 Pa.C.S. cap. 58), las instrucciones de mi '
+                'directiva siguen vigentes durante un período en el que yo sea '
+                'incapaz de tomar decisiones de atención de salud mental, aunque '
+                'en ese momento me oponga. He tomado esta decisión de forma '
+                'deliberada, teniendo la capacidad para hacerlo.'),
             style: bodyStyle(),
           ),
           pw.SizedBox(height: 6),
         ],
-      ],
+      ]),
     ),
   ];
 }

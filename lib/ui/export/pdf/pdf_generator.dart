@@ -1,7 +1,9 @@
 import 'dart:typed_data';
+import 'dart:ui' show Locale;
 
 import 'package:mhad/data/database/app_database.dart';
 import 'package:mhad/domain/model/directive.dart';
+import 'package:mhad/l10n/app_localizations.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -37,6 +39,13 @@ class PdfGenerator {
   /// the English form stays the legal document (V5-C3, owner 2026-11-29).
   final bool includeSpanishReference;
 
+  /// The reader's app language ('en' / 'es'). The pages PA MHAD writes for
+  /// the person — the legal summary, the checklist, the legal-language
+  /// version and the file's title — follow it (gap audit V5-C1). The
+  /// official form and its attachments stay English: they are the signed
+  /// document ([includeSpanishReference] adds a Spanish copy of both).
+  final String languageCode;
+
   const PdfGenerator({
     required this.includeCombined,
     required this.includeDeclaration,
@@ -46,6 +55,7 @@ class PdfGenerator {
     this.draftMode = DraftMode.finalCopy,
     this.legalLanguage = false,
     this.includeSpanishReference = false,
+    this.languageCode = 'en',
   });
 
   Future<Uint8List> generate({
@@ -62,6 +72,14 @@ class PdfGenerator {
     List<DirectiveAllergy> allergies = const [],
   }) async {
     final theme = await loadEditorialTheme();
+    final l = lookupAppLocalizations(Locale(
+        AppLocalizations.supportedLocales
+                .any((s) => s.languageCode == languageCode)
+            ? languageCode
+            : 'en'));
+    // The pages written for the person are built in their language (header
+    // band, captions and dates follow it too) — not marked as a translation.
+    final personLang = l.localeName.startsWith('es') ? FormLang.es : FormLang.en;
 
     // Metadata marker follows the chosen print type (draftMode), so a "Final
     // copy" export has clean metadata even while the directive is a draft.
@@ -69,10 +87,9 @@ class PdfGenerator {
     final subjectSuffix = label.isEmpty ? '' : ' ($label)';
 
     final pdf = pw.Document(
-      title: 'PA Mental Health Advance Directive$subjectSuffix',
+      title: '${l.pdfMetaTitle}$subjectSuffix',
       author: directive.fullName.isEmpty ? 'PA MHAD App' : directive.fullName,
-      subject: 'Pennsylvania Mental Health Advance Directive — Act 194 of 2004'
-          '$subjectSuffix',
+      subject: '${l.pdfMetaSubject}$subjectSuffix',
       // Strengthened metadata for search/index/accessibility:
       keywords: 'PA MHAD, Pennsylvania, Mental Health Advance Directive, '
           'Act 194 of 2004, 20 Pa.C.S. Ch. 58, '
@@ -90,11 +107,12 @@ class PdfGenerator {
     // Legal-language (informational) rendering replaces the form entirely —
     // the user picked it as an alternate view, not the signable document.
     if (legalLanguage) {
-      pages.addAll(buildLegalLanguagePages(
-        directive: directive,
-        agents: agents,
-        draftMode: draftMode,
-      ));
+      pages.addAll(inPersonLang(personLang, () => buildLegalLanguagePages(
+            directive: directive,
+            agents: agents,
+            l: l,
+            draftMode: draftMode,
+          )));
       for (final page in pages) {
         pdf.addPage(page);
       }
@@ -155,11 +173,11 @@ class PdfGenerator {
     }
 
     if (includeSupplementary) {
-      pages.addAll(buildSupplementaryPages());
+      pages.addAll(inPersonLang(personLang, () => buildSupplementaryPages(l)));
     }
 
     if (includeNotes) {
-      pages.addAll(buildNotesPages());
+      pages.addAll(inPersonLang(personLang, () => buildNotesPages(l)));
     }
 
     // The Spanish reference copy of the filled-in form(s), after everything
@@ -205,6 +223,13 @@ class PdfGenerator {
             draftMode: draftMode,
           ));
         }
+        // The attachments are part of the signed packet too (V5-C1).
+        pages.addAll(buildAttachmentPages(
+          directive: directive,
+          allergies: allergies,
+          prefs: prefs,
+          draftMode: draftMode,
+        ));
       });
     }
 

@@ -3970,6 +3970,302 @@ class AppLocalizationsEs extends AppLocalizations {
       'Agrega al final una traducción al español de su formulario completo. Firme solo el formulario en inglés: es el documento legal.';
 
   @override
+  String get pdfMetaTitle => 'Directiva Anticipada de Salud Mental de PA';
+
+  @override
+  String get pdfMetaSubject =>
+      'Directiva Anticipada de Salud Mental de Pensilvania — Ley 194 de 2004 (Act 194)';
+
+  @override
+  String get pdfSuppHeader => 'Información legal complementaria';
+
+  @override
+  String get pdfSuppFooter => 'Información complementaria — Ley 194 de PA';
+
+  @override
+  String get pdfSuppTitle =>
+      'INFORMACIÓN COMPLEMENTARIA — Ley 194 de PA (20 Pa.C.S. capítulo 58)';
+
+  @override
+  String get pdfSuppIntro =>
+      'A continuación se resumen disposiciones clave de la ley que el formulario oficial no repite. Es solo informativo y no es asesoría legal ni médica: consulte a un abogado con licencia en Pensilvania sobre su situación.';
+
+  @override
+  String get pdfSuppSectionRights =>
+      '1 · Sus derechos y lo que deben hacer los proveedores';
+
+  @override
+  String get pdfSuppComplyTitle =>
+      'Los proveedores deben cumplirla (§§ 5804, 5842)';
+
+  @override
+  String get pdfSuppComplyBody =>
+      'Los médicos tratantes y los proveedores de atención de salud mental deben cumplir su directiva, y las decisiones de su agente en la misma medida que si usted las hubiera tomado. Un proveedor que no pueda cumplirla debe decírselo de inmediato a usted (o a su agente o tutor), documentar los motivos, hacer todo esfuerzo razonable para ayudar a trasladarle a un proveedor que sí la cumpla y, mientras el traslado esté pendiente, tratarle de acuerdo con la directiva.';
+
+  @override
+  String get pdfSuppAskTitle => 'Preguntar por su directiva (§ 5807)';
+
+  @override
+  String get pdfSuppAskBody =>
+      'Los proveedores deben preguntarle si tiene una directiva cuando usted queda a su cuidado, NO pueden exigirle una como condición para tratarle y no pueden aceptarle ni rechazarle solo por tenerla o no tenerla.';
+
+  @override
+  String get pdfSuppEmergencyTitle =>
+      'Emergencias y tratamiento involuntario (§ 5843(a))';
+
+  @override
+  String get pdfSuppEmergencyBody =>
+      'Su directiva rige su atención de salud mental voluntaria. No cambia las normas, que son aparte, para el examen y el tratamiento de emergencia involuntarios según la Ley de Procedimientos de Salud Mental (Mental Health Procedures Act, 50 P.S. §§ 7302–7304): el tratamiento en contra de su negativa solo es posible mediante esos procedimientos de internamiento involuntario, que tienen sus propias protecciones.';
+
+  @override
+  String get pdfSuppCourtTitle => 'Revisión judicial urgente (§ 5843(d))';
+
+  @override
+  String get pdfSuppCourtBody =>
+      'Si seguir la directiva pudiera causar un daño irreparable o la muerte, una parte interesada puede presentar una petición ante el tribunal de huérfanos (orphans’ court), que debe dictar una orden en un plazo de 72 horas.';
+
+  @override
+  String get pdfSuppSectionAgent => '2 · Su agente';
+
+  @override
+  String get pdfSuppDecideTitle =>
+      'Su agente decide como USTED lo haría (§ 5836(d))';
+
+  @override
+  String get pdfSuppDecideBody =>
+      'Su agente debe tomar la decisión que usted tomaría si pudiera —guiándose por sus instrucciones y preferencias conocidas, después de consultar a sus proveedores sobre el pronóstico, las alternativas y los efectos secundarios—, y no lo que el agente personalmente crea que es mejor.';
+
+  @override
+  String get pdfSuppRecordsTitle => 'Acceso a los registros (§ 5836(e))';
+
+  @override
+  String get pdfSuppRecordsBody =>
+      'Su agente tiene los mismos derechos que usted para solicitar, examinar y copiar sus registros de salud mental, y para dar o negar su consentimiento a que se divulguen; pero no puede divulgarlos salvo lo necesario para cumplir sus funciones de agente.';
+
+  @override
+  String get pdfSuppLimitsTitle =>
+      'Límites absolutos a la autoridad del agente (§ 5836(b)–(c))';
+
+  @override
+  String get pdfSuppLimitsBody =>
+      'Ningún agente puede jamás dar su consentimiento para una psicocirugía ni para la terminación de los derechos parentales. La terapia electroconvulsiva, los procedimientos experimentales y la investigación requieren su autorización ESPECÍFICA en la directiva (los puntos con sus iniciales en el formulario).';
+
+  @override
+  String get pdfSuppRemoveTitle => 'Destituir a un agente (§§ 5837, 5806)';
+
+  @override
+  String get pdfSuppRemoveBody =>
+      'Un agente puede ser destituido por incapacidad, por incumplir deliberadamente su directiva, por agredirle o amenazarle, por coacción, por renuncia voluntaria o por divorcio. Las partes interesadas pueden impugnar a un agente ante el tribunal de huérfanos (orphans’ court), y un agente que deliberadamente no cumpla puede ser destituido y responder por daños y perjuicios.';
+
+  @override
+  String get pdfSuppDivorceTitle => 'Divorcio (§ 5838)';
+
+  @override
+  String get pdfSuppDivorceBody =>
+      'Si su agente es su cónyuge, la designación queda revocada automáticamente en cuanto cualquiera de los dos presente la demanda de divorcio, a menos que su Poder de Salud Mental diga claramente que debe continuar.';
+
+  @override
+  String get pdfSuppGuardianTitle =>
+      'Si un tribunal nombra a un tutor (§ 5841)';
+
+  @override
+  String get pdfSuppGuardianBody =>
+      'Su Poder de Salud Mental sigue vigente incluso después de una declaración judicial de tutela, y la ley indica al tribunal que prefiera que su agente siga tomando sus decisiones de salud mental. Un tutor tiene las mismas obligaciones que un agente.';
+
+  @override
+  String get pdfSuppSectionForce => '3 · La fuerza legal de su directiva';
+
+  @override
+  String get pdfSuppConflictTitle =>
+      'Si los documentos se contradicen (§ 5844)';
+
+  @override
+  String get pdfSuppConflictBody =>
+      'Entre documentos de salud mental que se contradicen, rige el que se firmó más recientemente. Un Poder de Salud Mental SIEMPRE prevalece sobre un poder general, sin importar cuál se firmó primero.';
+
+  @override
+  String get pdfSuppOutOfStateTitle => 'Documentos de otros estados (§ 5845)';
+
+  @override
+  String get pdfSuppOutOfStateBody =>
+      'Un poder de salud mental firmado en otro estado es válido en Pensilvania si cumple la ley de ese estado, a menos que las decisiones del agente contradigan la ley de Pensilvania.';
+
+  @override
+  String get pdfSuppTamperTitle =>
+      'Alterar una directiva es un delito (§ 5806)';
+
+  @override
+  String get pdfSuppTamperBody =>
+      'Ocultar, anular, alterar, desfigurar o destruir deliberadamente una directiva sin su consentimiento, falsificar una para que cambie su atención, o hacer que alguien firme una mediante fraude, coacción o influencia indebida es un delito grave de tercer grado.';
+
+  @override
+  String get pdfNotesHeader => 'Lista de verificación y notas';
+
+  @override
+  String get pdfNotesTitle => 'LISTA DE VERIFICACIÓN Y NOTAS DE SU DASM';
+
+  @override
+  String get pdfNotesDistribution => 'Distribución: quién debe recibir copias';
+
+  @override
+  String get pdfNotesAgent => 'Mi agente designado';
+
+  @override
+  String get pdfNotesAlternate => 'Mi agente alternativo';
+
+  @override
+  String get pdfNotesPhysician => 'Mi médico tratante / psiquiatra';
+
+  @override
+  String get pdfNotesTherapist => 'Mi terapeuta / consejero';
+
+  @override
+  String get pdfNotesHospital => 'Mi hospital local';
+
+  @override
+  String get pdfNotesFamily => 'Familiares';
+
+  @override
+  String get pdfNotesFriends => 'Amigos cercanos de mi red de apoyo';
+
+  @override
+  String get pdfNotesClergy => 'Clérigo / consejero espiritual';
+
+  @override
+  String get pdfNotesAttorney => 'Mi abogado';
+
+  @override
+  String get pdfNotesKeptCopy =>
+      'Guardé una copia con mis documentos importantes';
+
+  @override
+  String get pdfNotesStorage => 'Recordatorios para guardarla';
+
+  @override
+  String get pdfNotesOriginalSafe =>
+      'El original está en un lugar seguro y fácil de encontrar';
+
+  @override
+  String get pdfNotesAgentsKnow =>
+      'Mi agente y mi agente alternativo saben dónde está el original';
+
+  @override
+  String get pdfNotesNotDepositBox => 'NO está en una caja de seguridad';
+
+  @override
+  String get pdfNotesScanned =>
+      'Guardé una copia escaneada en línea o en formato digital';
+
+  @override
+  String get pdfNotesCopies => 'Hice varias copias';
+
+  @override
+  String get pdfNotesCapacity => 'Protección de la capacidad';
+
+  @override
+  String get pdfNotesCapacityLetter =>
+      'Obtuve una carta del médico que me trata que confirma mi capacidad al momento de firmar';
+
+  @override
+  String get pdfNotesDiscussions => 'Conversaciones realizadas';
+
+  @override
+  String get pdfNotesDiscussedAgent =>
+      'Hablé de mis preferencias con mi agente';
+
+  @override
+  String get pdfNotesDiscussedPhysician =>
+      'Hablé de mis preferencias con mi médico tratante';
+
+  @override
+  String get pdfNotesDiscussedFamily => 'Lo hablé con mis familiares';
+
+  @override
+  String get pdfNotesRenewal => 'Plan de renovación';
+
+  @override
+  String get pdfNotesCalendar =>
+      'Marqué en el calendario la fecha de vencimiento a los 2 años';
+
+  @override
+  String get pdfNotesReexecute =>
+      'Planeo revisarla y volver a firmarla antes de que venza';
+
+  @override
+  String get pdfNotesPersonal => 'Notas personales';
+
+  @override
+  String get pdfLegalLangHeader => 'Versión en lenguaje legal (informativa)';
+
+  @override
+  String get pdfLegalLangFooter =>
+      'Versión en lenguaje legal · solo informativa';
+
+  @override
+  String get pdfLegalLangTitle =>
+      'VERSIÓN EN LENGUAJE LEGAL — SOLO INFORMATIVA';
+
+  @override
+  String get pdfLegalLangNotice =>
+      'Este NO es el documento que usted firma. Repite su directiva en el lenguaje formal de la ley solo como referencia y no lo ha revisado un abogado. El formulario oficial de la DASM de PA (su copia firmada) es la directiva legalmente válida y con autoridad.';
+
+  @override
+  String get pdfLegalLangFootnote =>
+      'Se basa en los mismos datos que su directiva oficial. Consúltelo con un abogado antes de confiar en esta versión.';
+
+  @override
+  String get pdfLegalLangNamePlaceholder => '(SU NOMBRE)';
+
+  @override
+  String get pdfLegalLangAddressPlaceholder => '(dirección)';
+
+  @override
+  String pdfLegalLangAgentClause(String name, String address) {
+    return '$name, con domicilio en $address';
+  }
+
+  @override
+  String pdfLegalLangAgentClauseWithRelationship(
+    String name,
+    String relationship,
+    String address,
+  ) {
+    return '$name, $relationship, con domicilio en $address';
+  }
+
+  @override
+  String pdfLegalLangIntro(String name) {
+    return 'Yo, $name, con capacidad para tomar decisiones de salud mental y con al menos dieciocho (18) años de edad o siendo un menor emancipado, firmo por la presente esta Directiva Anticipada de Salud Mental conforme a la Ley 194 de 2004 de Pensilvania (Act 194), 20 Pa.C.S. cap. 58.';
+  }
+
+  @override
+  String get pdfLegalLangEffective =>
+      'Esta Directiva entrará en vigor cuando un psiquiatra y uno de los siguientes —otro psiquiatra, un psicólogo con licencia, un médico de familia, un médico tratante o un profesional de tratamiento de salud mental (siempre que sea posible, uno de ellos será un profesional que me trate)— determinen por escrito que soy incapaz de tomar decisiones sobre mi tratamiento de salud mental.';
+
+  @override
+  String pdfLegalLangCondition(String condition) {
+    return 'Además, he indicado lo siguiente sobre cuándo entra en vigor esta Directiva: “$condition”';
+  }
+
+  @override
+  String pdfLegalLangAgent(String agent) {
+    return 'Por la presente nombro a $agent como mi agente de atención de salud mental, con la autoridad enumerada en 20 Pa.C.S. § 5836.';
+  }
+
+  @override
+  String pdfLegalLangAlternate(String agent) {
+    return 'Si mi agente no pudiera o no quisiera actuar, nombro a $agent como mi agente alternativo de atención de salud mental.';
+  }
+
+  @override
+  String get pdfLegalLangTermination =>
+      'Esta Directiva terminará a los dos (2) años de la fecha en que se firmó, a menos que, al momento de vencer, yo sea incapaz de tomar decisiones sobre mi tratamiento de salud mental, en cuyo caso seguirá vigente hasta que recupere mi capacidad.';
+
+  @override
+  String get pdfLegalLangPreferences =>
+      'Además, he indicado mis preferencias sobre las modalidades de tratamiento, los medicamentos, el centro de tratamiento y otras instrucciones en el formulario oficial adjunto, que constituye la expresión completa y con autoridad de mis deseos.';
+
+  @override
   String get exportOpenThePdfDirectiveIn =>
       'Abra la directiva en PDF en su visor para imprimirla o guardarla';
 

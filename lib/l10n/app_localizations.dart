@@ -6746,6 +6746,490 @@ abstract class AppLocalizations {
   /// **'Adds a Spanish translation of your filled-in form at the end. Sign only the English form — it is the legal document.'**
   String get exportSpanishReferenceCopyHelp;
 
+  /// PDF file metadata (shown by PDF viewers).
+  ///
+  /// In en, this message translates to:
+  /// **'PA Mental Health Advance Directive'**
+  String get pdfMetaTitle;
+
+  /// PDF file metadata (shown by PDF viewers).
+  ///
+  /// In en, this message translates to:
+  /// **'Pennsylvania Mental Health Advance Directive — Act 194 of 2004'**
+  String get pdfMetaSubject;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplementary Legal Information'**
+  String get pdfSuppHeader;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplementary Information — PA Act 194'**
+  String get pdfSuppFooter;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'SUPPLEMENTARY INFORMATION — PA Act 194 (20 Pa.C.S. Chapter 58)'**
+  String get pdfSuppTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'The following summarizes key statutory provisions that the official form does not restate. It is provided for information only and is not legal or medical advice — consult a licensed Pennsylvania attorney about your situation.'**
+  String get pdfSuppIntro;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'1 · Your rights and what providers must do'**
+  String get pdfSuppSectionRights;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Providers must comply (§§ 5804, 5842)'**
+  String get pdfSuppComplyTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Attending physicians and mental health care providers must comply with your directive, and with your agent’s decisions to the same extent as if you had made them. A provider who cannot comply must promptly tell you (or your agent/guardian), document the reasons, make every reasonable effort to assist a transfer to a provider who will comply — and treat you consistently with the directive while the transfer is pending.'**
+  String get pdfSuppComplyBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking about your directive (§ 5807)'**
+  String get pdfSuppAskTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Providers must ask whether you have a directive when you come into their care, may NOT require one as a condition of treatment, and may not accept or refuse you based only on whether you have one.'**
+  String get pdfSuppAskBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergencies and involuntary treatment (§ 5843(a))'**
+  String get pdfSuppEmergencyTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Your directive governs your voluntary mental health care. It does not change the separate standards for involuntary emergency examination and treatment under the Mental Health Procedures Act (50 P.S. §§ 7302–7304) — treatment over your refusal is only available through those involuntary-commitment procedures, with their own protections.'**
+  String get pdfSuppEmergencyBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent court review (§ 5843(d))'**
+  String get pdfSuppCourtTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'If following the directive could cause irreparable harm or death, an interested party may petition the orphans’ court, which must issue an order within 72 hours.'**
+  String get pdfSuppCourtBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'2 · Your agent'**
+  String get pdfSuppSectionAgent;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent decides as YOU would (§ 5836(d))'**
+  String get pdfSuppDecideTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent must make the decision you would make if you were able — guided by your instructions and known preferences, after consulting your providers about prognosis, alternatives and side effects — not what the agent personally thinks is best.'**
+  String get pdfSuppDecideBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Records access (§ 5836(e))'**
+  String get pdfSuppRecordsTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent has the same rights as you to request, examine, copy, and consent (or refuse consent) to disclosure of your mental health records — but may not disclose them except as needed to carry out the agent’s duties.'**
+  String get pdfSuppRecordsBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard limits on agent authority (§ 5836(b)–(c))'**
+  String get pdfSuppLimitsTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'No agent can ever consent to psychosurgery or the termination of parental rights. Electroconvulsive therapy, experimental procedures, and research require your SPECIFIC authorization in the directive (the initialed items on the form).'**
+  String get pdfSuppLimitsBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing an agent (§§ 5837, 5806)'**
+  String get pdfSuppRemoveTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'An agent can be removed for incapacity, willful noncompliance with your directive, assault or threats against you, coercion, voluntary withdrawal, or divorce. Interested parties may challenge an agent in the orphans’ court, and an agent who willfully fails to comply may be removed and liable for damages.'**
+  String get pdfSuppRemoveBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Divorce (§ 5838)'**
+  String get pdfSuppDivorceTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'If your agent is your spouse, the designation is automatically revoked the moment either of you files for divorce — unless your power of attorney clearly says it should continue.'**
+  String get pdfSuppDivorceBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'If a court appoints a guardian (§ 5841)'**
+  String get pdfSuppGuardianTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mental health power of attorney stays effective even after a guardianship adjudication, and the court is directed to prefer letting your agent continue making your mental health decisions. A guardian is bound by the same obligations as an agent.'**
+  String get pdfSuppGuardianBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'3 · Your directive’s legal force'**
+  String get pdfSuppSectionForce;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'If documents conflict (§ 5844)'**
+  String get pdfSuppConflictTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Between conflicting mental health instruments, the one signed latest controls. A mental health power of attorney ALWAYS prevails over a general power of attorney, regardless of which was signed first.'**
+  String get pdfSuppConflictBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Out-of-state documents (§ 5845)'**
+  String get pdfSuppOutOfStateTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'A mental health power of attorney executed in another state is valid in Pennsylvania if it conforms to that state’s law, unless the agent’s decisions would conflict with Pennsylvania law.'**
+  String get pdfSuppOutOfStateBody;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Tampering is a crime (§ 5806)'**
+  String get pdfSuppTamperTitle;
+
+  /// PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Willfully concealing, cancelling, altering, defacing or destroying a directive without your consent, forging one so that your care changes, or causing someone to sign one through fraud, duress, or undue influence is a felony of the third degree.'**
+  String get pdfSuppTamperBody;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist & Notes'**
+  String get pdfNotesHeader;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR MHAD CHECKLIST & NOTES'**
+  String get pdfNotesTitle;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution — Who Should Get Copies'**
+  String get pdfNotesDistribution;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'My designated agent'**
+  String get pdfNotesAgent;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'My alternate agent'**
+  String get pdfNotesAlternate;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'My attending physician / psychiatrist'**
+  String get pdfNotesPhysician;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'My therapist / counselor'**
+  String get pdfNotesTherapist;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'My local hospital'**
+  String get pdfNotesHospital;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Family members'**
+  String get pdfNotesFamily;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Close friends in my support network'**
+  String get pdfNotesFriends;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Clergy / spiritual advisor'**
+  String get pdfNotesClergy;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'My attorney'**
+  String get pdfNotesAttorney;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Kept one copy with my important papers'**
+  String get pdfNotesKeptCopy;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Storage Reminders'**
+  String get pdfNotesStorage;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Original is in a safe, easy-to-find place'**
+  String get pdfNotesOriginalSafe;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Agent and alternate agent know where the original is'**
+  String get pdfNotesAgentsKnow;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'NOT in a safety deposit box'**
+  String get pdfNotesNotDepositBox;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned copy stored online or digitally'**
+  String get pdfNotesScanned;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Made multiple copies'**
+  String get pdfNotesCopies;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity Protection'**
+  String get pdfNotesCapacity;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Obtained letter from treating doctor confirming capacity at time of execution'**
+  String get pdfNotesCapacityLetter;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Discussions Completed'**
+  String get pdfNotesDiscussions;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Discussed preferences with my agent'**
+  String get pdfNotesDiscussedAgent;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Discussed preferences with my attending physician'**
+  String get pdfNotesDiscussedPhysician;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Discussed with family members'**
+  String get pdfNotesDiscussedFamily;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal Planning'**
+  String get pdfNotesRenewal;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Marked calendar for 2-year expiration date'**
+  String get pdfNotesCalendar;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Plan to review and re-execute before expiration'**
+  String get pdfNotesReexecute;
+
+  /// PDF: Checklist & notes page (a printed checklist the person ticks by hand).
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Notes'**
+  String get pdfNotesPersonal;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'Legal-Language Version (Informational)'**
+  String get pdfLegalLangHeader;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'Legal-language version · informational only'**
+  String get pdfLegalLangFooter;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'LEGAL-LANGUAGE VERSION — INFORMATIONAL ONLY'**
+  String get pdfLegalLangTitle;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'This is NOT the document you sign. It restates your directive in formal statutory voice for reference only and has not been attorney-reviewed. The official PA MHAD form (your signed copy) is the authoritative, legally valid directive.'**
+  String get pdfLegalLangNotice;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'Derived from the same data as your official directive. Verify against counsel before relying on this rendering.'**
+  String get pdfLegalLangFootnote;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). Shown when the name is blank.
+  ///
+  /// In en, this message translates to:
+  /// **'(PRINCIPAL NAME)'**
+  String get pdfLegalLangNamePlaceholder;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). Shown when an agent's address is blank.
+  ///
+  /// In en, this message translates to:
+  /// **'(address)'**
+  String get pdfLegalLangAddressPlaceholder;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). An agent, when no relationship is given.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, residing at {address}'**
+  String pdfLegalLangAgentClause(String name, String address);
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). An agent with their relationship to the person.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {relationship}, residing at {address}'**
+  String pdfLegalLangAgentClauseWithRelationship(
+    String name,
+    String relationship,
+    String address,
+  );
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'I, {name}, having capacity to make mental health decisions and being at least eighteen (18) years of age or an emancipated minor, do hereby execute this Mental Health Advance Directive pursuant to Pennsylvania Act 194 of 2004, 20 Pa.C.S. Ch. 58.'**
+  String pdfLegalLangIntro(String name);
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'This Directive shall become effective upon a written determination by a psychiatrist and one of the following: another psychiatrist, a licensed psychologist, a family physician, an attending physician, or a mental health treatment professional (whenever possible, one of whom is a treating professional) that I am incapable of making mental health treatment decisions.'**
+  String get pdfLegalLangEffective;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). The condition is the person's own words.
+  ///
+  /// In en, this message translates to:
+  /// **'I have further stated the following regarding when this Directive takes effect: “{condition}”'**
+  String pdfLegalLangCondition(String condition);
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'I hereby appoint {agent} as my mental health care agent, with the authority enumerated in 20 Pa.C.S. § 5836.'**
+  String pdfLegalLangAgent(String agent);
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'Should my agent be unable or unwilling to serve, I appoint {agent} as my alternate mental health care agent.'**
+  String pdfLegalLangAlternate(String agent);
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'This Directive shall terminate two (2) years from the date of execution unless, at the time of expiration, I am incapable of making mental health treatment decisions, in which case it shall remain in effect until my capacity returns.'**
+  String get pdfLegalLangTermination;
+
+  /// PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).
+  ///
+  /// In en, this message translates to:
+  /// **'I have additionally stated preferences regarding treatment modalities, medications, treatment facility, and other instructions in the accompanying official form, which constitutes the complete and authoritative expression of my wishes.'**
+  String get pdfLegalLangPreferences;
+
   /// No description provided for @exportOpenThePdfDirectiveIn.
   ///
   /// In en, this message translates to:

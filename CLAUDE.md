@@ -112,7 +112,9 @@ foreign key from the generated file, so `analyzer` is pinned below 10 in pubspec
   DHS Spanish edition (`docs/PA MHAD - Spanish.pdf`; it changes legal rules). The English
   must stay pixel-identical: `flutter test test/render_pdf_tool_test.dart` +
   `python tool/pdf_compare.py diff`; the Spanish copies land in `build/_pdfcmp_es/`
-  (`spanish_reference_copy_test`)
+  (`spanish_reference_copy_test`). The reference copy carries the attachments too. Zone values:
+  `inFormLang(es)` = the reference copy (marked); `inPersonLang(lang)` = the person's own pages in
+  their language (`tr` follows the language, `isReferenceCopy` only the reference copy)
 
 ## AI — copy-and-paste handoff (what users see; user decision 2026-11-17)
 No API key in view: the person copies MHAD's instructions into ChatGPT / Claude / Gemini /
@@ -253,7 +255,11 @@ the Learn articles (as `main()` does) and makes `ArtImage` paint placeholders.
   text; it is the signed legal document — Export can append a Spanish reference copy, see
   *PDF Generation*), medication / allergy / diagnosis names (English-only lookups), AI prompts
   (AI-facing), data-file formats, the owner-only admin screen, logs, proper names. The
-  app-made PDF pages (attachments, legal summary, notes, wallet card) are still English.
+  app-made PDF pages follow it too (V5-C1, 2026-11-30): the legal summary, the checklist and the
+  legal-language version (ARB `pdf*` keys; `PdfGenerator.languageCode`, built in `inPersonLang` —
+  Spanish header band, no reference-copy marks). The attachments are part of the signed packet, so
+  they stay English like the form and get a Spanish copy in the reference appendix. The wallet card
+  is still English (owner to choose its language, V5-C4b).
 - **Spanish style** (terms, typography, names): `docs/SPANISH_STYLE.md`, one source for
   `app_es.arb` and the Learn articles.
 - **Editing copy in place:** `tool/arb_edit.py spec.json` (set / add / remove in both ARB

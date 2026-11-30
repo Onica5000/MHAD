@@ -18,21 +18,31 @@ import 'dart:async';
 enum FormLang { en, es }
 
 const Symbol _formLangKey = #mhadFormLang;
+const Symbol _referenceKey = #mhadReferenceCopy;
 
 /// The language of the pages being built right now (English by default).
 FormLang get currentFormLang =>
     (Zone.current[_formLangKey] as FormLang?) ?? FormLang.en;
 
-/// True while building the Spanish reference copy.
-bool get isReferenceCopy => currentFormLang == FormLang.es;
+/// True while building the Spanish reference copy of the official form (its
+/// banners, "do not sign here" notes and reference labels).
+bool get isReferenceCopy => (Zone.current[_referenceKey] as bool?) ?? false;
 
-/// Runs [body] with every [tr] beneath it in [lang].
-T inFormLang<T>(FormLang lang, T Function() body) =>
-    runZoned(body, zoneValues: {_formLangKey: lang});
+/// Runs [body] with every [tr] beneath it in [lang]. In Spanish this is the
+/// reference copy of the official form: marked as a translation everywhere.
+T inFormLang<T>(FormLang lang, T Function() body) => runZoned(body,
+    zoneValues: {_formLangKey: lang, _referenceKey: lang == FormLang.es});
 
-/// The [en] text, or [es] while building the Spanish reference copy. Both
-/// sit side by side at each use, so a reviewer reads them together.
-String tr(String en, String es) => isReferenceCopy ? es : en;
+/// Runs [body] with every [tr] beneath it in [lang], for pages PA MHAD
+/// writes for the person in their own language (the legal summary, the
+/// checklist, the legal-language version — gap audit V5-C1). Not a
+/// translation of the signed form, so none of the reference-copy marks.
+T inPersonLang<T>(FormLang lang, T Function() body) => runZoned(body,
+    zoneValues: {_formLangKey: lang, _referenceKey: false});
+
+/// The [en] text, or [es] while building Spanish pages. Both sit side by
+/// side at each use, so a reviewer reads them together.
+String tr(String en, String es) => currentFormLang == FormLang.es ? es : en;
 
 /// Page callbacks (header, footer, background, body) are called later, when
 /// the document is laid out and saved, outside the zone that built the
