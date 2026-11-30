@@ -25,9 +25,11 @@
     script not served with the app: no inline script (start-up code is in
     boot.js), no eval. 'wasm-unsafe-eval' lets the display engine (CanvasKit)
     and SQLite compile their WebAssembly. Inline styles stay allowed: Flutter
-    sets them on its own elements. tool/web_smoke.py fails on any violation.
+    sets them on its own elements. object-src allows only blob: — the PDF
+    "Open PDF" puts in a new tab inherits this policy, and Safari shows PDFs
+    through a plugin. tool/web_smoke.py fails on any violation.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://generativelanguage.googleapis.com https://api.anthropic.com https://api.openai.com https://api.x.ai https://clinicaltables.nlm.nih.gov https://connect.medlineplus.gov https://rxnav.nlm.nih.gov https://api.fda.gov https://api.zippopotam.us https://geo.fcc.gov https://www.federalregister.gov https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://generativelanguage.googleapis.com https://api.anthropic.com https://api.openai.com https://api.x.ai https://clinicaltables.nlm.nih.gov https://connect.medlineplus.gov https://rxnav.nlm.nih.gov https://api.fda.gov https://api.zippopotam.us https://geo.fcc.gov https://www.federalregister.gov https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src blob:; base-uri 'self'; form-action 'none'">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <!-- No Referer header on outside requests: the lookups (NIH, openFDA, ZIP)
        never learn which site sent them (gap audit V5-D2). -->

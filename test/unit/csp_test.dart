@@ -43,7 +43,9 @@ void main() {
     expect(p['script-src'], isNot(contains("'unsafe-inline'")));
     expect(p['script-src'], isNot(contains("'unsafe-eval'")));
     expect(p['default-src'], ["'self'"]);
-    expect(p['object-src'], ["'none'"]);
+    // Only blob: — the PDF that Open PDF puts in a new tab inherits this
+    // policy, and Safari shows PDFs through a plugin.
+    expect(p['object-src'], ['blob:']);
     expect(p['base-uri'], ["'self'"]);
   });
 
