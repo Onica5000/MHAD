@@ -4097,10 +4097,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'If you use the AI features with Google’s free Gemini tier, be aware of the following:\n\n1. Google retains AI conversation data indefinitely on the free tier. There is no automatic expiration.\n\n2. Human reviewers at Google may read your inputs and outputs as part of their quality and safety processes.\n\n3. Data sent to Gemini cannot be recalled or deleted by you or by this app. Once submitted, it is under Google’s control.\n\n4. If you are concerned about data privacy, consider upgrading to the paid Gemini tier, which offers stronger data protection policies and does not use your data for model training.\n\nIf you select a different provider (Anthropic, OpenAI, or xAI) instead of Gemini, that provider’s own data and retention policy applies — review it before sending sensitive content.\n\nYou can avoid all third-party data sharing by not using the AI features.';
 
   @override
-  String get privacyPolicyInternationalUsersGdpr =>
-      'International users (GDPR)';
-
-  @override
   String get privacyPolicyHealthDataTitle => 'How we treat your health data';
 
   @override
@@ -4110,10 +4106,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyPolicyHealthDataPromisesHandoff =>
       'What you write in your directive is health data. (1) We collect mental-health treatment-preference data **solely** to help you create your advance directive. (2) We **do not sell** your health data — there is no commercial recipient. (3) This app never sends your directive to a third party. The only things it sends are the lookups you start — a medication or condition name, a doctor’s name, or a ZIP code — to the services listed under “No third-party tracking”. If you choose to use the AI help, you copy instructions into an outside AI service yourself; that service receives **only** what you paste or attach there, and before your first copy in a session the app shows a notice that the service’s own terms apply. (4) We use no analytics, advertising or tracking code, no tracking pixels and no cookies. (5) You can erase everything in this browser at any time with “Start over”, which also erases a locked copy kept on this device.\n\nFor questions about your privacy rights, contact the developer using the channels listed in the Contact section below.';
-
-  @override
-  String get privacyPolicyIfYouAreLocatedIn =>
-      'If you are in the European Economic Area (EEA), the UK, or Switzerland, the General Data Protection Regulation (GDPR) may give you rights over your data. Here is how to use them in this app.\n\nLegal basis for processing: Your explicit consent, given through the in-app disclaimer and AI consent dialogs.\n\nYour rights:\n  - Right to access: Your data stays in your browser — you can see all of it in the app at any time.\n  - Right to erasure: Use “Start over” to erase everything in this browser, including a locked copy kept on this device; “Delete saved progress” erases just the locked copy.\n  - Right to data portability: Export your directives as PDF or FHIR JSON (a standard health-records format) at any time.\n  - Right to withdraw consent: Stop using AI features at any time; remove your API key to prevent further data transmission.\n  - Right to restriction: When you start, choose to keep nothing outside the browser tab.\n\nData sent to your chosen AI provider is processed under that provider’s own privacy policy and data processing terms. We cannot control or delete data once it has been sent.';
 
   @override
   String get privacyPolicyMedicalReferenceLookupsUS =>
@@ -8006,10 +7998,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyPolicyIfYouUseTheAiHandoff =>
       'If you use an outside AI service with this app, be aware of the following:\n\n1. That service decides how long it keeps what you send, and whether people or its AI models learn from it. Review its privacy policy and settings before you send sensitive content.\n\n2. Data you send to that service cannot be recalled or deleted by this app. Once sent, it is under that service’s control.\n\n3. For more privacy, use a private chat: ChatGPT’s Temporary Chat, Claude’s Incognito chat, Gemini’s Temporary chat, or Grok’s Private Chat.\n\nYou can avoid all third-party data sharing by not using the AI help.';
-
-  @override
-  String get privacyPolicyIfYouAreLocatedInHandoff =>
-      'If you are in the European Economic Area (EEA), the UK, or Switzerland, the General Data Protection Regulation (GDPR) may give you rights over your data. Here is how to use them in this app.\n\nLegal basis for processing: Your explicit consent, given through the in-app disclaimer and the notice shown before you first copy anything to an outside AI service.\n\nYour rights:\n  - Right to access: Your data stays in your browser — you can see all of it in the app at any time.\n  - Right to erasure: Use “Start over” to erase everything in this browser, including a locked copy kept on this device; “Delete saved progress” erases just the locked copy.\n  - Right to data portability: Export your directives as PDF or FHIR JSON (a standard health-records format) at any time.\n  - Right to withdraw consent: Stop using the AI help at any time — this app never sends anything to an AI service itself.\n  - Right to restriction: When you start, choose to keep nothing outside the browser tab.\n\nData you paste or attach in an outside AI service is processed under that service’s own privacy policy and data processing terms. We cannot control or delete it once it has been sent.';
 
   @override
   String get privacyPolicyYouCanDeleteAnyDirectiveHandoff =>
