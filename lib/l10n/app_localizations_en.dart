@@ -3884,6 +3884,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Blank pages for handwritten notes';
 
   @override
+  String get exportSpanishReferenceCopy => 'Spanish copy for reference';
+
+  @override
+  String get exportSpanishReferenceCopyHelp =>
+      'Adds a Spanish translation of your filled-in form at the end. Sign only the English form — it is the legal document.';
+
+  @override
   String get exportOpenThePdfDirectiveIn =>
       'Open the PDF directive in your viewer to print or save it';
 

@@ -1668,6 +1668,14 @@
   "exportAdditionalLegalReferenceInformation": "Additional legal reference information",
   "exportDistributionChecklistNotes": "Distribution checklist & notes",
   "exportBlankPagesForHandwrittenNotes": "Blank pages for handwritten notes",
+  "exportSpanishReferenceCopy": "Spanish copy for reference",
+  "@exportSpanishReferenceCopy": {
+    "description": "Export option: append a Spanish translation of the filled-in official form (reference only)."
+  },
+  "exportSpanishReferenceCopyHelp": "Adds a Spanish translation of your filled-in form at the end. Sign only the English form — it is the legal document.",
+  "@exportSpanishReferenceCopyHelp": {
+    "description": "Under the Spanish-copy option: the English form stays the legal document."
+  },
   "exportOpenThePdfDirectiveIn": "Open the PDF directive in your viewer to print or save it",
   "exportDownloadAnEditableCopyOf": "Download a locked, editable copy of your directive",
   "exportExportAsFhirJsonFor": "Export as FHIR JSON for electronic health records",

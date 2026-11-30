@@ -1106,6 +1106,8 @@
   "exportAdditionalLegalReferenceInformation": "Información legal adicional de referencia",
   "exportDistributionChecklistNotes": "Lista de distribución y notas",
   "exportBlankPagesForHandwrittenNotes": "Páginas en blanco para notas escritas a mano",
+  "exportSpanishReferenceCopy": "Copia en español para consultar",
+  "exportSpanishReferenceCopyHelp": "Agrega al final una traducción al español de su formulario completo. Firme solo el formulario en inglés: es el documento legal.",
   "exportOpenThePdfDirectiveIn": "Abra la directiva en PDF en su visor para imprimirla o guardarla",
   "exportDownloadAnEditableCopyOf": "Descargue una copia editable y bloqueada de su directiva",
   "exportExportAsFhirJsonFor": "Exportar como FHIR JSON para expedientes médicos electrónicos",

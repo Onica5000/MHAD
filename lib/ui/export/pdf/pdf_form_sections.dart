@@ -10,6 +10,7 @@ library;
 import 'package:mhad/constants.dart';
 import 'package:mhad/data/database/app_database.dart';
 import 'package:mhad/domain/agent_ext.dart';
+import 'package:mhad/domain/model/records_disclosure.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'form_lang.dart';
@@ -610,7 +611,7 @@ List<pw.Widget> additionalInstructionsSection({
         if (additional.recordsDisclosure.isNotEmpty)
           dataBlock(
             tr('Limitations on the release or disclosure of mental health records:', 'Limitaciones a la entrega o divulgación de los registros de salud mental:'),
-            additional.recordsDisclosure,
+            recordsDisclosureText(additional.recordsDisclosure),
           ),
         if (additional.petCustody.isNotEmpty)
           dataBlock(
@@ -849,3 +850,24 @@ List<pw.Widget> executionSection({
       ),
       signOnBehalfBlock(signOnBehalfNoun),
     ];
+
+/// The packed records-disclosure answer for the page being built. Its
+/// stored labels are English ([RecordsDisclosure]); the Spanish reference
+/// copy prints them in Spanish. The person's own words stay as written, and
+/// unlabeled (older) text prints unchanged.
+String recordsDisclosureText(String raw) {
+  if (!isReferenceCopy) return raw;
+  final hasLabels = raw.contains(RecordsDisclosure.authorizedLabel) ||
+      raw.contains(RecordsDisclosure.notAuthorizedLabel) ||
+      raw.contains(RecordsDisclosure.otherLimitsLabel);
+  if (!hasLabels) return raw;
+  final r = RecordsDisclosure.parse(raw);
+  return [
+    if (r.authorized.isNotEmpty)
+      'Personas autorizadas a recibir mis registros: ${r.authorized}',
+    if (r.notAuthorized.isNotEmpty)
+      'Personas no autorizadas a recibir mis registros: ${r.notAuthorized}',
+    if (r.otherLimits.isNotEmpty)
+      'Otras limitaciones a la divulgación: ${r.otherLimits}',
+  ].join('\n\n');
+}

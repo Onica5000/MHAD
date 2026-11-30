@@ -9,6 +9,7 @@ import 'attachments_pdf.dart';
 import 'combined_pdf.dart';
 import 'pdf_helpers.dart';
 import 'declaration_pdf.dart';
+import 'form_lang.dart';
 import 'legal_language_pdf.dart';
 import 'notes_pdf.dart';
 import 'pdf_theme.dart';
@@ -32,6 +33,10 @@ class PdfGenerator {
   /// canonical form is authoritative.
   final bool legalLanguage;
 
+  /// Append a Spanish copy of the filled-in form(s), for reference only —
+  /// the English form stays the legal document (V5-C3, owner 2026-11-29).
+  final bool includeSpanishReference;
+
   const PdfGenerator({
     required this.includeCombined,
     required this.includeDeclaration,
@@ -40,6 +45,7 @@ class PdfGenerator {
     this.includeNotes = false,
     this.draftMode = DraftMode.finalCopy,
     this.legalLanguage = false,
+    this.includeSpanishReference = false,
   });
 
   Future<Uint8List> generate({
@@ -154,6 +160,52 @@ class PdfGenerator {
 
     if (includeNotes) {
       pages.addAll(buildNotesPages());
+    }
+
+    // The Spanish reference copy of the filled-in form(s), after everything
+    // else: built in Spanish, marked on every page, with no signature lines.
+    if (includeSpanishReference &&
+        (includeCombined || includeDeclaration || includePoa)) {
+      inFormLang(FormLang.es, () {
+        if (includeCombined) {
+          pages.addAll(buildCombinedPages(
+            directive: directive,
+            agents: agents,
+            prefs: prefs,
+            additional: additional,
+            guardian: guardian,
+            medications: medications,
+            witnesses: witnesses,
+            diagnoses: diagnoses,
+            draftMode: draftMode,
+          ));
+        }
+        if (includeDeclaration) {
+          pages.addAll(buildDeclarationPages(
+            directive: directive,
+            prefs: prefs,
+            additional: additional,
+            guardian: guardian,
+            medications: medications,
+            witnesses: witnesses,
+            diagnoses: diagnoses,
+            draftMode: draftMode,
+          ));
+        }
+        if (includePoa) {
+          pages.addAll(buildPoaPages(
+            directive: directive,
+            agents: agents,
+            prefs: prefs,
+            additional: additional,
+            guardian: guardian,
+            medications: medications,
+            witnesses: witnesses,
+            diagnoses: diagnoses,
+            draftMode: draftMode,
+          ));
+        }
+      });
     }
 
     for (final page in pages) {

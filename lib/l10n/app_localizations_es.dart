@@ -3963,6 +3963,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Páginas en blanco para notas escritas a mano';
 
   @override
+  String get exportSpanishReferenceCopy => 'Copia en español para consultar';
+
+  @override
+  String get exportSpanishReferenceCopyHelp =>
+      'Agrega al final una traducción al español de su formulario completo. Firme solo el formulario en inglés: es el documento legal.';
+
+  @override
   String get exportOpenThePdfDirectiveIn =>
       'Abra la directiva en PDF en su visor para imprimirla o guardarla';
 

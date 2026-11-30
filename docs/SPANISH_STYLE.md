@@ -71,6 +71,9 @@ under stress, some with limited formal schooling.
   "Act 194 of 2004" = "Ley 194 de 2004 (Act 194)".
 - A phrase quoted from the law: translated, with the English in parentheses, e.g.
   “deberá cumplir” (“shall comply”).
+- The official form's Spanish reference copy (`lib/ui/export/pdf/`, `tr(en, es)`) uses these
+  terms too. It translates the English canon, never the 2008 PA DHS Spanish edition, and keeps
+  the English form's own quirks (e.g. "will" → "será", "shall" → "deberá ser").
 
 ## Review copy
 
