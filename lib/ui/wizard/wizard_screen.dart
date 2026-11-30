@@ -959,7 +959,11 @@ class _RailStepRow extends StatelessWidget {
         : FontWeight.w500;
     return Padding(
       padding: const EdgeInsets.only(bottom: 2),
-      child: InkWell(
+      // The rail is a colored Container: without a Material of its own, the
+      // InkWell's hover, press and focus feedback painted beneath it (V5-E3).
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(DesignTokens.radiusSm),
         child: Padding(
@@ -1002,6 +1006,7 @@ class _RailStepRow extends StatelessWidget {
           ),
             ],
           ),
+        ),
         ),
       ),
     );
