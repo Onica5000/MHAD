@@ -44,7 +44,7 @@
 | Storage (MASVS-STORAGE) | ✅ L1/L2 | SQLCipher AES-256 (private), in-memory + optional passphrase-locked copy (public/web), secure keystore for keys |
 | Crypto (MASVS-CRYPTO) | ✅ | Platform keystore; random 32-byte key |
 | Auth (MASVS-AUTH) | ✅ | Biometric/passcode gate for private mode |
-| Network (MASVS-NETWORK) | ✅ | Strict TLS + cert pinning + host allowlist (AI providers: Gemini / Anthropic / OpenAI / xAI; plus NIH/NLM Clinical Tables, MedlinePlus, RxNav, FDA openFDA) |
+| Network (MASVS-NETWORK) | ✅ | One host list, `lib/services/outside_hosts.dart`: AI providers (Gemini / Anthropic / OpenAI / xAI), NIH/NLM Clinical Tables, MedlinePlus, RxNav, openFDA, Zippopotam.us, the FCC, and the owner's Federal Register watch. **Web:** the page's Content-Security-Policy makes the browser refuse every other host, inline script and eval (2026-11-30, gap audit V5-D3; `csp_test`, `web_smoke`), so a compromised dependency can't send data elsewhere. **Native:** strict TLS + the host-restricted client |
 | Platform (MASVS-PLATFORM) | ✅ | FLAG_SECURE screenshot protection; least-permission |
 | Code (MASVS-CODE) | ✅ | Release obfuscation + split-debug-info |
 | Resilience (MASVS-RESILIENCE) | ⚠️ **Partial — deliberate** | Root/jailbreak warn (non-blocking). **No** anti-Frida/anti-hooking/anti-debug/tamper RASP. |

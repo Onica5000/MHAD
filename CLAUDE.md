@@ -37,7 +37,8 @@ Source PDF: `docs/PA MHAD.pdf` (English, 2005) — **canon; its text stays as wr
 - Flutter 3.47.9, Dart 3.13.7 (CI pins the same version in `deploy-web.yml`; keep local and CI in step)
 - Run with: `D:\flutter\bin\flutter.bat run`
 - **Ship target (web — what actually deploys):** `D:\flutter\bin\flutter.bat build web --release`
-  (CI uses `--pwa-strategy=none --source-maps --base-href "/MHAD/"`; auto-deploys to GitHub Pages on push to `main`).
+  (CI uses `--pwa-strategy=none --source-maps --base-href "/MHAD/" --no-web-resources-cdn`; auto-deploys to GitHub Pages on push to `main`).
+  **Always build with `--no-web-resources-cdn`**: without it CanvasKit loads from Google and `web_smoke` fails.
 - Build debug APK (native, deferred): `D:\flutter\bin\flutter.bat build apk`
 - Build release APK (native, deferred): `D:\flutter\bin\flutter.bat build apk --release --obfuscate --split-debug-info=build/debug-info`
 - Code gen: `D:\flutter\bin\flutter.bat pub run build_runner build --delete-conflicting-outputs`
@@ -174,12 +175,14 @@ key would need a **relay server** — keys never ship to the browser.
 | Files | `downloadLockedProgress`, `saved_file_import.dart` | Downloads are always locked (no expiry); older readable / app-key `.mhad` files still open |
 | Wording | ARB | Never an unqualified "Nothing is saved" ("unless you choose"); the window comes from the setting, never a typed "30" |
 
-## Privacy facts (verified in a browser 2026-11-19)
+## Privacy facts (verified in a browser 2026-11-30)
 | Fact | Where | Rule |
 |---|---|---|
-| Outside hosts on load | `tool/web_smoke.py` `LOAD_HOSTS` | Google's `www.gstatic.com` (CanvasKit) + `fonts.gstatic.com`; the smoke test fails on any other — name a new host in the privacy policy first |
+| Outside hosts on load | `tool/web_smoke.py` `LOAD_HOSTS` (empty) | **None** since 2026-11-30 (V5-D1): CanvasKit + Roboto ship with the app (`--no-web-resources-cdn`), and the signs the text fonts lack are bundled (`MHAD Symbols*`, `kSymbolFallbacks`; cut by `tool/fonts/build_symbol_fonts.py`). `font_coverage_test` fails on app text no bundled font has. The smoke test fails on any outside host — name a new one in the privacy policy first. GitHub Pages (the host) logs IPs; the policy says so |
+| Fonts for typed text | privacy policy | A character the person types or pastes that no bundled font has (emoji, Chinese or Arabic writing; Roboto covers Greek and Cyrillic) still makes the browser fetch a Noto font from `fonts.gstatic.com` (on use, named in the policy) |
 | Lookups the person starts | privacy policy "No third-party tracking" | NIH/NLM, MedlinePlus/RxNav, openFDA, Zippopotam.us + FCC (ZIP fill), browser speech service (dictation). Never claim "nothing leaves your browser" without naming them |
-| pdf.js | `web/pdfjs/` (index.html `dartPdfJsBaseUrl`) | Served with the app, not unpkg; pinned to printing's version (`pdfjs_bundle_test`) |
+| Content-Security-Policy | `web/index.html` meta; hosts = `lib/services/outside_hosts.dart` (`kOutsideHosts` + `kFontFallbackHost`) | Browser-enforced since 2026-11-30 (V5-D3): any other host, inline script and eval are refused; start-up code lives in `web/boot.js`, which also answers printing's two pdf.js `window.eval` snippets without eval (`pdfjs_bundle_test` fails if printing changes them). A new outside call → add its host to `outside_hosts.dart`, the CSP and the privacy policy (`csp_test` fails until they match); `web_smoke` fails on any violation |
+| pdf.js | `web/pdfjs/` (`web/boot.js` sets `dartPdfJsBaseUrl`) | Served with the app, not unpkg; pinned to printing's version (`pdfjs_bundle_test`) |
 | ICD lookups | `ClinicalDataService.searchConditions` (NLM, English) | **English only, on purpose** (user, 2026-11-22): no keyless Spanish ICD-10-CM API exists, and a bundled Spanish table (CIE-10-ES) was rejected — bundled data goes stale and needs manual updates. A Spanish search term finds nothing; type the English name |
 | MedlinePlus language | `MedlinePlusService` (`languageCode`) | Asked in the reader's language (`informationRecipient.languageCode.c`) — a live API option, nothing bundled |
 | Deleting | `DirectiveRepository.directiveChildTables` | No FK cascade (no `PRAGMA foreign_keys`): deletes remove child rows themselves (`directive_delete_test`) |

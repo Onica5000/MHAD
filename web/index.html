@@ -17,6 +17,17 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <!--
+    Content-Security-Policy (gap audit V5-D3). GitHub Pages can't send
+    headers, so it is a meta tag. The browser refuses any connection to a host
+    connect-src doesn't name — the list is lib/services/outside_hosts.dart
+    (kOutsideHosts + kFontFallbackHost), kept identical by csp_test — and any
+    script not served with the app: no inline script (start-up code is in
+    boot.js), no eval. 'wasm-unsafe-eval' lets the display engine (CanvasKit)
+    and SQLite compile their WebAssembly. Inline styles stay allowed: Flutter
+    sets them on its own elements. tool/web_smoke.py fails on any violation.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://generativelanguage.googleapis.com https://api.anthropic.com https://api.openai.com https://api.x.ai https://clinicaltables.nlm.nih.gov https://connect.medlineplus.gov https://rxnav.nlm.nih.gov https://api.fda.gov https://api.zippopotam.us https://geo.fcc.gov https://www.federalregister.gov https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <!-- No Referer header on outside requests: the lookups (NIH, openFDA, ZIP)
        never learn which site sent them (gap audit V5-D2). -->
@@ -63,30 +74,10 @@
   <title>PA Mental Health Advance Directive</title>
   <link rel="manifest" href="manifest.json">
 
-  <!--
-    Belt-and-suspenders service-worker cleanup. Flutter 3.41.4 already ships
-    a self-unregistering SW stub (`flutter_service_worker.js`) — on activate
-    it calls `registration.unregister()` and reloads every open tab onto the
-    fresh build. This script adds a second cleanup pass that runs on every
-    page load: it unregisters any SW still attached and clears the origin's
-    Cache Storage. If Flutter ever changes the stub behavior in a future
-    version, this snippet keeps the no-stale-SW guarantee.
-
-    Runs early (before flutter_bootstrap.js) so cleanup is in flight while
-    Flutter loads. Safe to ship: with no SW present this is a no-op.
-  -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function (regs) {
-        regs.forEach(function (r) { r.unregister(); });
-      }).catch(function () { /* no SW or permission denied — ignore */ });
-    }
-    if ('caches' in window) {
-      caches.keys().then(function (keys) {
-        keys.forEach(function (k) { caches.delete(k); });
-      }).catch(function () { /* ignore */ });
-    }
-  </script>
+  <!-- Start-up code (service-worker cleanup, pdf.js location, splash removal):
+       a file, not inline, so the CSP above can refuse inline script. Loaded
+       before flutter_bootstrap.js. -->
+  <script src="boot.js"></script>
 </head>
 <body>
   <!--
@@ -180,16 +171,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <!--
-    pdf.js for the Export page's PDF preview (printing package), served with
-    the app instead of from unpkg.com, so no code from another site runs in
-    the app. Pinned to the version printing 5.15.1 expects: pdfjs-dist
-    6.2.108 (ES modules pdf.min.mjs + pdf.worker.min.mjs; Apache-2.0,
-    web/pdfjs/LICENSE). Bump both together (test/unit/pdfjs_bundle_test.dart).
-    A full URL, not 'pdfjs/': printing loads pdf.js with import(), which
-    rejects a bare 'pdfjs/…' path ("Failed to resolve module specifier").
-  -->
-  <script>window.dartPdfJsBaseUrl = new URL('pdfjs/', document.baseURI).href;</script>
   <script src="flutter_bootstrap.js" async></script>
   <!-- Accessible privacy/legal links before the app loads -->
   <noscript>
@@ -203,14 +184,5 @@
     &bull; <a href="#/disclaimer" style="color:var(--boot-primary,#1E3A8A);">Legal Disclaimer</a>
     &bull; This app does not use cookies or tracking.
   </div>
-  <script>
-    // Hide the boot splash and legal footer once the Flutter app loads
-    window.addEventListener('flutter-first-frame', function() {
-      var splash = document.getElementById('boot-splash');
-      if (splash) splash.remove();
-      var footer = document.getElementById('legal-footer');
-      if (footer) footer.style.display = 'none';
-    });
-  </script>
 </body>
 </html>

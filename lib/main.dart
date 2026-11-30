@@ -20,6 +20,7 @@ import 'package:mhad/services/privacy_mode_service.dart';
 import 'package:mhad/services/public_session_cache.dart';
 import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
+import 'package:mhad/ui/theme/font_licenses.dart';
 import 'package:mhad/ui/widgets/breach_notice_gate.dart';
 import 'package:mhad/ui/widgets/design/responsive_shell.dart';
 import 'package:mhad/utils/platform_utils.dart';
@@ -109,6 +110,7 @@ Future<void> _bootstrap() async {
     lockedProgress.forgetChoiceIfNothingToUnlock();
   }
   registerPassphraseListLicense();
+  registerFontLicenses();
   // Learn articles in Spanish (app_data.json "learn"; on since 2026-11-29).
   // Needs AppData and the English corpus first.
   if (AppData.instance.learn.spanishArticles) {

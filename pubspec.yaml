@@ -165,3 +165,16 @@ flutter:
           weight: 400
         - asset: assets/fonts/AtkinsonHyperlegible-Bold.ttf
           weight: 700
+    # The few symbols the app shows that none of the fonts above has
+    # (☐ ✓ ● ○ ⚠ → ⋮ ⋯ ⌘ and close relatives), cut from Noto (SIL OFL) to ~18 KB
+    # in all. Without them Flutter web fetches Noto fonts from Google's
+    # servers on first use (gap audit V5-D1). Listed in kSymbolFallbacks.
+    - family: MHAD Symbols 2
+      fonts:
+        - asset: assets/fonts/NotoSansSymbols2-MhadSubset.ttf
+    - family: MHAD Symbols
+      fonts:
+        - asset: assets/fonts/NotoSansSymbols-MhadSubset.ttf
+    - family: MHAD Math
+      fonts:
+        - asset: assets/fonts/NotoSansMath-MhadSubset.ttf

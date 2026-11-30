@@ -175,10 +175,12 @@ flow to or from these services and holds nothing they could leak about the perso
 hidden API path, if ever re-enabled, would call the provider directly with the person's
 own key.)
 
-**Services the app contacts** (named in the privacy policy): Google's servers on every
-load (display engine and fonts; they see the IP address only), and, when the person
-starts a lookup, NIH/NLM, MedlinePlus/RxNav, openFDA, Zippopotam.us and the FCC (they
-receive only the search term). If any of them notifies us of a breach affecting MHAD
+**Services the app contacts** (named in the privacy policy): GitHub Pages, which hosts
+the app (it logs visitors' IP addresses); nothing else on load (since 2026-11-30 the
+display engine and fonts ship with the app); when the person starts a lookup, NIH/NLM,
+MedlinePlus/RxNav, openFDA, Zippopotam.us and the FCC (they receive only the search
+term); and Google's font servers only if the person types a character no bundled font
+has (they see the IP address and which font, not the text). If any of them notifies us of a breach affecting MHAD
 users, we follow this plan.
 
 ## Contact

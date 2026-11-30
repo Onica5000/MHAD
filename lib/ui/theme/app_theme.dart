@@ -5,10 +5,24 @@ const kSansFamily = 'DM Sans';
 const kMonoFamily = 'JetBrains Mono';
 /// Display serif for editorial headlines (italic accents, big numerals).
 const kSerifFamily = 'Instrument Serif';
-const kSerifFallbacks = ['Georgia', 'serif'];
 // Dyslexia-friendly font, applied app-wide when the accessibility toggle is on.
 const kDyslexiaFamily = 'Atkinson Hyperlegible';
-const kMonoFallbacks = ['Consolas', 'Menlo', 'Courier New', 'monospace'];
+
+/// The bundled symbol fonts (pubspec `MHAD Symbols 2` / `MHAD Symbols` /
+/// `MHAD Math`): the few signs the app shows that its text fonts lack
+/// (☐ ✓ ● ○ ⚠ → ⋮ ⋯ ⌘). Every fallback list ends with them, so Flutter web finds
+/// those glyphs in the app itself instead of fetching Noto fonts from
+/// Google's servers (gap audit V5-D1). `tool/web_smoke.py` fails if a page
+/// load contacts any outside host.
+const kSymbolFallbacks = ['MHAD Symbols 2', 'MHAD Symbols', 'MHAD Math'];
+const kSerifFallbacks = ['Georgia', 'serif', ...kSymbolFallbacks];
+const kMonoFallbacks = [
+  'Consolas',
+  'Menlo',
+  'Courier New',
+  'monospace',
+  ...kSymbolFallbacks,
+];
 
 /// Shared styles for dense chrome that has no `textTheme` slot. One
 /// definition each, so a restyle happens in one place.
@@ -629,6 +643,8 @@ ThemeData buildMhadTheme(
     colorScheme: colorScheme,
     scaffoldBackgroundColor: p.scaffoldBackground,
     fontFamily: family, // falls back to platform sans-serif if unavailable
+    // Styles with their own list (serif, mono) end with these too.
+    fontFamilyFallback: kSymbolFallbacks,
     textTheme: textTheme,
     primaryTextTheme: textTheme,
     extensions: [_MhadPaletteExt(p)],
@@ -686,8 +702,9 @@ ThemeData buildMhadTheme(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(DesignTokens.buttonRadius),
         ),
-        textStyle: const TextStyle(
-          fontFamily: kSansFamily,
+        textStyle: TextStyle(
+          fontFamily: family,
+          fontFamilyFallback: kSymbolFallbacks,
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
@@ -745,8 +762,9 @@ ThemeData buildMhadTheme(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(DesignTokens.buttonRadius),
         ),
-        textStyle: const TextStyle(
-          fontFamily: kSansFamily,
+        textStyle: TextStyle(
+          fontFamily: family,
+          fontFamilyFallback: kSymbolFallbacks,
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
@@ -775,8 +793,9 @@ ThemeData buildMhadTheme(
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: p.primary,
-        textStyle: const TextStyle(
-          fontFamily: kSansFamily,
+        textStyle: TextStyle(
+          fontFamily: family,
+          fontFamilyFallback: kSymbolFallbacks,
           fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
@@ -840,6 +859,7 @@ ThemeData buildMhadTheme(
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       labelStyle: TextStyle(
         fontFamily: family,
+        fontFamilyFallback: kSymbolFallbacks,
         color: mutedColor,
         fontSize: 16,
       ),
@@ -847,6 +867,7 @@ ThemeData buildMhadTheme(
       // DesignTokens.fieldLabelSize), in the text color for legibility.
       floatingLabelStyle: TextStyle(
         fontFamily: family,
+        fontFamilyFallback: kSymbolFallbacks,
         color: textColor,
         fontSize: DesignTokens.fieldLabelSize /
             DesignTokens.flutterFloatingLabelScale,
@@ -854,17 +875,20 @@ ThemeData buildMhadTheme(
       ),
       hintStyle: TextStyle(
         fontFamily: family,
+        fontFamilyFallback: kSymbolFallbacks,
         color: mutedColor,
         fontSize: 16,
       ),
       helperStyle: TextStyle(
         fontFamily: family,
+        fontFamilyFallback: kSymbolFallbacks,
         color: mutedColor,
         fontSize: 14,
         height: 1.35,
       ),
       errorStyle: TextStyle(
         fontFamily: family,
+        fontFamilyFallback: kSymbolFallbacks,
         color: colorScheme.error,
         fontSize: 14,
         height: 1.35,
@@ -875,7 +899,8 @@ ThemeData buildMhadTheme(
       backgroundColor: p.primaryLight,
       side: BorderSide.none,
       labelStyle: TextStyle(
-        fontFamily: kSansFamily,
+        fontFamily: family,
+        fontFamilyFallback: kSymbolFallbacks,
         color: p.onPrimaryLight,
         fontSize: 12,
         fontWeight: FontWeight.w600,
@@ -916,7 +941,8 @@ ThemeData buildMhadTheme(
     snackBarTheme: SnackBarThemeData(
       backgroundColor: p.text,
       contentTextStyle: TextStyle(
-        fontFamily: kSansFamily,
+        fontFamily: family,
+        fontFamilyFallback: kSymbolFallbacks,
         color: brightness == Brightness.dark ? p.card : Colors.white,
       ),
       behavior: SnackBarBehavior.floating,
@@ -973,6 +999,7 @@ TextTheme _buildTextTheme(Color text, Color muted,
         )
       : TextStyle(
           fontFamily: family,
+          fontFamilyFallback: kSymbolFallbacks,
           fontWeight: FontWeight.w700,
           fontSize: (size * 0.82).roundToDouble(),
           height: MhadType.leadingTitle + 0.1,
@@ -983,6 +1010,7 @@ TextTheme _buildTextTheme(Color text, Color muted,
           {Color? color, double? height, double? tracking}) =>
       TextStyle(
         fontFamily: family,
+        fontFamilyFallback: kSymbolFallbacks,
         fontSize: size,
         fontWeight: weight,
         color: color ?? text,
