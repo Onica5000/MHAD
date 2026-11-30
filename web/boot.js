@@ -71,3 +71,48 @@ window.addEventListener('flutter-first-frame', function () {
   var footer = document.getElementById('legal-footer');
   if (footer) footer.style.display = 'none';
 });
+
+// 4. Preload the fonts and data files the first frame waits for (gap audit
+// V5-G1). Left to itself, Flutter asks one step at a time: the fonts after
+// the app has started, the data after the fonts. On an emulated 9 Mbps phone
+// the first frame came 0.8 s sooner. Flutter loads them with fetch(), so the
+// preloads are as=fetch with crossorigin (a mismatch downloads twice). Not on
+// Apple's WebKit (Safari, and every browser on iPhone and iPad): it fetched
+// each of these twice (Playwright WebKit, 2026-11-30). preload_test keeps
+// the list in step with pubspec.yaml; web_smoke fails on one that 404s.
+(function () {
+  if (navigator.vendor === 'Apple Computer, Inc.') return;
+  var files = [
+    'assets/FontManifest.json',
+    'assets/fonts/MaterialIcons-Regular.otf',
+    'assets/fonts/fallback/Roboto-Regular.ttf',
+    'assets/packages/cupertino_icons/assets/CupertinoIcons.ttf',
+    'assets/assets/fonts/DMSans-Regular.ttf',
+    'assets/assets/fonts/DMSans-Medium.ttf',
+    'assets/assets/fonts/DMSans-SemiBold.ttf',
+    'assets/assets/fonts/DMSans-Bold.ttf',
+    'assets/assets/fonts/InstrumentSerif-Regular.ttf',
+    'assets/assets/fonts/InstrumentSerif-Italic.ttf',
+    'assets/assets/fonts/JetBrainsMono-Regular.ttf',
+    'assets/assets/fonts/JetBrainsMono-Medium.ttf',
+    'assets/assets/fonts/JetBrainsMono-SemiBold.ttf',
+    'assets/assets/fonts/AtkinsonHyperlegible-Regular.ttf',
+    'assets/assets/fonts/AtkinsonHyperlegible-Bold.ttf',
+    'assets/assets/fonts/NotoSansSymbols2-MhadSubset.ttf',
+    'assets/assets/fonts/NotoSansSymbols-MhadSubset.ttf',
+    'assets/assets/fonts/NotoSansMath-MhadSubset.ttf',
+    'assets/assets/data/app_data.json',
+    'assets/assets/data/educational_content.json',
+    'assets/assets/data/educational_content_es.json',
+    'assets/assets/data/ai_handoff.json',
+    'assets/AssetManifest.bin.json',
+  ];
+  files.forEach(function (href) {
+    var link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'fetch';
+    link.crossOrigin = 'anonymous';
+    link.href = href;
+    document.head.appendChild(link);
+  });
+})();

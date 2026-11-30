@@ -39,6 +39,10 @@ Source PDF: `docs/PA MHAD.pdf` (English, 2005) — **canon; its text stays as wr
 - **Ship target (web — what actually deploys):** `D:\flutter\bin\flutter.bat build web --release`
   (CI uses `--pwa-strategy=none --source-maps --base-href "/MHAD/" --no-web-resources-cdn`; auto-deploys to GitHub Pages on push to `main`).
   **Always build with `--no-web-resources-cdn`**: without it CanvasKit loads from Google and `web_smoke` fails.
+  **First load (V5-G1):** `index.html` preloads the two app scripts and `web/boot.js` the fonts and
+  data files (not on Apple's WebKit, which downloads them twice) — `preload_test` keeps the list in
+  step with pubspec. `web_smoke` fails past `FIRST_LOAD_BUDGET` / `MAIN_JS_BUDGET`; find what grew
+  with `python tool/bundle_sizes.py build/web`.
 - Build debug APK (native, deferred): `D:\flutter\bin\flutter.bat build apk`
 - Build release APK (native, deferred): `D:\flutter\bin\flutter.bat build apk --release --obfuscate --split-debug-info=build/debug-info`
 - Code gen: `D:\flutter\bin\flutter.bat pub run build_runner build --delete-conflicting-outputs`

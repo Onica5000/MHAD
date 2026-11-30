@@ -18,6 +18,11 @@ Last, it opens the Export page and checks the PDF preview renders: printing
 loads pdf.js through window.eval, which the CSP refuses and web/boot.js
 answers instead.
 
+It also fails when the first load grows past a size budget (FIRST_LOAD_BUDGET,
+MAIN_JS_BUDGET): a phone in a crisis should not wait for an accidental
+megabyte. Raise a budget only on purpose, after checking what grew
+(tool/bundle_sizes.py attributes main.dart.js to packages).
+
 Throughout, it fails on any Content-Security-Policy violation (the page's
 meta CSP, gap audit V5-D3: a refused script, connection or frame means the
 policy and the app disagree) and on any outside host contacted on load.
@@ -95,6 +100,12 @@ DECRYPT_COPY_JS = """async (pass) => {
 # together. Lookups the person starts (NIH/NLM, FDA, ZIP) don't run on load.
 LOAD_HOSTS: set[str] = set()
 FIRST_FRAME_TIMEOUT_MS = 90_000
+
+# Bytes of the build fetched until the first frame (uncompressed, as files;
+# GitHub Pages gzips them on the way) and of main.dart.js alone. Measured
+# 2026-11-30: 13.8 MB and 7.25 MB. About 10% headroom (gap audit V5-G1).
+FIRST_LOAD_BUDGET = 16_000_000
+MAIN_JS_BUDGET = 8_000_000
 
 # Reports every CSP violation to Python through an exposed binding, so the
 # reports survive the walk's reload. Chrome also logs them to the console
@@ -329,9 +340,11 @@ def main() -> int:
     page_errors: list[str] = []
     failed_requests: list[str] = []
     outside_hosts: set[str] = set()
+    loaded_paths: set[str] = set()
     console_errors: list[str] = []
     csp_violations: list[str] = []
     first_frame = False
+    first_frame_seen = False
     has_view = False
     walk_problems: list[str] = []
     try:
@@ -368,6 +381,12 @@ def main() -> int:
                 and urlparse(r.url).scheme in ("http", "https")
                 else None,
             )
+            page.on(
+                "requestfinished",
+                lambda r: loaded_paths.add(urlparse(r.url).path[len(BASE):] or "index.html")
+                if r.url.startswith(url) and not first_frame_seen
+                else None,
+            )
 
             page.goto(url, wait_until="load")
             try:
@@ -379,6 +398,7 @@ def main() -> int:
                 first_frame = True
             except PlaywrightTimeout:
                 pass
+            first_frame_seen = True
             has_view = page.evaluate(
                 "() => !!document.querySelector('flutter-view')"
             )
@@ -393,8 +413,23 @@ def main() -> int:
         server.shutdown()
 
     unlisted = sorted(outside_hosts - LOAD_HOSTS)
+    first_load = sum((root / p).stat().st_size for p in loaded_paths
+                     if (root / p).is_file())
+    main_js = (root / "main.dart.js").stat().st_size
+    over_budget = [
+        f"{what} is {size / 1e6:.2f} MB, over its {budget / 1e6:.1f} MB budget"
+        for what, size, budget in (("the first load", first_load, FIRST_LOAD_BUDGET),
+                                   ("main.dart.js", main_js, MAIN_JS_BUDGET))
+        if size > budget]
+    print(f"first load: {first_load / 1e6:.2f} MB in {len(loaded_paths)} files "
+          f"(budget {FIRST_LOAD_BUDGET / 1e6:.1f} MB); main.dart.js "
+          f"{main_js / 1e6:.2f} MB (budget {MAIN_JS_BUDGET / 1e6:.1f} MB)")
     ok = (first_frame and has_view and not page_errors and not failed_requests
-          and not unlisted and not walk_problems and not csp_violations)
+          and not unlisted and not walk_problems and not csp_violations
+          and not over_budget)
+    for o in over_budget:
+        print(f"over budget: {o} — find what grew with tool/bundle_sizes.py, "
+              "then shrink it or raise the budget on purpose")
     print(f"first frame reached: {first_frame}; flutter-view present: {has_view}")
     for e in page_errors:
         print(f"page error: {e}")

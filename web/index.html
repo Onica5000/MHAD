@@ -76,9 +76,20 @@
   <title>PA Mental Health Advance Directive</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- Start-up code (service-worker cleanup, pdf.js location, splash removal):
-       a file, not inline, so the CSP above can refuse inline script. Loaded
-       before flutter_bootstrap.js. -->
+  <!--
+    Start the two app scripts first (gap audit V5-G1): flutter_bootstrap.js
+    fetches the display engine, and main.dart.js is the app. Without this
+    they started only after boot.js, and boot.js's font and data preloads
+    could crowd them. The display engine itself (canvaskit) is not
+    preloaded: Chrome and other browsers get different builds of it.
+  -->
+  <link rel="preload" href="flutter_bootstrap.js" as="script">
+  <link rel="preload" href="main.dart.js" as="script">
+
+  <!-- Start-up code (service-worker cleanup, pdf.js location and its eval
+       snippets, splash removal, font and data preloads): a file, not inline,
+       so the CSP above can refuse inline script. Loaded before
+       flutter_bootstrap.js. -->
   <script src="boot.js"></script>
 </head>
 <body>
