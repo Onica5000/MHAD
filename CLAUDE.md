@@ -84,6 +84,8 @@ lib/
 ## After Any Database Schema Change
 Run: `flutter pub run build_runner build --delete-conflicting-outputs`
 This regenerates `app_database.g.dart`.
+Then run `generated_database_test`: with `analyzer` 10 (2026-11-30) drift_dev 2.31 silently dropped every
+foreign key from the generated file, so `analyzer` is pinned below 10 in pubspec.yaml until drift moves to 2.35.
 
 ## Form Types & Wizard Steps
 - COMBINED: all steps including agent designation, alternate agent, agent authority
