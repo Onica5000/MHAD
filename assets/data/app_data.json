@@ -79,7 +79,7 @@
   "dated": {
     "_note": "Date/version-stamped facts shown to users that go stale. VERIFY tier — confirm before changing.",
     "autonomy": "verify",
-    "privacyPolicyVersion": "v1.5",
+    "privacyPolicyVersion": "v1.6",
     "privacyPolicyUpdated": "2026-11",
     "playStoreRulesAsOf": "Jan 2026",
     "bookletUpdatesChecked": "2026-11-29"
@@ -226,9 +226,9 @@
     "nami": {
       "name": "NAMI Helpline",
       "phone": "1-800-950-6264",
-      "web": "https://namipa.org",
+      "web": "https://www.namikeystonepa.org/",
       "autonomy": "auto",
-      "source": "nami.org"
+      "source": "nami.org (HelpLine); namikeystonepa.org (PA state organization, checked 2026-11-29)"
     },
     "paProtectionAdvocacy": {
       "_note": "Key kept from the booklet's name for this organization. Checked 2026-11-29 on its contact page: these are the booklet's three numbers.",

@@ -1,5 +1,7 @@
 # MHAD — User-Facing Decision Flow (web focus)
 
+> **Historical (written June 2026).** The app has changed since; the current source of truth is the router (`lib/ui/router.dart`), `ensureProgressChoice` and the AI handoff panel. Kept for the decisions it records (gap audit V5-H2).
+
 A trace of **every user-facing decision point** from launch to finish, built from
 the router gates (`lib/ui/router.dart`) and the navigation edges across `lib/ui/`.
 Below the diagram: **dead ends, duplications, and contradictions** found.

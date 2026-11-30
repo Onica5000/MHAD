@@ -1,5 +1,7 @@
 # PA MHAD Gap Analysis V4 — Regulatory Re-validation & Improvement Backlog
 
+> **Superseded by [`GAP_ANALYSIS_V5.md`](GAP_ANALYSIS_V5.md) (2026-11-29).** Kept as history; its summary's Spanish-review and "not merged" lines are out of date.
+
 **Date:** 2026-05-19
 **Author:** automated comprehensive review (code audit + May 2026 online research)
 **Scope:** Re-validate V2/V3 "all gaps closed" claims against (a) the *current* codebase and

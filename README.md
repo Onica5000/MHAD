@@ -35,15 +35,11 @@ The app supports all three PA Act 194 form types: **Combined Declaration + Power
 - **Crisis-availability tooling** addressing the "transmitter/receiver problem": wallet card generator, QR code, NFC tag writing, FHIR JSON export, and a post-wizard checklist for distributing copies and making the directive findable in a crisis.
 - **988 Suicide & Crisis Lifeline** persistent on every screen.
 
-## Platforms
+## Platform
 
-| Platform | Status | Notes |
-|----------|--------|-------|
-| **Web** | Available now | [onica5000.github.io/MHAD](https://onica5000.github.io/MHAD/) — public mode only |
-| **Android** | Builds locally | APK available |
-| **Windows** | Builds locally | `.exe` available |
-| **iOS** | Compiles on CI (Codemagic) | Requires Apple Developer account for distribution |
-| **macOS** | Compiles on CI (Codemagic) | Requires Apple Developer account for notarization |
+PA MHAD is a **web app** — [onica5000.github.io/MHAD](https://onica5000.github.io/MHAD/), in Chrome or Edge on a computer or a phone. It is the only version; there is no separate app in an app store.
+
+The Android, iOS, macOS and Windows targets stay in the source tree but are postponed indefinitely and are not distributed.
 
 ## Privacy, security, and legal posture
 
@@ -73,9 +69,7 @@ For assistance with your rights under PA Act 194:
 ### Prerequisites
 
 - [Flutter](https://flutter.dev/docs/get-started/install) 3.47.9+ / Dart 3.13.7+
-- Android SDK (for Android builds)
-- Xcode (iOS/macOS builds — macOS only, or via Codemagic CI)
-- Visual Studio with C++ tools (Windows builds)
+- Only for the postponed native targets: Android SDK, Xcode (macOS), Visual Studio with C++ tools (Windows)
 
 ### Build commands
 
@@ -85,14 +79,12 @@ flutter pub get
 # Re-run after any database schema change
 flutter pub run build_runner build --delete-conflicting-outputs
 
-# Per-platform builds
-flutter build apk --debug                                # Android (debug)
-flutter build apk --release --obfuscate \
-  --split-debug-info=build/debug-info                    # Android (release, obfuscated)
-flutter build web                                        # Web
-flutter build windows                                    # Windows
-flutter build ios --no-codesign                          # iOS (verification only)
-flutter build macos --debug                              # macOS
+# The web app (what ships; CI adds --pwa-strategy=none --source-maps)
+flutter build web --release --base-href "/MHAD/"   # run from PowerShell
+
+# Postponed native targets: they still build, but are not distributed
+flutter build apk --debug
+flutter build windows
 
 # Tests + analysis
 flutter test
