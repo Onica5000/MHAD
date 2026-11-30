@@ -8,6 +8,8 @@ library;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'form_lang.dart';
+
 /// Draft export modes. A draft prints a light per-page watermark so a copy
 /// can be sent out while the user keeps the signed paper original.
 enum DraftMode {
@@ -25,7 +27,9 @@ enum DraftMode {
 /// header/metadata agree with what the user ticked. Empty for a final copy, so
 /// a "Final copy" prints with NO "DRAFT — UNSIGNED" marker. The print-type
 /// checkboxes — not the saved directive status — decide this.
-String draftLabel(DraftMode mode) => switch (mode) {
+String draftLabel(DraftMode mode) => isReferenceCopy
+    ? 'TRADUCCIÓN DE REFERENCIA'
+    : switch (mode) {
       DraftMode.finalCopy => '',
       DraftMode.draftGeneral => 'DRAFT — UNSIGNED',
       DraftMode.draftSignedAvailable => 'DRAFT — signed copy on file',
@@ -35,7 +39,9 @@ String draftLabel(DraftMode mode) => switch (mode) {
 /// empty widget for [DraftMode.finalCopy]. Used as a MultiPage background, so
 /// it repeats on every page behind the form content.
 pw.Widget draftWatermark(DraftMode mode) {
-  final text = switch (mode) {
+  final text = isReferenceCopy
+      ? 'TRADUCCIÓN — NO FIRMAR'
+      : switch (mode) {
     DraftMode.finalCopy => '',
     DraftMode.draftGeneral => 'DRAFT — not the signed copy',
     DraftMode.draftSignedAvailable =>
@@ -302,7 +308,7 @@ pw.Widget initialRow(String text, {bool highlighted = false}) {
               ),
             ),
             pw.SizedBox(height: 1),
-            pw.Text('INITIALS', style: pw.TextStyle(fontSize: 6, color: kDarkGrey)),
+            pw.Text(tr('INITIALS', 'INICIALES'), style: pw.TextStyle(fontSize: 6, color: kDarkGrey)),
           ],
         ),
         pw.SizedBox(width: 6),
@@ -320,16 +326,23 @@ pw.Widget signatureBlock(String label, {String? name, String? address}) {
     children: [
       pw.Text(label, style: labelStyle()),
       pw.SizedBox(height: _kLineLabelGap),
-      pw.Container(
-        width: double.infinity,
-        decoration: const pw.BoxDecoration(
-          border: pw.Border(bottom: pw.BorderSide(color: kBlack, width: 0.5)),
+      // The reference copy is never signed: no line, just where to sign.
+      if (isReferenceCopy)
+        pw.Text(referenceSignHere,
+            style: pw.TextStyle(
+                fontSize: 9, fontStyle: pw.FontStyle.italic, color: kDarkGrey))
+      else
+        pw.Container(
+          width: double.infinity,
+          decoration: const pw.BoxDecoration(
+            border: pw.Border(bottom: pw.BorderSide(color: kBlack, width: 0.5)),
+          ),
+          height: _kLineHeight,
         ),
-        height: _kLineHeight,
-      ),
       pw.SizedBox(height: _kLineTrailing),
-      if (name != null && name.isNotEmpty) dataLine('Name', name),
-      if (address != null && address.isNotEmpty) dataLine('Address', address),
+      if (name != null && name.isNotEmpty) dataLine(tr('Name', 'Nombre'), name),
+      if (address != null && address.isNotEmpty)
+        dataLine(tr('Address', 'Dirección'), address),
     ],
   );
 }
@@ -354,7 +367,8 @@ pw.Widget pageHeader(String formTitle) {
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
           children: [
             pw.Text(
-              'PENNSYLVANIA MENTAL HEALTH ADVANCE DIRECTIVE',
+              tr('PENNSYLVANIA MENTAL HEALTH ADVANCE DIRECTIVE',
+                  'DIRECTIVA ANTICIPADA DE SALUD MENTAL DE PENSILVANIA'),
               style: pw.TextStyle(
                 fontSize: 8,
                 fontWeight: pw.FontWeight.bold,
@@ -374,12 +388,17 @@ pw.Widget pageHeader(String formTitle) {
       pw.Padding(
         padding: const pw.EdgeInsets.only(top: 2),
         child: pw.Text(
-          'Pennsylvania Act 194 of 2004 · effective January 29, 2005 · '
-          'valid two years from execution unless you are incapable when it '
-          'would expire (then it remains in effect until capacity returns).',
+          tr(
+              'Pennsylvania Act 194 of 2004 · effective January 29, 2005 · '
+              'valid two years from execution unless you are incapable when it '
+              'would expire (then it remains in effect until capacity returns).',
+              'Ley 194 de 2004 de Pensilvania (Act 194) · vigente desde el 29 de enero de '
+              '2005 · válida por dos años desde su firma, salvo que usted sea incapaz cuando '
+              'vencería (entonces sigue en vigor hasta que recupere la capacidad).'),
           style: pw.TextStyle(fontSize: 6, color: kDarkGrey),
         ),
       ),
+      if (isReferenceCopy) referenceBanner(),
       pw.SizedBox(height: 4),
     ],
   );
@@ -394,7 +413,8 @@ pw.Widget pageFooter(String footerText) {
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
         children: [
           pw.Text(
-            'Disabilities Law Project 2005. All Rights Reserved.',
+            tr('Disabilities Law Project 2005. All Rights Reserved.',
+                'Traducción de referencia del formulario del Disabilities Law Project (2005)'),
             style: pw.TextStyle(fontSize: 6.5, color: kDarkGrey),
           ),
           pw.Text(
@@ -432,11 +452,11 @@ pw.Widget medTableHeader() {
       children: [
         pw.Expanded(
           flex: 3,
-          child: pw.Text('Medication', style: boldStyle(fontSize: 10)),
+          child: pw.Text(tr('Medication', 'Medicamento'), style: boldStyle(fontSize: 10)),
         ),
         pw.Expanded(
           flex: 4,
-          child: pw.Text('Reason', style: boldStyle(fontSize: 10)),
+          child: pw.Text(tr('Reason', 'Motivo'), style: boldStyle(fontSize: 10)),
         ),
       ],
     ),
@@ -451,15 +471,15 @@ pw.Widget medTableHeaderThree() {
       children: [
         pw.Expanded(
           flex: 3,
-          child: pw.Text('Medication', style: boldStyle(fontSize: 10)),
+          child: pw.Text(tr('Medication', 'Medicamento'), style: boldStyle(fontSize: 10)),
         ),
         pw.Expanded(
           flex: 3,
-          child: pw.Text('Limitation', style: boldStyle(fontSize: 10)),
+          child: pw.Text(tr('Limitation', 'Limitación'), style: boldStyle(fontSize: 10)),
         ),
         pw.Expanded(
           flex: 4,
-          child: pw.Text('Reason', style: boldStyle(fontSize: 10)),
+          child: pw.Text(tr('Reason', 'Motivo'), style: boldStyle(fontSize: 10)),
         ),
       ],
     ),
@@ -558,6 +578,12 @@ pw.Widget medTable(
 // ---------------------------------------------------------------------------
 
 String monthName(int month) {
+  if (isReferenceCopy) {
+    return const [
+      '', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+      'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+    ][month];
+  }
   const months = [
     '',
     'January',
@@ -579,8 +605,65 @@ String monthName(int month) {
 /// Format execution date string per official form.
 String formatExecDate(int? executionDateMs) {
   if (executionDateMs == null) {
-    return '________ day of (month)_____________, (year)_______________';
+    return tr('________ day of (month)_____________, (year)_______________',
+        'día ________ de (mes) _____________ de (año) _______________');
   }
   final d = DateTime.fromMillisecondsSinceEpoch(executionDateMs);
-  return '${d.day} day of ${monthName(d.month)}, ${d.year}';
+  return tr('${d.day} day of ${monthName(d.month)}, ${d.year}',
+      'día ${d.day} de ${monthName(d.month)} de ${d.year}');
 }
+
+// ---------------------------------------------------------------------------
+// Spanish reference copy (V5-C3): marked on every page, never signed
+// ---------------------------------------------------------------------------
+
+/// Where a signature or initials line would be on the reference copy.
+const String referenceSignHere =
+    '(No firme aquí. Firme solo el formulario en inglés.)';
+
+/// The band under the page header on every page of the reference copy.
+pw.Widget referenceBanner() => pw.Container(
+      width: double.infinity,
+      margin: const pw.EdgeInsets.only(top: 3),
+      padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      decoration: pw.BoxDecoration(
+        color: PdfColors.amber50,
+        border: pw.Border.all(color: PdfColors.amber800, width: 0.6),
+      ),
+      child: pw.Text(
+        'TRADUCCIÓN DE REFERENCIA. El documento legal es el formulario en inglés. '
+        'No firme ni ponga sus iniciales en esta copia.',
+        style: pw.TextStyle(
+            fontSize: 7.5, fontWeight: pw.FontWeight.bold, color: kBlack),
+      ),
+    );
+
+/// The reference copy's opening note, above the form title.
+List<pw.Widget> referenceCopyNotice() => [
+      pw.Container(
+        width: double.infinity,
+        padding: const pw.EdgeInsets.all(8),
+        decoration: pw.BoxDecoration(
+          color: PdfColors.amber50,
+          border: pw.Border.all(color: PdfColors.amber800, width: 0.8),
+        ),
+        child: pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Text('COPIA DE REFERENCIA EN ESPAÑOL', style: boldStyle(fontSize: 11)),
+            pw.SizedBox(height: 3),
+            pw.Text(
+              'Esta es una traducción de su directiva para que usted y otras personas que '
+              'hablan español la entiendan. El documento legal es el formulario en inglés: es '
+              'el que usted firma ante dos testigos y el que deben seguir sus proveedores. No '
+              'firme esta copia. Si hay alguna diferencia entre esta traducción y el formulario '
+              'en inglés, prevalece el inglés. Los nombres de medicamentos y diagnósticos, y lo '
+              'que usted escribió con sus propias palabras, aparecen tal como están en el '
+              'formulario en inglés.',
+              style: bodyStyle(fontSize: 10),
+            ),
+          ],
+        ),
+      ),
+      pw.SizedBox(height: 10),
+    ];

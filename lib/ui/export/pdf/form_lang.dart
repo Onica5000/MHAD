@@ -33,3 +33,10 @@ T inFormLang<T>(FormLang lang, T Function() body) =>
 /// The [en] text, or [es] while building the Spanish reference copy. Both
 /// sit side by side at each use, so a reviewer reads them together.
 String tr(String en, String es) => isReferenceCopy ? es : en;
+
+/// Page callbacks (header, footer, background, body) are called later, when
+/// the document is laid out and saved, outside the zone that built the
+/// pages. Wrap each one with this so it keeps the form language it was
+/// created under. A plain pass-through for the English pages.
+R Function(A) keepFormLang<A, R>(R Function(A) callback) =>
+    Zone.current.bindUnaryCallback(callback);

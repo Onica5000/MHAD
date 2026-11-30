@@ -15,6 +15,8 @@ import 'package:mhad/domain/model/directive.dart';
 import 'package:mhad/ui/export/pdf/pdf_layout.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'form_lang.dart';
+
 // medicationWithDosage moved to a shared util; re-exported here so the PDF
 // builders that import this file keep resolving it unchanged.
 export 'package:mhad/utils/medication_display.dart';
@@ -135,14 +137,14 @@ List<pw.Widget> experiencedSideEffectsBlocks(String? sideEffectsJson) {
     final serious = raw['serious'] == true;
     final buf = StringBuffer('• $effect');
     if (med.isNotEmpty) buf.write(' ($med)');
-    if (adl.isNotEmpty) buf.write(' — may affect: $adl');
-    if (serious) buf.write(' — flagged to discuss with my doctor');
+    if (adl.isNotEmpty) buf.write(tr(' — may affect: $adl', ' — puede afectar: $adl'));
+    if (serious) buf.write(tr(' — flagged to discuss with my doctor', ' — marcado para hablarlo con mi médico'));
     lines.add(buf.toString());
   }
   if (lines.isEmpty) return const [];
   return [
     dataBlock(
-      'Medication side effects I am currently experiencing:',
+      tr('Medication side effects I am currently experiencing:', 'Efectos secundarios de medicamentos que tengo actualmente:'),
       lines.join('\n'),
       lines: lines.length.clamp(1, 12),
     ),
@@ -243,17 +245,22 @@ pw.Widget signOnBehalfBlock(String formTypeDescription) {
     children: [
       pw.SizedBox(height: 10),
       pw.Text(
-        'If the principal making this $formTypeDescription is unable to sign '
+        tr('If the principal making this $formTypeDescription is unable to sign '
         'this document, another individual may sign on behalf of and at the '
         'direction of the principal. An agent or a person signing on behalf '
-        'of the principal may not also be a witness.',
+        'of the principal may not also be a witness.', 'Si la persona que hace $formTypeDescription no puede firmar este documento, otra persona puede firmar en su nombre y bajo su dirección. Un agente, o una persona que firme en nombre de quien hace el documento, no puede ser también testigo.'),
         style: bodyStyle(),
       ),
       pw.SizedBox(height: 6),
-      blankLine('Signature of person signing on my behalf'),
-      blankLine('Name of Person'),
-      blankLine('Address'),
-      twoCol(blankLine('City, State, Zip Code'), blankLine('Phone Number')),
+      // The reference copy is never signed (signatureBlock prints where to
+      // sign instead of a line).
+      if (isReferenceCopy)
+        signatureBlock('Firma de la persona que firma en mi nombre')
+      else
+        blankLine('Signature of person signing on my behalf'),
+      blankLine(tr('Name of Person', 'Nombre de la persona')),
+      blankLine(tr('Address', 'Dirección')),
+      twoCol(blankLine(tr('City, State, Zip Code', 'Ciudad, estado, código postal')), blankLine(tr('Phone Number', 'Número de teléfono'))),
     ],
   );
 }
@@ -276,8 +283,8 @@ pw.Widget witnessDetailBlock(
   return pw.Column(
     crossAxisAlignment: pw.CrossAxisAlignment.start,
     children: [
-      dataLine('Name of Witness', name ?? ''),
-      dataLine('Date Signed', dateStr),
+      dataLine(tr('Name of Witness', 'Nombre del testigo'), name ?? ''),
+      dataLine(tr('Date Signed', 'Fecha de la firma'), dateStr),
       pw.SizedBox(height: 6),
     ],
   );
@@ -322,10 +329,10 @@ pw.Widget diagnosisList(List<dynamic> diagnoses) {
     crossAxisAlignment: pw.CrossAxisAlignment.start,
     children: [
       if (psychiatric.isNotEmpty)
-        buildGroup('Psychiatric Diagnoses (ICD-10)', psychiatric),
-      if (medical.isNotEmpty) buildGroup('Medical Diagnoses (ICD-10)', medical),
+        buildGroup(tr('Psychiatric Diagnoses (ICD-10)', 'Diagnósticos psiquiátricos (CIE-10)'), psychiatric),
+      if (medical.isNotEmpty) buildGroup(tr('Medical Diagnoses (ICD-10)', 'Diagnósticos médicos (CIE-10)'), medical),
       if (uncoded.isNotEmpty)
-        buildGroup('Other Diagnoses', uncoded, showCode: false),
+        buildGroup(tr('Other Diagnoses', 'Otros diagnósticos'), uncoded, showCode: false),
       pw.SizedBox(height: 2),
     ],
   );
@@ -356,8 +363,8 @@ pw.Widget facilityList(String raw) {
         child: pw.Column(
           crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
-            dataLine('Name', name),
-            if (loc.isNotEmpty) dataLine('Address', loc),
+            dataLine(tr('Name', 'Nombre'), name),
+            if (loc.isNotEmpty) dataLine(tr('Address', 'Dirección'), loc),
           ],
         ),
       );
@@ -370,14 +377,14 @@ pw.Widget facilityList(String raw) {
 /// Returns null when nothing is set, so callers can skip the block entirely.
 String? formatRoomPreferences(DirectivePref? prefs) {
   if (prefs == null) return null;
-  const labels = <String, String>{
-    'singleRoom': 'Single room',
-    'windowIfPossible': 'Window if possible',
-    'quietFloor': 'Quiet floor',
-    'sameGenderRoommate': 'Same-gender roommate',
-    'noRoommate': 'No roommate',
-    'transAffirmingStaff': 'Trans-affirming staff',
-    'lowStimulationUnit': 'Low-stimulation unit',
+  final labels = <String, String>{
+    'singleRoom': tr('Single room', 'Habitación individual'),
+    'windowIfPossible': tr('Window if possible', 'Con ventana si es posible'),
+    'quietFloor': tr('Quiet floor', 'Piso tranquilo'),
+    'sameGenderRoommate': tr('Same-gender roommate', 'Compañero de habitación del mismo género'),
+    'noRoommate': tr('No roommate', 'Sin compañero de habitación'),
+    'transAffirmingStaff': tr('Trans-affirming staff', 'Personal que respete a las personas trans'),
+    'lowStimulationUnit': tr('Low-stimulation unit', 'Unidad de baja estimulación'),
   };
   final ids = prefs.roomPreferences
       .split(',')
@@ -388,7 +395,7 @@ String? formatRoomPreferences(DirectivePref? prefs) {
     var label = labels[id] ?? id;
     if (id == 'sameGenderRoommate') {
       final match = _roommateMatchLabel(prefs.roommateGenderMatch);
-      if (match != null) label = '$label (match with: $match)';
+      if (match != null) label = tr('$label (match with: $match)', '$label (compartir con: $match)');
     }
     chips.add(label);
   }
@@ -405,11 +412,11 @@ String? _roommateMatchLabel(String raw) {
   if (v.isEmpty) return null;
   switch (v) {
     case 'women':
-      return 'Women';
+      return tr('Women', 'Mujeres');
     case 'men':
-      return 'Men';
+      return tr('Men', 'Hombres');
     case 'sameAsIdentity':
-      return 'Same as my gender identity';
+      return tr('Same as my gender identity', 'Del mismo género con el que me identifico');
   }
   if (v.startsWith('specify:')) {
     final t = v.substring('specify:'.length).trim();
