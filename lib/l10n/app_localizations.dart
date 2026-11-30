@@ -6734,6 +6734,18 @@ abstract class AppLocalizations {
   /// **'Blank pages for handwritten notes'**
   String get exportBlankPagesForHandwrittenNotes;
 
+  /// Export option: append a Spanish translation of the filled-in official form (reference only).
+  ///
+  /// In en, this message translates to:
+  /// **'Spanish copy for reference'**
+  String get exportSpanishReferenceCopy;
+
+  /// Under the Spanish-copy option: the English form stays the legal document.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds a Spanish translation of your filled-in form at the end. Sign only the English form — it is the legal document.'**
+  String get exportSpanishReferenceCopyHelp;
+
   /// No description provided for @exportOpenThePdfDirectiveIn.
   ///
   /// In en, this message translates to:

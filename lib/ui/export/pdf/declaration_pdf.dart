@@ -8,6 +8,8 @@ import 'package:mhad/data/database/app_database.dart';
 import 'package:mhad/domain/model/directive.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'form_lang.dart';
+
 import 'pdf_form_sections.dart';
 import 'pdf_form_text.dart';
 import 'pdf_helpers.dart';
@@ -44,12 +46,15 @@ List<pw.Page> buildDeclarationPages({
       pageTheme: pw.PageTheme(
         pageFormat: kPageFormat,
         margin: pageMargins,
-        buildBackground: (ctx) => draftWatermark(draftMode),
+        buildBackground: keepFormLang((ctx) => draftWatermark(draftMode)),
       ),
-      header: (ctx) => pageHeader(formTitle),
-      footer: (ctx) =>
-          pageFooter('Page ${ctx.pageNumber} of ${ctx.pagesCount}'),
-      build: (ctx) => [
+      header: keepFormLang((ctx) => pageHeader(formTitle)),
+      footer: keepFormLang((ctx) => pageFooter(tr(
+          'Page ${ctx.pageNumber} of ${ctx.pagesCount}',
+          'Página ${ctx.pageNumber} de ${ctx.pagesCount}'))),
+      build: keepFormLang((ctx) => [
+        // Spanish reference copy only: what this copy is (V5-C3).
+        if (isReferenceCopy) ...referenceCopyNotice(),
         ...formTitleBlock(ft.titleLines),
         ...introBlock(ft.introParagraphs(name)),
         ...dobBlock(directive),
@@ -65,15 +70,15 @@ List<pw.Page> buildDeclarationPages({
         pw.SizedBox(height: 8),
 
         // B. Treatment preferences
-        partHeader('B. Treatment preferences'),
-        pw.Text('1. Choice of treatment facility', style: boldStyle()),
+        partHeader(tr('B. Treatment preferences', 'B. Preferencias de tratamiento')),
+        pw.Text(tr('1. Choice of treatment facility', '1. Elección del centro de tratamiento'), style: boldStyle()),
         pw.SizedBox(height: 4),
         ...facilitySection(prefs),
         ...roomPreferencesBlock(prefs),
         pw.SizedBox(height: 8),
 
         pw.Text(
-          '2. Preferences regarding medications for psychiatric treatment.',
+          tr('2. Preferences regarding medications for psychiatric treatment.', '2. Preferencias sobre los medicamentos para el tratamiento psiquiátrico.'),
           style: boldStyle(),
         ),
         pw.SizedBox(height: 4),
@@ -88,21 +93,21 @@ List<pw.Page> buildDeclarationPages({
         pw.SizedBox(height: 6),
 
         ...procedureConsentSection(
-          header: '3. Preferences regarding electroconvulsive therapy (ECT).',
+          header: tr('3. Preferences regarding electroconvulsive therapy (ECT).', '3. Preferencias sobre la terapia electroconvulsiva (TEC).'),
           kind: ProcedureKind.ect,
           prefs: prefs,
           withDesignatedAgentRow: false,
         ),
         pw.SizedBox(height: 6),
         ...procedureConsentSection(
-          header: '4. Preferences for experimental studies.',
+          header: tr('4. Preferences for experimental studies.', '4. Preferencias sobre estudios experimentales.'),
           kind: ProcedureKind.experimental,
           prefs: prefs,
           withDesignatedAgentRow: false,
         ),
         pw.SizedBox(height: 6),
         ...procedureConsentSection(
-          header: '5. Preferences for drug trials.',
+          header: tr('5. Preferences for drug trials.', '5. Preferencias sobre ensayos de medicamentos.'),
           kind: ProcedureKind.drugTrial,
           prefs: prefs,
           withDesignatedAgentRow: false,
@@ -132,7 +137,7 @@ List<pw.Page> buildDeclarationPages({
         // (Declaration-only skips the People I Trust step), so the
         // `sameAsPrimary` / `sameAsAlternate` choices cannot resolve here;
         // the helper falls through to blank lines for the court to fill in.
-        partHeader('E. Preference as to a court-appointed guardian'),
+        partHeader(tr('E. Preference as to a court-appointed guardian', 'E. Preferencia en cuanto a un tutor nombrado por el tribunal')),
         ...guardianSection(
           guardian: guardian,
           agents: const [],
@@ -141,7 +146,7 @@ List<pw.Page> buildDeclarationPages({
         pw.SizedBox(height: 8),
 
         // F. Execution
-        partHeader('F. Execution'),
+        partHeader(tr('F. Execution', 'F. Firma')),
         ...executionSection(
           directive: directive,
           makingSentence: ft.executionSentence(dateStr),
@@ -152,7 +157,7 @@ List<pw.Page> buildDeclarationPages({
           extraGapAfterSentence: false,
           withWitnessLabel: false,
         ),
-      ],
+      ]),
     ),
   ];
 }

@@ -301,4 +301,34 @@ void main() {
       expect(blank, isNotEmpty);
     }
   });
+
+  // The English form + its Spanish reference copy (V5-C3). Written to a
+  // separate folder so the English baseline gate above is unaffected; check
+  // the Spanish pages by eye (or pdftotext) after a wording change.
+  test('render the Spanish reference copy for all three forms', () async {
+    Directory('build/_pdfcmp_es').createSync(recursive: true);
+    for (final type in FormType.values) {
+      final bytes = await PdfGenerator(
+        includeCombined: type == FormType.combined,
+        includeDeclaration: type == FormType.declaration,
+        includePoa: type == FormType.poa,
+        includeSpanishReference: true,
+      ).generate(
+        directive: filledDirective(type),
+        agents: type == FormType.declaration ? const [] : agents,
+        prefs: prefs,
+        additional: additional,
+        guardian: guardian,
+        medications: medications,
+        witnesses: witnesses,
+        diagnoses: const [],
+        allergies: allergies,
+      );
+      final path = 'build/_pdfcmp_es/filled_${type.name}_with_spanish.pdf';
+      File(path).writeAsBytesSync(bytes);
+      // ignore: avoid_print
+      print('WROTE $path (${bytes.length} bytes)');
+      expect(bytes, isNotEmpty);
+    }
+  });
 }

@@ -97,6 +97,15 @@ This regenerates `app_database.g.dart`.
 - Use `pdf` package coordinate-based drawing for pixel-perfect layout
 - One renderer for all three form types (layout differences handled in code)
 - Dynamic text expansion: measure text, expand box, shift content down
+- **Spanish reference copy** (owner, 2026-11-29; `PdfGenerator.includeSpanishReference`, on by
+  default when the app is in Spanish): the filled-in form translated, appended after
+  everything else, marked on every page, no signature lines. Every form string is
+  `tr(en, es)` (`form_lang.dart`, a Zone value; page callbacks wrapped in `keepFormLang`).
+  Translated from the English canon with `docs/SPANISH_STYLE.md` terms — never the 2008 PA
+  DHS Spanish edition (`docs/PA MHAD - Spanish.pdf`; it changes legal rules). The English
+  must stay pixel-identical: `flutter test test/render_pdf_tool_test.dart` +
+  `python tool/pdf_compare.py diff`; the Spanish copies land in `build/_pdfcmp_es/`
+  (`spanish_reference_copy_test`)
 
 ## AI — copy-and-paste handoff (what users see; user decision 2026-11-17)
 No API key in view: the person copies MHAD's instructions into ChatGPT / Claude / Gemini /
@@ -231,8 +240,8 @@ the Learn articles (as `main()` does) and makes `ArtImage` paint placeholders.
   AI’s own notes and suggestions (the handoff envelope asks for them in that language), text
   Autofill writes INTO the directive (`autofill*` keys). Their own words stay as written.
   English only where it can’t be otherwise yet: the official PDF form (verbatim statutory
-  text — PA DHS publishes an official Spanish edition, `docs/PA MHAD - Spanish.pdf`, 2008,
-  not used yet: it differs significantly from the English, which stays canon), medication / allergy / diagnosis names (English-only lookups), AI prompts
+  text; it is the signed legal document — Export can append a Spanish reference copy, see
+  *PDF Generation*), medication / allergy / diagnosis names (English-only lookups), AI prompts
   (AI-facing), data-file formats, the owner-only admin screen, logs, proper names. The
   app-made PDF pages (attachments, legal summary, notes, wallet card) are still English.
 - **Spanish style** (terms, typography, names): `docs/SPANISH_STYLE.md`, one source for

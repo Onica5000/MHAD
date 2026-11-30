@@ -54,6 +54,13 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
   bool _includeNotes = false;
   bool _isGenerating = false;
 
+  /// The person's own choice for the Spanish reference copy; null until
+  /// they touch it, so it follows the app language (on in Spanish).
+  bool? _spanishReferenceChoice;
+  bool get _includeSpanishReference =>
+      _spanishReferenceChoice ??
+      Localizations.localeOf(context).languageCode == 'es';
+
   /// Whether the "editable copy" download is obfuscated (default) or plaintext.
 
   /// Printed-copy types to produce. The user can tick more than one and get a
@@ -268,6 +275,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
           includeNotes: _includeNotes,
           draftMode: mode,
           legalLanguage: _legalLanguage,
+          includeSpanishReference: _includeSpanishReference,
         );
         final bytes = await runInBackground(() => generator.generate(
           directive: directive,
@@ -332,6 +340,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       includeNotes: _includeNotes,
       draftMode: _previewMode,
       legalLanguage: _legalLanguage,
+      includeSpanishReference: _includeSpanishReference,
     );
     return runInBackground(() => generator.generate(
           directive: _directive!,
@@ -354,6 +363,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         _includePoa,
         _includeSupplementary,
         _includeNotes,
+        _includeSpanishReference,
         _directive?.updatedAt,
       ].join('|');
 
@@ -549,6 +559,15 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
           subtitle: context.l10n.exportBlankPagesForHandwrittenNotes,
           value: _includeNotes,
           onChanged: (v) => setState(() => _includeNotes = v ?? false),
+        ),
+        // A Spanish translation of the filled-in form, for reference only:
+        // the English form is the legal document (V5-C3).
+        _FormCheckbox(
+          title: context.l10n.exportSpanishReferenceCopy,
+          subtitle: context.l10n.exportSpanishReferenceCopyHelp,
+          value: _includeSpanishReference,
+          onChanged: (v) =>
+              setState(() => _spanishReferenceChoice = v ?? false),
         ),
         // Blank official forms (any of the three types) — for filling in by
         // hand; separate from this directive's data.
@@ -1109,6 +1128,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         includeSupplementary: _includeSupplementary,
         includeNotes: _includeNotes,
         draftMode: _previewMode,
+        includeSpanishReference: _includeSpanishReference,
       );
       final pdfBytes = await runInBackground(() => generator.generate(
             directive: _directive!,

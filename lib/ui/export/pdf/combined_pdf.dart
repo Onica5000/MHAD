@@ -9,6 +9,8 @@ import 'package:mhad/domain/agent_ext.dart';
 import 'package:mhad/domain/model/directive.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'form_lang.dart';
+
 import 'pdf_form_sections.dart';
 import 'pdf_form_text.dart';
 import 'pdf_helpers.dart';
@@ -50,15 +52,18 @@ List<pw.Page> buildCombinedPages({
       pageTheme: pw.PageTheme(
         pageFormat: kPageFormat,
         margin: pageMargins,
-        buildBackground: (ctx) => draftWatermark(draftMode),
+        buildBackground: keepFormLang((ctx) => draftWatermark(draftMode)),
       ),
-      header: (ctx) => pageHeader(formTitle),
-      footer: (ctx) =>
-          pageFooter('Page ${ctx.pageNumber} of ${ctx.pagesCount}'),
-      build: (ctx) => [
+      header: keepFormLang((ctx) => pageHeader(formTitle)),
+      footer: keepFormLang((ctx) => pageFooter(tr(
+          'Page ${ctx.pageNumber} of ${ctx.pagesCount}',
+          'Página ${ctx.pageNumber} de ${ctx.pagesCount}'))),
+      build: keepFormLang((ctx) => [
+        // Spanish reference copy only: what this copy is (V5-C3).
+        if (isReferenceCopy) ...referenceCopyNotice(),
         // ---- Part I (Introduction) ----
         ...formTitleBlock(ft.titleLines),
-        sectionHeader('Part I. Introduction'),
+        sectionHeader(tr('Part I. Introduction', 'Parte I. Introducción')),
         pw.SizedBox(height: 4),
         ...introBlock(ft.introParagraphs(name)),
         ...dobBlock(directive),
@@ -84,12 +89,12 @@ List<pw.Page> buildCombinedPages({
         pw.SizedBox(height: 8),
 
         // ---- Part II — Treatment Preferences ----
-        sectionHeader('Part II. Mental Health Declaration'),
+        sectionHeader(tr('Part II. Mental Health Declaration', 'Parte II. Declaración de Salud Mental')),
         pw.SizedBox(height: 4),
-        partHeader('A. Treatment preferences'),
+        partHeader(tr('A. Treatment preferences', 'A. Preferencias de tratamiento')),
         pw.SizedBox(height: 4),
 
-        pw.Text('1. Choice of treatment facility.', style: boldStyle()),
+        pw.Text(tr('1. Choice of treatment facility.', '1. Elección del centro de tratamiento.'), style: boldStyle()),
         pw.SizedBox(height: 4),
         ...facilitySection(prefs),
         pw.SizedBox(height: 8),
@@ -97,7 +102,7 @@ List<pw.Page> buildCombinedPages({
         if (formatRoomPreferences(prefs) != null) pw.SizedBox(height: 8),
 
         pw.Text(
-          '2. Preferences regarding medications for psychiatric treatment',
+          tr('2. Preferences regarding medications for psychiatric treatment', '2. Preferencias sobre los medicamentos para el tratamiento psiquiátrico'),
           style: boldStyle(),
         ),
         pw.SizedBox(height: 4),
@@ -112,21 +117,21 @@ List<pw.Page> buildCombinedPages({
         pw.SizedBox(height: 8),
 
         ...procedureConsentSection(
-          header: '3. Preferences for electroconvulsive therapy (ECT)',
+          header: tr('3. Preferences for electroconvulsive therapy (ECT)', '3. Preferencias sobre la terapia electroconvulsiva (TEC)'),
           kind: ProcedureKind.ect,
           prefs: prefs,
           withDesignatedAgentRow: true,
         ),
         pw.SizedBox(height: 6),
         ...procedureConsentSection(
-          header: '4. Preferences for experimental studies',
+          header: tr('4. Preferences for experimental studies', '4. Preferencias sobre estudios experimentales'),
           kind: ProcedureKind.experimental,
           prefs: prefs,
           withDesignatedAgentRow: true,
         ),
         pw.SizedBox(height: 6),
         ...procedureConsentSection(
-          header: '5. Preferences for drug trials',
+          header: tr('5. Preferences for drug trials', '5. Preferencias sobre ensayos de medicamentos'),
           kind: ProcedureKind.drugTrial,
           prefs: prefs,
           withDesignatedAgentRow: true,
@@ -141,7 +146,7 @@ List<pw.Page> buildCombinedPages({
         pw.SizedBox(height: 8),
 
         // ---- Part III — Power of Attorney ----
-        sectionHeader('Part III. Mental Health Care Power of Attorney'),
+        sectionHeader(tr('Part III. Mental Health Care Power of Attorney', 'Parte III. Poder de Atención de Salud Mental')),
         pw.SizedBox(height: 4),
         pw.Text(ft.poaPartIntro(name)!, style: bodyStyle()),
         pw.SizedBox(height: 8),
@@ -160,27 +165,27 @@ List<pw.Page> buildCombinedPages({
         pw.SizedBox(height: 8),
 
         // ---- Part III C (Authority) ----
-        partHeader('C. Authority granted to my mental health care agent'),
+        partHeader(tr('C. Authority granted to my mental health care agent', 'C. Autoridad otorgada a mi agente de atención de salud mental')),
         pw.Text(ft.authorityPreamble, style: bodyStyle()),
         pw.SizedBox(height: 6),
         if (prefs != null) ...[
           ...medicationAuthorityBlock(prefs),
           ...procedureAgentAuthoritySection(
-            header: '2. Preferences regarding electroconvulsive therapy (ECT).',
+            header: tr('2. Preferences regarding electroconvulsive therapy (ECT).', '2. Preferencias sobre la terapia electroconvulsiva (TEC).'),
             kind: ProcedureKind.ect,
             prefs: prefs,
             gapAfterHeader: 2,
           ),
           pw.SizedBox(height: 4),
           ...procedureAgentAuthoritySection(
-            header: '3. Preferences for experimental studies.',
+            header: tr('3. Preferences for experimental studies.', '3. Preferencias sobre estudios experimentales.'),
             kind: ProcedureKind.experimental,
             prefs: prefs,
             gapAfterHeader: 2,
           ),
           pw.SizedBox(height: 4),
           ...procedureAgentAuthoritySection(
-            header: '4. Preferences regarding drug trials.',
+            header: tr('4. Preferences regarding drug trials.', '4. Preferencias sobre ensayos de medicamentos.'),
             kind: ProcedureKind.drugTrial,
             prefs: prefs,
             gapAfterHeader: 2,
@@ -190,9 +195,9 @@ List<pw.Page> buildCombinedPages({
         pw.SizedBox(height: 8),
 
         // ---- Part IV — Guardian ----
-        sectionHeader('PART IV. Nominating a Guardian'),
+        sectionHeader(tr('PART IV. Nominating a Guardian', 'PARTE IV. Nominación de un tutor')),
         pw.SizedBox(height: 4),
-        partHeader('A. Preference as to a court-appointed guardian'),
+        partHeader(tr('A. Preference as to a court-appointed guardian', 'A. Preferencia en cuanto a un tutor nombrado por el tribunal')),
         ...guardianSection(
           guardian: guardian,
           agents: agents,
@@ -201,7 +206,7 @@ List<pw.Page> buildCombinedPages({
         pw.SizedBox(height: 8),
 
         // ---- Part V — Execution ----
-        sectionHeader('PART V. Execution'),
+        sectionHeader(tr('PART V. Execution', 'PARTE V. Firma')),
         pw.SizedBox(height: 6),
         ...executionSection(
           directive: directive,
@@ -213,7 +218,7 @@ List<pw.Page> buildCombinedPages({
           extraGapAfterSentence: true,
           withWitnessLabel: true,
         ),
-      ],
+      ]),
     ),
   ];
 }
