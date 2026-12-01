@@ -24,7 +24,7 @@ import 'package:mhad/ui/widgets/design/directive_status_style.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/status_pill.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 import 'package:mhad/ui/progress/progress_gate.dart';
 
 /// Past directive detail (v2 prototype `m-past`).
@@ -42,23 +42,26 @@ class PastDirectiveDetailScreen extends ConsumerWidget {
     final isPrivate =
         ref.watch(privacyModeNotifierProvider).isPrivate;
     final directiveAsync = ref.watch(directiveByIdProvider(directiveId));
+    final back = BackLink(label: context.l10n.homePastDirectives);
+    // Loading, errors and "not found" sit under the back link; a loaded
+    // directive's page places it itself (ReadingPage lines it up with its
+    // panes on a wide window).
+    Widget underBack(Widget child) =>
+        Column(children: [back, Expanded(child: child)]);
 
     return Scaffold(
       backgroundColor: p.scaffoldBackground,
       // Prototype ScrPastDetail (mobile-extra.jsx L186-193) uses CrisisBar
       // compact + an in-body 'Past directives' back link, not a Material
       // AppBar.
-      body: Column(
-        children: [
-          BackLink(label: context.l10n.homePastDirectives),
-          Expanded(
-            child: directiveAsync.when(
-              loading: () => PageLoading(label: context.l10n.pastDirectiveDetailLoadingThisDirective),
+      body: directiveAsync.when(
+              loading: () => underBack(PageLoading(
+                  label: context.l10n.pastDirectiveDetailLoadingThisDirective)),
               // A plain-language failure with a way forward — never the raw
               // exception text (it showed "Unable to load: <stack-ish dump>").
               error: (e, _) {
                 debugPrint('Past directive $directiveId failed to load: $e');
-                return Center(
+                return underBack(Center(
                   child: EmptyState(
                     icon: Icons.error_outline,
                     title: context.l10n.wizardUnableToLoad,
@@ -82,18 +85,16 @@ class PastDirectiveDetailScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
-                );
+                ));
               },
               data: (d) {
                 if (d == null) {
-                  return Center(child: Text(context.l10n.wizardDirectiveNotFound));
+                  return underBack(Center(
+                      child: Text(context.l10n.wizardDirectiveNotFound)));
                 }
-                return _Body(directive: d, isPrivate: isPrivate);
+                return _Body(directive: d, isPrivate: isPrivate, top: back);
               },
             ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -101,7 +102,11 @@ class PastDirectiveDetailScreen extends ConsumerWidget {
 class _Body extends ConsumerWidget {
   final Directive directive;
   final bool isPrivate;
-  const _Body({required this.directive, required this.isPrivate});
+  const _Body(
+      {required this.directive, required this.isPrivate, required this.top});
+
+  /// The page's back link, placed by the [ReadingPage].
+  final Widget top;
 
   /// "Copy to a new directive": a new editable DRAFT with these answers.
   /// restoreFromSnapshot never carries over signatures, witnesses, dates or
@@ -164,38 +169,37 @@ class _Body extends ConsumerWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final statusColor = directiveStatusColor(directive.status, dark: dark);
 
-    return ListView(
-      padding: readingPagePadding(context),
-      children: [
-        StatusPill(
+    return ReadingPage(
+      top: top,
+      // Editorial title — prototype uses "Directive · <YEAR>" with the
+      // year in primary color. Year comes from executionDate if set,
+      // otherwise createdAt as a fallback. When the user's stored name
+      // is on file it goes into the subtitle line for context.
+      // Photo header (a folder from an archive shelf): the title and
+      // the form / signed / expires line, unchanged.
+      intro: PageHero(
+        above: StatusPill(
           label: status,
           foreground: statusColor,
           background: statusColor.withValues(alpha: 0.15),
         ),
-        const SizedBox(height: 12),
-        // Editorial title — prototype uses "Directive · <YEAR>" with the
-        // year in primary color. Year comes from executionDate if set,
-        // otherwise createdAt as a fallback. When the user's stored name
-        // is on file it goes into the subtitle line for context.
-        // Photo header (a folder from an archive shelf): the title and
-        // the form / signed / expires line, unchanged.
-        PageHero(
-          art: AppArt.flowPast,
-          title: _PastDetailTitle(directive: directive),
-          lead: [
-            FormType.values
-                .firstWhere((e) => e.name == directive.formType,
-                    orElse: () => FormType.combined)
-                .label(context.l10n),
-            if (directive.executionDate != null)
-              context.l10n.pastDirectiveSignedOn(formatShortDate(DateTime.fromMillisecondsSinceEpoch(directive.executionDate!))),
-            if (directive.expirationDate != null)
-              directive.status == DirectiveStatus.expired.name
-                  ? context.l10n.pastDirectiveExpiredOn(formatShortDate(DateTime.fromMillisecondsSinceEpoch(directive.expirationDate!)))
-                  : context.l10n.pastDirectiveExpiresOn(formatShortDate(DateTime.fromMillisecondsSinceEpoch(directive.expirationDate!))),
-            ].join(' · '),
-        ),
-        const SizedBox(height: 16),
+        art: AppArt.flowPast,
+        title: _PastDetailTitle(directive: directive),
+        lead: [
+          FormType.values
+              .firstWhere((e) => e.name == directive.formType,
+                  orElse: () => FormType.combined)
+              .label(context.l10n),
+          if (directive.executionDate != null)
+            context.l10n.pastDirectiveSignedOn(formatShortDate(DateTime.fromMillisecondsSinceEpoch(directive.executionDate!))),
+          if (directive.expirationDate != null)
+            directive.status == DirectiveStatus.expired.name
+                ? context.l10n.pastDirectiveExpiredOn(formatShortDate(DateTime.fromMillisecondsSinceEpoch(directive.expirationDate!)))
+                : context.l10n.pastDirectiveExpiresOn(formatShortDate(DateTime.fromMillisecondsSinceEpoch(directive.expirationDate!))),
+          ].join(' · '),
+      ),
+      introGap: 16,
+      children: [
         // Editorial document-preview card — matches prototype ScrPastDetail
         // L204-231 with the FileText icon + filename + "N pages · ~X MB"
         // caption + ghost Preview button, then a 3-column dashed-divider

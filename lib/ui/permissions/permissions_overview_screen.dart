@@ -10,7 +10,7 @@ import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/utils/platform_utils.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// In-app privacy & permissions overview.
 ///
@@ -180,24 +180,21 @@ class PermissionsOverviewScreen extends StatelessWidget {
       // Prototype ScrPermission (mobile-extra2.jsx L114-200) uses CrisisBar
       // + in-body back chevron. The 'Only what we need.' 30pt editorial
       // owns the header in the body.
-      body: Column(children: [
-        const BackLink(),
-        Expanded(child: ListView(
-        padding: readingPagePadding(context),
-        children: [
-          PageHero(
-            art: AppArt.miscPrivacy,
-            eyebrow: l.permissionsOverviewWhatThisAppMayAsk,
-            title: EditorialHeading(
-              text: l.permissionsOverviewOnlyWhatWeNeed,
-            ),
-            lead: web
-                ? (api
-                    ? l.permissionsOverviewWebIntroApi
-                    : l.permissionsOverviewWebIntro)
-                : l.permissionsOverviewPaMhadRequestsSystemPermissions,
+      body: ReadingPage(
+        top: const BackLink(),
+        intro: PageHero(
+          art: AppArt.miscPrivacy,
+          eyebrow: l.permissionsOverviewWhatThisAppMayAsk,
+          title: EditorialHeading(
+            text: l.permissionsOverviewOnlyWhatWeNeed,
           ),
-          const SizedBox(height: 20),
+          lead: web
+              ? (api
+                  ? l.permissionsOverviewWebIntroApi
+                  : l.permissionsOverviewWebIntro)
+              : l.permissionsOverviewPaMhadRequestsSystemPermissions,
+        ),
+        children: [
           for (final (i, c) in cards.indexed) ...[
             if (i > 0) const SizedBox(height: 12),
             _PermissionCard(
@@ -228,8 +225,7 @@ class PermissionsOverviewScreen extends StatelessWidget {
             text: l.permissionsOverviewNoAnalyticsNoTrackingPixels,
           ),
         ],
-      )),
-      ]),
+      ),
     );
   }
 }

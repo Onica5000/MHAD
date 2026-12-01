@@ -12,7 +12,7 @@ import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// Self-binding ("Ulysses") clause (v2 prototype `m-ulysses`, v3 corrected
 /// framing).
@@ -106,86 +106,85 @@ class _UlyssesClauseScreenState extends ConsumerState<UlyssesClauseScreen> {
         const BackLink(),
         Expanded(child: _loading
           ? const PageLoading()
-          : ListView(
-              padding: readingPagePadding(context),
-              children: [
-                PageHero(
-                  art: AppArt.flowUlysses,
-                  eyebrow: context.l10n.sideEffectsOptionalAddOn,
-                  title: EditorialHeading(text: context.l10n.ulyssesClauseIfFutureMeRefuses),
-                  lead: context.l10n.ulyssesClauseSometimesDuringACrisisPeople,
-                ),
-                const SizedBox(height: 16),
-                Card(
-                  color: _acknowledged ? cs.primary : cs.surface,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          context.l10n.ulyssesClauseSelfBindingUlysses,
+          : ReadingPage(
+            intro: PageHero(
+              art: AppArt.flowUlysses,
+              eyebrow: context.l10n.sideEffectsOptionalAddOn,
+              title: EditorialHeading(text: context.l10n.ulyssesClauseIfFutureMeRefuses),
+              lead: context.l10n.ulyssesClauseSometimesDuringACrisisPeople,
+            ),
+            introGap: 16,
+            children: [
+              Card(
+                color: _acknowledged ? cs.primary : cs.surface,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.l10n.ulyssesClauseSelfBindingUlysses,
+                        style: TextStyle(
+                          fontSize: 12, letterSpacing: MhadType.trackingEyebrow,
+                          fontWeight: FontWeight.w700,
+                          color: _acknowledged
+                              ? cs.onPrimary
+                              : cs.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        context.l10n.ulyssesClauseTieMyselfToTheMast,
+                        style: EditorialHeading.styleFor(context, HeadingLevel.sub).copyWith(color: _acknowledged ? cs.onPrimary : cs.onSurface),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        context.l10n.ulyssesClausePerPaAct19420,
+                        style: TextStyle(
+                          fontSize: 14, height: MhadType.leadingParagraph,
+                          color: _acknowledged
+                              ? cs.onPrimary
+                              : cs.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      SwitchListTile(
+                        value: _acknowledged,
+                        onChanged: _setAcknowledged,
+                        activeThumbColor: cs.onPrimary,
+                        title: Text(
+                          context.l10n.ulyssesClauseIAcknowledgeThis,
                           style: TextStyle(
-                            fontSize: 12, letterSpacing: MhadType.trackingEyebrow,
-                            fontWeight: FontWeight.w700,
                             color: _acknowledged
                                 ? cs.onPrimary
+                                : cs.onSurface,
+                          ),
+                        ),
+                        subtitle: Text(
+                          context.l10n.ulyssesClauseRecordedInYourDirectivePdf,
+                          style: TextStyle(
+                            color: _acknowledged
+                                ? cs.onPrimary.withValues(alpha: 0.8)
                                 : cs.onSurfaceVariant,
                           ),
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          context.l10n.ulyssesClauseTieMyselfToTheMast,
-                          style: EditorialHeading.styleFor(context, HeadingLevel.sub).copyWith(color: _acknowledged ? cs.onPrimary : cs.onSurface),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          context.l10n.ulyssesClausePerPaAct19420,
-                          style: TextStyle(
-                            fontSize: 14, height: MhadType.leadingParagraph,
-                            color: _acknowledged
-                                ? cs.onPrimary
-                                : cs.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        SwitchListTile(
-                          value: _acknowledged,
-                          onChanged: _setAcknowledged,
-                          activeThumbColor: cs.onPrimary,
-                          title: Text(
-                            context.l10n.ulyssesClauseIAcknowledgeThis,
-                            style: TextStyle(
-                              color: _acknowledged
-                                  ? cs.onPrimary
-                                  : cs.onSurface,
-                            ),
-                          ),
-                          subtitle: Text(
-                            context.l10n.ulyssesClauseRecordedInYourDirectivePdf,
-                            style: TextStyle(
-                              color: _acknowledged
-                                  ? cs.onPrimary.withValues(alpha: 0.8)
-                                  : cs.onSurfaceVariant,
-                            ),
-                          ),
-                          contentPadding: EdgeInsets.zero,
-                        ),
-                      ],
-                    ),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 16),
-                _BoundariesCard(),
-                const SizedBox(height: 16),
-                InfoBanner(
-                  icon: Icons.warning_amber_rounded,
-                  variant: InfoBannerVariant.warning,
-                  text:
-                      context.l10n.ulyssesClauseStronglyRecommendedTalkWithA,
-                ),
-              ],
-            )),
+              ),
+              const SizedBox(height: 16),
+              _BoundariesCard(),
+              const SizedBox(height: 16),
+              InfoBanner(
+                icon: Icons.warning_amber_rounded,
+                variant: InfoBannerVariant.warning,
+                text:
+                    context.l10n.ulyssesClauseStronglyRecommendedTalkWithA,
+              ),
+            ],
+          )),
       ]),
     );
   }

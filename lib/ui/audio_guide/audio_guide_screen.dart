@@ -14,7 +14,7 @@ import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:printing/printing.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// The voice questionnaire, online and printable: how to record, then the
 /// read-aloud script — one section per wizard step, grouped into the three
@@ -54,17 +54,16 @@ class AudioGuideScreen extends StatelessWidget {
         children: [
           const BackLink(),
           Expanded(
-            child: ListView(
-              padding: readingPagePadding(context),
+            child: ReadingPage(
+              intro: PageHero(
+                art: AppArt.flowAudio,
+                title: EditorialHeading(text: l.audioGuideRecordYourWishesByVoice),
+                lead: appData.ai.apiModeVisible
+                    ? l.audioGuideDescribeYourWishesOutLoud
+                    : l.audioGuideDescribeYourWishesOutLoudHandoff,
+              ),
+              introGap: 16,
               children: [
-                PageHero(
-                  art: AppArt.flowAudio,
-                  title: EditorialHeading(text: l.audioGuideRecordYourWishesByVoice),
-                  lead: appData.ai.apiModeVisible
-                      ? l.audioGuideDescribeYourWishesOutLoud
-                      : l.audioGuideDescribeYourWishesOutLoudHandoff,
-                ),
-                const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(

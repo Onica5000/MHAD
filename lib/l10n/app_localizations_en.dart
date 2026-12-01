@@ -5430,6 +5430,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add the medications you’re currently taking on the Medications step first, then come back here to check their common side effects.';
 
   @override
+  String get sideEffectsNoMedsTitle => 'No medications listed yet';
+
+  @override
+  String get sideEffectsGoToMedications => 'Add your medications';
+
+  @override
+  String get sideEffectsPreviewHeading => 'Once your medications are listed';
+
+  @override
+  String get sideEffectsPreviewChecklistBody =>
+      'Your AI can turn the labels into a short list of common side effects you can tick.';
+
+  @override
+  String get sideEffectsPreviewInteractionsBody =>
+      'When you take two or more, the checklist also names combinations worth asking about.';
+
+  @override
   String get audioGuideToTranscribeYourRecordingIncluding =>
       'To transcribe, your recording — including any personal details you speak — is sent to Google’s AI. On the free tier it may be retained and reviewed, and can’t be recalled. Don’t say anything you’re not comfortable sending; you can always type sensitive fields by hand instead.';
 

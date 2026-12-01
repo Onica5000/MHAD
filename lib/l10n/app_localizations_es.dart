@@ -5541,6 +5541,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'Primero agregue los medicamentos que toma actualmente en el paso Medicamentos y luego vuelva aquí para revisar sus efectos secundarios comunes.';
 
   @override
+  String get sideEffectsNoMedsTitle => 'Todavía no hay medicamentos';
+
+  @override
+  String get sideEffectsGoToMedications => 'Agregar sus medicamentos';
+
+  @override
+  String get sideEffectsPreviewHeading =>
+      'Cuando haya agregado sus medicamentos';
+
+  @override
+  String get sideEffectsPreviewChecklistBody =>
+      'Su IA puede convertir las etiquetas en una lista breve de efectos secundarios comunes que puede marcar.';
+
+  @override
+  String get sideEffectsPreviewInteractionsBody =>
+      'Si toma dos o más, la lista también nombra las combinaciones sobre las que conviene preguntar.';
+
+  @override
   String get audioGuideToTranscribeYourRecordingIncluding =>
       'Para transcribirla, su grabación (incluidos los datos personales que diga) se envía a la IA de Google. En el nivel gratuito puede conservarse y revisarse, y no se puede recuperar. No diga nada que no quiera enviar; siempre puede escribir a mano los campos sensibles.';
 

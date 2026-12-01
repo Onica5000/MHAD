@@ -11,7 +11,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/ui/wizard/widgets/wizard_help_button.dart';
 import 'package:mhad/ui/wizard/wizard_mixins.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// "Make it legal — with a pen." — the prototype `ScrSign` print-and-sign
 /// instructions screen (mobile.jsx::ScrSign L884-980), adopted per user
@@ -39,10 +39,14 @@ class ExecutionStep extends ConsumerStatefulWidget {
   final int directiveId;
   final FormType formType;
   final bool embedded;
+
+  /// Above the page (Sign's "Back to review"), lined up with its panes.
+  final Widget? top;
   const ExecutionStep({
     required this.directiveId,
     required this.formType,
     this.embedded = false,
+    this.top,
     super.key,
   });
 
@@ -73,30 +77,20 @@ class _ExecutionStepState extends ConsumerState<ExecutionStep>
         ? SemanticColors.warningTextDark
         : SemanticColors.warningTextLight;
 
-    // The Sign screen provides the reading inset (one definition,
-    // reading_width.dart), so the instructions keep the same column as every
-    // other reading page instead of stretching across a wide monitor.
-    final side = DesignTokens.pageGutter + ReadingInset.of(context);
-    return ListView(
-      padding: widget.embedded
-          ? const EdgeInsets.symmetric(horizontal: 4)
-          : EdgeInsets.fromLTRB(side, 8, side, 32),
-      children: [
-        WizardHelpButton(
-          helpText: context.l10n.executionHelpText,
-          stepId: 'execution',
-        ),
-        const SizedBox(height: 8),
-        // Photo header: signing with two witnesses.
-        PageHero(
-          art: AppArt.flowSign,
-          eyebrow: context.l10n.executionFinalStepLabel,
-          title: EditorialHeading(
-            text: context.l10n.executionHeading,
-          ),
-          lead: context.l10n.executionIntro,
-        ),
-        const SizedBox(height: 16),
+    // Photo header: signing with two witnesses.
+    final intro = PageHero(
+      above: WizardHelpButton(
+        helpText: context.l10n.executionHelpText,
+        stepId: 'execution',
+      ),
+      art: AppArt.flowSign,
+      eyebrow: context.l10n.executionFinalStepLabel,
+      title: EditorialHeading(
+        text: context.l10n.executionHeading,
+      ),
+      lead: context.l10n.executionIntro,
+    );
+    final children = <Widget>[
         // Why not sign in the app — info pill.
         Container(
           padding: const EdgeInsets.all(12),
@@ -267,7 +261,20 @@ class _ExecutionStepState extends ConsumerState<ExecutionStep>
             ),
           ),
         ),
-      ],
+    ];
+    if (widget.embedded) {
+      return ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        children: [intro, const SizedBox(height: 16), ...children],
+      );
+    }
+    // The Sign page: the help and photo intro in the side pane on a wide
+    // window (ReadingPage), the steps in the reading column beside it.
+    return ReadingPage(
+      top: widget.top,
+      intro: intro,
+      introGap: 16,
+      children: children,
     );
   }
 }

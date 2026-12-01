@@ -9342,6 +9342,36 @@ abstract class AppLocalizations {
   /// **'Add the medications you’re currently taking on the Medications step first, then come back here to check their common side effects.'**
   String get sideEffectsAddTheMedicationsYouRe;
 
+  /// Side effects page, empty state title: no current medications entered.
+  ///
+  /// In en, this message translates to:
+  /// **'No medications listed yet'**
+  String get sideEffectsNoMedsTitle;
+
+  /// Side effects page, empty state button: opens the wizard's Medications step.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your medications'**
+  String get sideEffectsGoToMedications;
+
+  /// Side effects page, empty state: heading over three cards saying what the page will show.
+  ///
+  /// In en, this message translates to:
+  /// **'Once your medications are listed'**
+  String get sideEffectsPreviewHeading;
+
+  /// Side effects page, empty state card under 'Want a short checklist? (optional)'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI can turn the labels into a short list of common side effects you can tick.'**
+  String get sideEffectsPreviewChecklistBody;
+
+  /// Side effects page, empty state card under 'Ask your doctor or pharmacist'.
+  ///
+  /// In en, this message translates to:
+  /// **'When you take two or more, the checklist also names combinations worth asking about.'**
+  String get sideEffectsPreviewInteractionsBody;
+
   /// No description provided for @audioGuideToTranscribeYourRecordingIncluding.
   ///
   /// In en, this message translates to:

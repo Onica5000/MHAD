@@ -2,16 +2,19 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Every routed reading page centres its content with the shell's reading
-/// inset — `readingPagePadding(context)` on its main scroll view, or a
-/// `ReadingColumn` around the page — so on a desktop its scroll view spans
-/// the content area (scrollbar at the window edge, the wheel works over the
-/// margins) while the text keeps the reading column (2026-11-23). A page
-/// that does neither stretches its content across a wide window.
+/// Every routed reading page is a `ReadingPage` (owner, 2026-11-30: "NOT a
+/// fan of empty space" — not to be confused with spacing). On a wide window
+/// its intro sits in a side pane beside the content instead of one thin
+/// centred column with blank bands either side; narrower it is the one
+/// centred column it always was (the shell's reading inset). Either way its
+/// scroll view spans the content area (scrollbar at the window edge, the
+/// wheel works anywhere — 2026-11-23). A page that skips it either leaves
+/// the sides of a desktop empty or stretches its text across the window.
+/// `tool/empty_space_survey.py` measures what's left.
 void main() {
   // Pages that lay out their own width: the fill and full-bleed routes and
   // the welcome gates (responsive_shell.dart: _routeFills, fullBleed,
-  // _routeHidesSidebar).
+  // _routeHidesSidebar). Sign's page is ExecutionStep's ReadingPage.
   const ownWidth = {
     'HomeScreen', 'EducationScreen', 'WizardScreen',
     // /assistant (fill): the chat, or Ask AI while the API path is hidden.
@@ -19,11 +22,13 @@ void main() {
     'PipelineScreen', 'ExportScreen', 'SignScreen',
     'DisclaimerScreen', 'ModeSelectionScreen', 'OnboardingScreen',
   };
-  // Centres itself with readingInsetFor: its page body is also used by
-  // full-window pages pushed above the shell.
+  // One passphrase field: kept a short centred column (readingInsetFor) —
+  // its page body is also used by full-window pages pushed above the shell.
   const selfCentred = {'ResumeProgressScreen'};
+  // The owner-only admin tool keeps the plain reading column.
+  const singleColumn = {'AdminUpdateScreen'};
 
-  test('routed reading pages use the reading inset', () {
+  test('routed reading pages are ReadingPages', () {
     final router = File('lib/ui/router.dart').readAsStringSync();
     final routed = RegExp(r'\b([A-Z]\w*Screen)\(')
         .allMatches(router)
@@ -46,14 +51,14 @@ void main() {
         continue;
       }
       final src = entry.first.value;
-      final ok = src.contains('readingPagePadding(') ||
-          src.contains('ReadingColumn(') ||
-          (selfCentred.contains(screen) && src.contains('readingInsetFor('));
+      final ok = src.contains('ReadingPage(') ||
+          (selfCentred.contains(screen) && src.contains('readingInsetFor(')) ||
+          (singleColumn.contains(screen) && src.contains('ReadingColumn('));
       if (!ok) bad.add('$screen (${entry.first.key})');
     }
     expect(bad, isEmpty,
-        reason: 'Use readingPagePadding(context) for the page\'s main scroll '
-            'view (or wrap an app-bar page in ReadingColumn):\n'
+        reason: 'Build the page with ReadingPage(intro: its PageHero, '
+            'children: the rest) — lib/ui/widgets/design/reading_page.dart:\n'
             '${bad.join('\n')}');
   });
 }

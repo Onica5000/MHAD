@@ -84,22 +84,16 @@ class _SignScreenState extends ConsumerState<SignScreen> {
       body: LayoutBuilder(
         builder: (context, box) => ReadingInset(
           inset: readingInsetFor(box.maxWidth),
-          child: Column(
-            children: [
-              // "Back to review" returns to the wizard (Review is its last
-              // step); Sign is not a wizard step, so no "Save & exit" here.
-              BackLink(
-                label: context.l10n.signScreenBackToReview,
-                onTap: () =>
-                    context.go(AppRoutes.wizardRoute(widget.directiveId)),
-              ),
-              Expanded(
-                child: ExecutionStep(
-                  directiveId: widget.directiveId,
-                  formType: _formType!,
-                ),
-              ),
-            ],
+          child: ExecutionStep(
+            directiveId: widget.directiveId,
+            formType: _formType!,
+            // "Back to review" returns to the wizard (Review is its last
+            // step); Sign is not a wizard step, so no "Save & exit" here.
+            top: BackLink(
+              label: context.l10n.signScreenBackToReview,
+              onTap: () =>
+                  context.go(AppRoutes.wizardRoute(widget.directiveId)),
+            ),
           ),
         ),
       ),

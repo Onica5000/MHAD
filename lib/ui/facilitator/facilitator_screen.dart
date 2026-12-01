@@ -12,7 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mhad/ai/ai_assistant.dart';
 import 'package:mhad/ui/router.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// "Get help" / Facilitator mode (v2 prototype `m-facilitator`, v3 re-spec).
 ///
@@ -46,138 +46,129 @@ class FacilitatorScreen extends StatelessWidget {
       // Prototype ScrFacilitator (gap-analysis.jsx L1254-1338) has CrisisBar
       // + in-body Back chevron — the editorial "You don't have to do this
       // alone." 32pt headline owns the visual title.
-      body: Column(
+      body: ReadingPage(
+        top: const BackLink(),
+        intro: PageHero(
+          art: AppArt.flowFacilitator,
+          eyebrow: context.l10n.facilitatorGetHelpEvidenceBased,
+          title: EditorialHeading(text: context.l10n.facilitatorYouDonTHaveTo),
+          lead: context.l10n.facilitatorPickTheKindOfSupport(
+              appData.fact('facilitatorCompletionStat',
+                  language: Localizations.localeOf(context)
+                      .languageCode)),
+        ),
         children: [
-          const BackLink(),
-          Expanded(
-            child: ListView(
-              padding: readingPagePadding(context),
-              children: [
-                PageHero(
-                  art: AppArt.flowFacilitator,
-                  eyebrow: context.l10n.facilitatorGetHelpEvidenceBased,
-                  title: EditorialHeading(text: context.l10n.facilitatorYouDonTHaveTo),
-                  lead: context.l10n.facilitatorPickTheKindOfSupport(
-                      appData.fact('facilitatorCompletionStat',
-                          language: Localizations.localeOf(context)
-                              .languageCode)),
-                ),
-                const SizedBox(height: 20),
-
-                // Pathway 1 — Referral to PA partners
-                _PathwayCard(
-                  primary: true,
-                  icon: Icons.favorite_outline,
-                  tag: context.l10n.facilitatorPeerSpecialistAdvocateReferral,
-                  title: context.l10n.facilitatorTalkToSomeoneTrained,
-                  body: context
-                      .l10n
-                      .facilitatorPennsylvaniaPeerSpecialistsAndRights,
-                  meta: [
-                    context.l10n.facilitator45Min,
-                    context.l10n.facilitatorFree,
-                    context.l10n.facilitatorPaBased,
-                  ],
-                ),
-                const SizedBox(height: 8),
-                // Referral partners come from app_data.json (assets/data) so the
-                // numbers/links can be updated without touching code. The
-                // number is the contact's own (one definition), not typed
-                // again into the line.
-                for (final partner in appData.referralPartners)
-                  _ReferralRow(
-                    label: partner.contact.name,
-                    sub: [
-                      partner.sub.forLanguage(
-                          Localizations.localeOf(context).languageCode),
-                      ?partner.contact.phone,
-                    ].join(' · '),
-                    onCall: partner.contact.phone == null
-                        ? null
-                        : () => _tel(context, partner.contact.phone!),
-                    onWeb: partner.contact.web == null
-                        ? null
-                        : () => _open(context, partner.contact.web!),
-                  ),
-
-                const SizedBox(height: 20),
-
-                // Pathway 1b — guided session in the app (V4-L12): the AI assistant
-                // leads the facilitation interview (reflection → crisis history →
-                // who you trust → choices). Two ways in: for yourself, or as the
-                // helper sitting with someone.
-                _PathwayCard(
-                  icon: Icons.auto_awesome_outlined,
-                  tag: context.l10n.facilitatorGuidedTag,
-                  title: context.l10n.facilitatorGuidedTitle,
-                  body: (appData.ai.apiModeVisible ? context.l10n.facilitatorGuidedBody : context.l10n.facilitatorGuidedBodyHandoff),
-                  meta: [
-                    context.l10n.facilitatorGuidedMetaPace,
-                    (appData.ai.apiModeVisible ? context.l10n.facilitatorGuidedMetaAi : context.l10n.facilitatorGuidedMetaAiHandoff),
-                  ],
-                  actions: [
-                    FilledButton(
-                      onPressed: () => context.push(
-                        AppRoutes.assistant,
-                        extra: AssistantContext(
-                          guidedSession: true,
-                          openingPrompt:
-                              context.l10n.facilitatorGuidedOpeningPrompt,
-                        ),
-                      ),
-                      child: Text(context.l10n.facilitatorGuidedStart),
-                    ),
-                    OutlinedButton(
-                      onPressed: () => context.push(
-                        AppRoutes.assistant,
-                        extra: AssistantContext(
-                          guidedSession: true,
-                          facilitatorMode: true,
-                          openingPrompt:
-                              context.l10n.facilitatorHelperOpeningPrompt,
-                        ),
-                      ),
-                      child: Text(context.l10n.facilitatorHelperStart),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 20),
-
-                // Pathway 2 — print + review in person
-                _PathwayCard(
-                  icon: Icons.group_outlined,
-                  tag: context.l10n.facilitatorSomeoneIAlreadyTrust,
-                  title: context.l10n.facilitatorPrintReviewItTogether,
-                  body: context.l10n.facilitatorPrintOrScreenShareYour,
-                  meta: [
-                    context.l10n.facilitatorInPerson,
-                    context.l10n.facilitatorYouStayInControl,
-                  ],
-                ),
-
-                const SizedBox(height: 20),
-
-                // Pathway 3 — email draft to clinician
-                _PathwayCard(
-                  icon: Icons.medical_services_outlined,
-                  tag: context.l10n.facilitatorMyCareTeam,
-                  title: context.l10n.facilitatorEmailADraftToMy,
-                  body: context.l10n.facilitatorGenerateThePdfInExport,
-                  meta: [
-                    context.l10n.facilitatorEmailComposer,
-                    context.l10n.facilitatorManualTranscribeBack,
-                  ],
-                ),
-
-                const SizedBox(height: 20),
-                InfoBanner(
-                  icon: Icons.info_outline,
-                  variant: InfoBannerVariant.info,
-                  text: context.l10n.facilitatorPreferToDoItYourself,
-                ),
-              ],
+          // Pathway 1 — Referral to PA partners
+          _PathwayCard(
+            primary: true,
+            icon: Icons.favorite_outline,
+            tag: context.l10n.facilitatorPeerSpecialistAdvocateReferral,
+            title: context.l10n.facilitatorTalkToSomeoneTrained,
+            body: context
+                .l10n
+                .facilitatorPennsylvaniaPeerSpecialistsAndRights,
+            meta: [
+              context.l10n.facilitator45Min,
+              context.l10n.facilitatorFree,
+              context.l10n.facilitatorPaBased,
+            ],
+          ),
+          const SizedBox(height: 8),
+          // Referral partners come from app_data.json (assets/data) so the
+          // numbers/links can be updated without touching code. The
+          // number is the contact's own (one definition), not typed
+          // again into the line.
+          for (final partner in appData.referralPartners)
+            _ReferralRow(
+              label: partner.contact.name,
+              sub: [
+                partner.sub.forLanguage(
+                    Localizations.localeOf(context).languageCode),
+                ?partner.contact.phone,
+              ].join(' · '),
+              onCall: partner.contact.phone == null
+                  ? null
+                  : () => _tel(context, partner.contact.phone!),
+              onWeb: partner.contact.web == null
+                  ? null
+                  : () => _open(context, partner.contact.web!),
             ),
+
+          const SizedBox(height: 20),
+
+          // Pathway 1b — guided session in the app (V4-L12): the AI assistant
+          // leads the facilitation interview (reflection → crisis history →
+          // who you trust → choices). Two ways in: for yourself, or as the
+          // helper sitting with someone.
+          _PathwayCard(
+            icon: Icons.auto_awesome_outlined,
+            tag: context.l10n.facilitatorGuidedTag,
+            title: context.l10n.facilitatorGuidedTitle,
+            body: (appData.ai.apiModeVisible ? context.l10n.facilitatorGuidedBody : context.l10n.facilitatorGuidedBodyHandoff),
+            meta: [
+              context.l10n.facilitatorGuidedMetaPace,
+              (appData.ai.apiModeVisible ? context.l10n.facilitatorGuidedMetaAi : context.l10n.facilitatorGuidedMetaAiHandoff),
+            ],
+            actions: [
+              FilledButton(
+                onPressed: () => context.push(
+                  AppRoutes.assistant,
+                  extra: AssistantContext(
+                    guidedSession: true,
+                    openingPrompt:
+                        context.l10n.facilitatorGuidedOpeningPrompt,
+                  ),
+                ),
+                child: Text(context.l10n.facilitatorGuidedStart),
+              ),
+              OutlinedButton(
+                onPressed: () => context.push(
+                  AppRoutes.assistant,
+                  extra: AssistantContext(
+                    guidedSession: true,
+                    facilitatorMode: true,
+                    openingPrompt:
+                        context.l10n.facilitatorHelperOpeningPrompt,
+                  ),
+                ),
+                child: Text(context.l10n.facilitatorHelperStart),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          // Pathway 2 — print + review in person
+          _PathwayCard(
+            icon: Icons.group_outlined,
+            tag: context.l10n.facilitatorSomeoneIAlreadyTrust,
+            title: context.l10n.facilitatorPrintReviewItTogether,
+            body: context.l10n.facilitatorPrintOrScreenShareYour,
+            meta: [
+              context.l10n.facilitatorInPerson,
+              context.l10n.facilitatorYouStayInControl,
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          // Pathway 3 — email draft to clinician
+          _PathwayCard(
+            icon: Icons.medical_services_outlined,
+            tag: context.l10n.facilitatorMyCareTeam,
+            title: context.l10n.facilitatorEmailADraftToMy,
+            body: context.l10n.facilitatorGenerateThePdfInExport,
+            meta: [
+              context.l10n.facilitatorEmailComposer,
+              context.l10n.facilitatorManualTranscribeBack,
+            ],
+          ),
+
+          const SizedBox(height: 20),
+          InfoBanner(
+            icon: Icons.info_outline,
+            variant: InfoBannerVariant.info,
+            text: context.l10n.facilitatorPreferToDoItYourself,
           ),
         ],
       ),

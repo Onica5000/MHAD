@@ -14,23 +14,31 @@ import 'package:mhad/ui/progress/progress_restore.dart';
 import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
+import 'package:mhad/ui/widgets/design/photo_action_card.dart';
+import 'package:mhad/ui/widgets/design/split_hero.dart';
+import 'package:mhad/ui/theme/app_art.dart';
 import 'package:mhad/ui/widgets/design/reading_width.dart';
 
-/// The width these short pages are read at.
+/// The width the one-field "Welcome back" page is read at.
 const double _pageWidth = 640;
 
-/// A scrollable page body with a centred [_pageWidth] column. The scroll
+/// The start choice and the passphrase page: their cards and the
+/// passphrase checklist sit side by side in this width, so the page isn't a
+/// thin strip down a wide window (owner, 2026-11-30: no empty space).
+const double _widePageWidth = 1040;
+
+/// A scrollable page body with a centred [maxWidth] column. The scroll
 /// view is full width (its scrollbar at the window edge, the wheel works
 /// over the margins); the padding centres the column (2026-11-23).
 class _Page extends StatelessWidget {
-  const _Page({required this.children});
+  const _Page({required this.children, this.maxWidth = _pageWidth});
   final List<Widget> children;
+  final double maxWidth;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, box) {
-          final side =
-              16 + readingInsetFor(box.maxWidth, maxWidth: _pageWidth);
+          final side = 16 + readingInsetFor(box.maxWidth, maxWidth: maxWidth);
           return ListView(
             padding: EdgeInsets.fromLTRB(side, 24, side, 32),
             children: children,
@@ -94,30 +102,69 @@ class _ProgressChoiceScreenState extends ConsumerState<ProgressChoiceScreen> {
                 ],
               ),
             )
-          : _Page(children: [
+          : _WithPhoto(child: _Page(maxWidth: _widePageWidth, children: [
               Text(l.progressChoiceTitle, style: text.headlineSmall),
               const SizedBox(height: 8),
               Text(l.progressChoiceLead, style: text.bodyLarge),
               const SizedBox(height: 24),
-              _ChoiceCard(
-                icon: Icons.lock_outline,
-                title: l.progressChoiceYesTitle,
-                body: l.progressChoiceYesBody(
-                    appData.config.progressWindowMinutes),
-                onTap: _yes,
-              ),
-              const SizedBox(height: 12),
-              _ChoiceCard(
-                icon: Icons.tab_outlined,
-                title: l.progressChoiceNoTitle,
-                body: l.progressChoiceNoBody,
-                onTap: _no,
-              ),
+              _SideBySide(children: [
+                _ChoiceCard(
+                  icon: Icons.lock_outline,
+                  title: l.progressChoiceYesTitle,
+                  body: l.progressChoiceYesBody(
+                      appData.config.progressWindowMinutes),
+                  onTap: _yes,
+                ),
+                _ChoiceCard(
+                  icon: Icons.tab_outlined,
+                  title: l.progressChoiceNoTitle,
+                  body: l.progressChoiceNoBody,
+                  onTap: _no,
+                ),
+              ]),
               const SizedBox(height: 24),
               Text(l.progressChoiceDownloadNote, style: text.bodyMedium),
-            ]),
+            ])),
     );
   }
+}
+
+/// The start's two pages (the choice, the passphrase) on a wide window: the
+/// welcome screens' photo panel beside the content, as on the disclaimer and
+/// intro, instead of a short column with the window empty around it (owner,
+/// 2026-11-30: no empty space). Phones and narrow windows: just the page.
+class _WithPhoto extends StatelessWidget {
+  const _WithPhoto({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SplitHero(
+        tallArt: AppArt.welcomeOnboardingTall,
+        wideArt: AppArt.welcomeOnboardingWide,
+        child: child,
+      );
+}
+
+/// The two choices: side by side (equal heights) when there's room,
+/// stacked otherwise.
+class _SideBySide extends StatelessWidget {
+  const _SideBySide({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) => box.maxWidth >= 720
+            ? EqualHeightRow(children: children)
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < children.length; i++) ...[
+                    if (i > 0) const SizedBox(height: 12),
+                    children[i],
+                  ],
+                ],
+              ),
+      );
 }
 
 class _ChoiceCard extends StatelessWidget {
@@ -206,7 +253,7 @@ class _PassphraseSetupScreenState extends State<PassphraseSetupScreen> {
     final l = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l.passphraseSetupTitle)),
-      body: _Page(children: [
+      body: _WithPhoto(child: _Page(maxWidth: _widePageWidth, children: [
         Text(l.passphraseSetupLead,
             style: Theme.of(context).textTheme.bodyLarge),
         const SizedBox(height: 12),
@@ -235,7 +282,7 @@ class _PassphraseSetupScreenState extends State<PassphraseSetupScreen> {
           icon: const Icon(Icons.lock_outline),
           label: Text(widget.actionLabel),
         ),
-      ]),
+      ])),
     );
   }
 }

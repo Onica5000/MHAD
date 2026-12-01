@@ -190,19 +190,17 @@ class _PassphraseFormState extends State<PassphraseForm> {
         ),
       ],
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (hints == null)
-          fields
-        else
-          // Leaving the page never saves by itself: the screen calls
-          // finishPassphraseAutofill with the person's choice.
-          AutofillGroup(
+    final entry = hints == null
+        ? fields
+        // Leaving the page never saves by itself: the screen calls
+        // finishPassphraseAutofill with the person's choice.
+        : AutofillGroup(
             onDisposeAction: AutofillContextAction.cancel,
             child: fields,
-          ),
-        const SizedBox(height: 16),
+          );
+    final rules = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         Text(l.passphraseNeeds, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 8),
         for (final r in PassphraseRequirement.values)
@@ -212,7 +210,28 @@ class _PassphraseFormState extends State<PassphraseForm> {
         Text(l.passphraseTip, style: Theme.of(context).textTheme.bodyMedium),
       ],
     );
+    // Wide: the checklist beside the fields, so the page isn't a thin
+    // strip down the middle of the window (owner, 2026-11-30: no empty
+    // space).
+    return LayoutBuilder(
+      builder: (context, box) => box.maxWidth >= sideBySideAt
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: entry),
+                const SizedBox(width: DesignTokens.space32),
+                Expanded(child: rules),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [entry, const SizedBox(height: 16), rules],
+            ),
+    );
   }
+
+  /// Width at which the checklist moves beside the fields.
+  static const double sideBySideAt = 720;
 }
 
 class _Rule extends StatelessWidget {

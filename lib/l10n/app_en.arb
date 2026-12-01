@@ -2454,6 +2454,26 @@
   "sideEffectsBringAnythingYouCheckAnd": "Bring anything you check — and especially anything marked “discuss with your doctor” — to your doctor or pharmacist. This list never tells you to start, stop, or change a medication.",
   "sideEffectsTheseArePossibleInteractionsDrawn": "These are possible interactions drawn from the medications’ FDA labels, written as questions to ask. They are not a warning to stop or change anything yourself — only your doctor or pharmacist can advise on your specific case.",
   "sideEffectsAddTheMedicationsYouRe": "Add the medications you’re currently taking on the Medications step first, then come back here to check their common side effects.",
+  "sideEffectsNoMedsTitle": "No medications listed yet",
+  "@sideEffectsNoMedsTitle": {
+    "description": "Side effects page, empty state title: no current medications entered."
+  },
+  "sideEffectsGoToMedications": "Add your medications",
+  "@sideEffectsGoToMedications": {
+    "description": "Side effects page, empty state button: opens the wizard's Medications step."
+  },
+  "sideEffectsPreviewHeading": "Once your medications are listed",
+  "@sideEffectsPreviewHeading": {
+    "description": "Side effects page, empty state: heading over three cards saying what the page will show."
+  },
+  "sideEffectsPreviewChecklistBody": "Your AI can turn the labels into a short list of common side effects you can tick.",
+  "@sideEffectsPreviewChecklistBody": {
+    "description": "Side effects page, empty state card under 'Want a short checklist? (optional)'."
+  },
+  "sideEffectsPreviewInteractionsBody": "When you take two or more, the checklist also names combinations worth asking about.",
+  "@sideEffectsPreviewInteractionsBody": {
+    "description": "Side effects page, empty state card under 'Ask your doctor or pharmacist'."
+  },
   "audioGuideToTranscribeYourRecordingIncluding": "To transcribe, your recording — including any personal details you speak — is sent to Google’s AI. On the free tier it may be retained and reviewed, and can’t be recalled. Don’t say anything you’re not comfortable sending; you can always type sensitive fields by hand instead.",
   "ulyssesClauseIfFutureMeRefuses": "If future-me refuses…",
   "ulyssesClauseStronglyRecommendedTalkWithA": "Strongly recommended: talk with a peer specialist or clinician before you add it. See “Find support” in the menu.",

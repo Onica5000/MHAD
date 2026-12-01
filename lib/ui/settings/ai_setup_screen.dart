@@ -18,7 +18,7 @@ import 'package:mhad/ui/widgets/design/labeled_spinner.dart';
 import 'package:mhad/ui/widgets/friendly_error.dart';
 import 'package:mhad/utils/platform_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// Full-screen setup for the Gemini API key with step-by-step instructions.
 ///
@@ -270,438 +270,436 @@ class _AiSetupScreenState extends ConsumerState<AiSetupScreen> {
       body: Column(
         children: [
           Expanded(
-            child: ListView(
-        padding: readingPagePadding(context),
-        children: [
-          PageHero(
-            art: AppArt.aiSetup,
-            title: EditorialHeading(
-              text: context.l10n.aiSetupAiAssistantSetup,
-            ),
-            lead: context.l10n.aiSetupHeroLead,
-          ),
-          const SizedBox(height: 20),
-          // ---- Ephemeral mode banner ----
-          if (_isEphemeral) ...[
-            Card(
-              color: cs.tertiaryContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.info_outline,
-                        size: 20, color: cs.onTertiaryContainer),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        context.l10n.aiSetupYourApiKeyWillNot,
-                        style: TextStyle(
-                            fontSize: 14,
-                            color: cs.onTertiaryContainer, height: MhadType.leadingParagraph),
-                      ),
-                    ),
-                  ],
+            child: ReadingPage(
+              intro: PageHero(
+                art: AppArt.aiSetup,
+                title: EditorialHeading(
+                  text: context.l10n.aiSetupAiAssistantSetup,
                 ),
+                lead: context.l10n.aiSetupHeroLead,
               ),
-            ),
-            const SizedBox(height: 16),
-          ],
-
-          // ---- Provider + model ----
-          _ProviderModelPicker(
-            provider: _provider,
-            model: _model,
-            onProviderChanged: _onProviderChanged,
-            onModelChanged: (m) => setState(() => _model = m),
-          ),
-          const SizedBox(height: 16),
-
-          // ---- Web/CORS caveat for providers that browsers tend to block ----
-          if (kIsWeb && !_provider.worksInBrowser) ...[
-            Card(
-              color: cs.errorContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.public_off,
-                        size: 20, color: cs.onErrorContainer),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        context.l10n.aiSetupMayBeBlockedByYour(_provider.label),
-                        style: TextStyle(
-                            fontSize: 14,
-                            color: cs.onErrorContainer, height: MhadType.leadingParagraph),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-          ],
-
-          // ---- Instructions ----
-          Text(
-              _provider == AiProvider.gemini
-                  ? context.l10n.aiSetupGetYourFreeGeminiApi
-                  : context.l10n.aiSetupAddYourApiKey(_provider.label),
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 6),
-          Text(
-            _provider == AiProvider.gemini
-                ? context.l10n.aiSetupTheAssistantUsesGoogleS
-                : context.l10n.aiSetupYouBringYourOwnApi(_provider.label),
-            style: TextStyle(
-                fontSize: 14, color: cs.onSurfaceVariant, height: MhadType.leadingParagraph),
-          ),
-          const SizedBox(height: 16),
-
-          // ---- Step 1: Private browsing ----
-          Card(
-            color: cs.errorContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.security, size: 20,
-                          color: cs.onErrorContainer),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          context.l10n.aiSetupStep1OpenAPrivate,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
-                            color: cs.onErrorContainer,
+              children: [
+                // ---- Ephemeral mode banner ----
+                if (_isEphemeral) ...[
+                  Card(
+                    color: cs.tertiaryContainer,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.info_outline,
+                              size: 20, color: cs.onTertiaryContainer),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              context.l10n.aiSetupYourApiKeyWillNot,
+                              style: TextStyle(
+                                  fontSize: 14,
+                                  color: cs.onTertiaryContainer, height: MhadType.leadingParagraph),
+                            ),
                           ),
-                        ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    context.l10n.aiSetupYouLlNeedToSign,
-                    style: TextStyle(
-                        fontSize: 14, color: cs.onErrorContainer, height: MhadType.leadingParagraph),
-                  ),
-                  const SizedBox(height: 12),
-                  _BrowserShortcut(
-                    browser: 'Chrome',
-                    shortcut: 'Ctrl + Shift + N',
-                    macShortcut: '\u2318 + Shift + N',
-                    color: cs.onErrorContainer,
-                  ),
-                  _BrowserShortcut(
-                    browser: 'Firefox',
-                    shortcut: 'Ctrl + Shift + P',
-                    macShortcut: '\u2318 + Shift + P',
-                    color: cs.onErrorContainer,
-                  ),
-                  _BrowserShortcut(
-                    browser: 'Edge',
-                    shortcut: 'Ctrl + Shift + N',
-                    macShortcut: '\u2318 + Shift + N',
-                    color: cs.onErrorContainer,
-                  ),
-                  _BrowserShortcut(
-                    browser: 'Safari',
-                    shortcut: '',
-                    macShortcut: '\u2318 + Shift + N',
-                    color: cs.onErrorContainer,
-                  ),
-                  _BrowserShortcut(
-                    browser: 'DuckDuckGo',
-                    shortcut: context.l10n.aiSetupDuckDuckGoNote,
-                    macShortcut: '',
-                    color: cs.onErrorContainer,
-                    isNote: true,
-                  ),
-                  _BrowserShortcut(
-                    browser: 'Comet',
-                    shortcut: 'Ctrl + Shift + N',
-                    macShortcut: '\u2318 + Shift + N',
-                    color: cs.onErrorContainer,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    context.l10n.aiSetupOnAPhoneTapThe,
-                    style: TextStyle(
-                        fontSize: 12, color: cs.onErrorContainer,
-                        fontStyle: FontStyle.italic, height: MhadType.leadingParagraph),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    context.l10n.aiSetupYourGoogleLoginWillBe,
-                    style: TextStyle(
-                        fontSize: 14, color: cs.onErrorContainer,
-                        fontWeight: FontWeight.w600, height: MhadType.leadingParagraph),
-                  ),
+                  const SizedBox(height: 16),
                 ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
 
-          // ---- Step 2: Open the provider's key page ----
-          _StepTile(
-            number: '2',
-            title: _provider == AiProvider.gemini
-                ? context.l10n.aiSetupOpenGoogleAiStudioIn
-                : context.l10n.aiSetupOpenInYourPrivateWindow(_provider.label),
-            subtitle: _provider == AiProvider.gemini
-                ? context.l10n.aiSetupUseAnyGoogleAccountPersonal
-                : context.l10n.aiSetupSignInThenOpenThe,
-            trailing: OutlinedButton.icon(
-              onPressed: () => launchUrl(_getKeyUri,
-                  mode: LaunchMode.externalApplication),
-              icon: const Icon(Icons.open_in_new, size: 16),
-              label: Text(_provider == AiProvider.gemini
-                  ? context.l10n.aiSetupOpenAiStudio
-                  : context.l10n.aiSetupOpen(_provider.label)),
-            ),
-          ),
-          _StepTile(
-            number: '3',
-            title: _provider == AiProvider.gemini
-                ? context.l10n.aiSetupSignInWithGoogle
-                : context.l10n.aiSetupSignInTo(_provider.label),
-            subtitle: _provider == AiProvider.gemini
-                ? context.l10n.aiSetupNoCreditCardOrPayment
-                : context.l10n.aiSetupMostProvidersRequireAPaid,
-          ),
-          _StepTile(
-            number: '4',
-            title: context.l10n.aiSetupCreateAnApiKey,
-            subtitle: context.l10n.aiSetupCreateANewApiKey,
-          ),
-          _StepTile(
-            number: '5',
-            title: context.l10n.aiSetupCopyAndPasteBelow,
-            subtitle:
-                context.l10n.aiSetupTheKeyLooksLikeCopy(_provider.keyHint),
-            trailing: hasKey
-                ? Builder(builder: (context) {
-                    final success = SemanticColors.successText(
-                        Theme.of(context).brightness);
-                    return Row(
+                // ---- Provider + model ----
+                _ProviderModelPicker(
+                  provider: _provider,
+                  model: _model,
+                  onProviderChanged: _onProviderChanged,
+                  onModelChanged: (m) => setState(() => _model = m),
+                ),
+                const SizedBox(height: 16),
+
+                // ---- Web/CORS caveat for providers that browsers tend to block ----
+                if (kIsWeb && !_provider.worksInBrowser) ...[
+                  Card(
+                    color: cs.errorContainer,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.public_off,
+                              size: 20, color: cs.onErrorContainer),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              context.l10n.aiSetupMayBeBlockedByYour(_provider.label),
+                              style: TextStyle(
+                                  fontSize: 14,
+                                  color: cs.onErrorContainer, height: MhadType.leadingParagraph),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+
+                // ---- Instructions ----
+                Text(
+                    _provider == AiProvider.gemini
+                        ? context.l10n.aiSetupGetYourFreeGeminiApi
+                        : context.l10n.aiSetupAddYourApiKey(_provider.label),
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold)),
+                const SizedBox(height: 6),
+                Text(
+                  _provider == AiProvider.gemini
+                      ? context.l10n.aiSetupTheAssistantUsesGoogleS
+                      : context.l10n.aiSetupYouBringYourOwnApi(_provider.label),
+                  style: TextStyle(
+                      fontSize: 14, color: cs.onSurfaceVariant, height: MhadType.leadingParagraph),
+                ),
+                const SizedBox(height: 16),
+
+                // ---- Step 1: Private browsing ----
+                Card(
+                  color: cs.errorContainer,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.check_circle, color: success, size: 18),
-                        const SizedBox(width: 6),
+                        Row(
+                          children: [
+                            Icon(Icons.security, size: 20,
+                                color: cs.onErrorContainer),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                context.l10n.aiSetupStep1OpenAPrivate,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                  color: cs.onErrorContainer,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
                         Text(
-                          _isEphemeral
-                              ? context.l10n.aiSetupKeySetForThisSession
-                              : context.l10n.aiSetupKeySaved,
+                          context.l10n.aiSetupYouLlNeedToSign,
                           style: TextStyle(
-                              color: success,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14),
+                              fontSize: 14, color: cs.onErrorContainer, height: MhadType.leadingParagraph),
+                        ),
+                        const SizedBox(height: 12),
+                        _BrowserShortcut(
+                          browser: 'Chrome',
+                          shortcut: 'Ctrl + Shift + N',
+                          macShortcut: '\u2318 + Shift + N',
+                          color: cs.onErrorContainer,
+                        ),
+                        _BrowserShortcut(
+                          browser: 'Firefox',
+                          shortcut: 'Ctrl + Shift + P',
+                          macShortcut: '\u2318 + Shift + P',
+                          color: cs.onErrorContainer,
+                        ),
+                        _BrowserShortcut(
+                          browser: 'Edge',
+                          shortcut: 'Ctrl + Shift + N',
+                          macShortcut: '\u2318 + Shift + N',
+                          color: cs.onErrorContainer,
+                        ),
+                        _BrowserShortcut(
+                          browser: 'Safari',
+                          shortcut: '',
+                          macShortcut: '\u2318 + Shift + N',
+                          color: cs.onErrorContainer,
+                        ),
+                        _BrowserShortcut(
+                          browser: 'DuckDuckGo',
+                          shortcut: context.l10n.aiSetupDuckDuckGoNote,
+                          macShortcut: '',
+                          color: cs.onErrorContainer,
+                          isNote: true,
+                        ),
+                        _BrowserShortcut(
+                          browser: 'Comet',
+                          shortcut: 'Ctrl + Shift + N',
+                          macShortcut: '\u2318 + Shift + N',
+                          color: cs.onErrorContainer,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          context.l10n.aiSetupOnAPhoneTapThe,
+                          style: TextStyle(
+                              fontSize: 12, color: cs.onErrorContainer,
+                              fontStyle: FontStyle.italic, height: MhadType.leadingParagraph),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          context.l10n.aiSetupYourGoogleLoginWillBe,
+                          style: TextStyle(
+                              fontSize: 14, color: cs.onErrorContainer,
+                              fontWeight: FontWeight.w600, height: MhadType.leadingParagraph),
                         ),
                       ],
-                    );
-                  })
-                : null,
-          ),
-          const SizedBox(height: 20),
-
-          // ---- Key input ----
-          TextField(
-            controller: _keyCtrl,
-            obscureText: _obscure,
-            decoration: InputDecoration(
-              labelText: context.l10n.aiSetupApiKey(_provider.label),
-              hintText: _keyExample,
-              border: const OutlineInputBorder(),
-              suffixIcon: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.content_paste, size: 20),
-                    tooltip: context.l10n.aiSetupPasteFromClipboard,
-                    onPressed: _pasteFromClipboard,
-                  ),
-                  IconButton(
-                    icon: Icon(
-                        _obscure ? Icons.visibility_off : Icons.visibility,
-                        size: 20),
-                    tooltip: _obscure ? context.l10n.aiSetupShowApiKey : context.l10n.aiSetupHideApiKey,
-                    onPressed: () => setState(() => _obscure = !_obscure),
-                  ),
-                ],
-              ),
-            ),
-            onChanged: (_) => setState(() {}),
-          ),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: _saving || _keyCtrl.text.trim().isEmpty ? null : _save,
-            icon: _saving
-                ? SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: Semantics(
-                      label: context.l10n.commonLoading,
-                      child: const CircularProgressIndicator(strokeWidth: 2),
                     ),
-                  )
-                : const Icon(Icons.check),
-            label: Text(_isEphemeral
-                ? context.l10n.aiSetupUseKeyForThisSession
-                : context.l10n.aiSetupSaveApiKey),
-          ),
-          const SizedBox(height: 8),
+                  ),
+                ),
+                const SizedBox(height: 16),
 
-          // ---- Test connection ----
-          // Verifies key + model + reachability before the user relies on it.
-          OutlinedButton.icon(
-            onPressed:
-                _testing || _keyCtrl.text.trim().isEmpty ? null : _testConnection,
-            icon: _testing
-                ? SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: LabeledSpinner(
-                        label: context.l10n.aiSetupTestingConnection, strokeWidth: 2),
-                  )
-                : const Icon(Icons.wifi_tethering),
-            label: Text(_testing ? context.l10n.aiSetupTesting : context.l10n.aiSetupTestConnection),
-          ),
-          if (_testResult != null) ...[
-            const SizedBox(height: 8),
-            Semantics(
-              liveRegion: true,
-              child: DesignCard(
-                variant: _testOk
-                    ? DesignCardVariant.surface
-                    : DesignCardVariant.error,
-                padding: const EdgeInsets.all(12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      _testOk ? Icons.check_circle_outline : Icons.error_outline,
-                      size: 18,
-                      color: _testOk
-                          ? SemanticColors.successText(
-                              Theme.of(context).brightness)
-                          : cs.error,
+                // ---- Step 2: Open the provider's key page ----
+                _StepTile(
+                  number: '2',
+                  title: _provider == AiProvider.gemini
+                      ? context.l10n.aiSetupOpenGoogleAiStudioIn
+                      : context.l10n.aiSetupOpenInYourPrivateWindow(_provider.label),
+                  subtitle: _provider == AiProvider.gemini
+                      ? context.l10n.aiSetupUseAnyGoogleAccountPersonal
+                      : context.l10n.aiSetupSignInThenOpenThe,
+                  trailing: OutlinedButton.icon(
+                    onPressed: () => launchUrl(_getKeyUri,
+                        mode: LaunchMode.externalApplication),
+                    icon: const Icon(Icons.open_in_new, size: 16),
+                    label: Text(_provider == AiProvider.gemini
+                        ? context.l10n.aiSetupOpenAiStudio
+                        : context.l10n.aiSetupOpen(_provider.label)),
+                  ),
+                ),
+                _StepTile(
+                  number: '3',
+                  title: _provider == AiProvider.gemini
+                      ? context.l10n.aiSetupSignInWithGoogle
+                      : context.l10n.aiSetupSignInTo(_provider.label),
+                  subtitle: _provider == AiProvider.gemini
+                      ? context.l10n.aiSetupNoCreditCardOrPayment
+                      : context.l10n.aiSetupMostProvidersRequireAPaid,
+                ),
+                _StepTile(
+                  number: '4',
+                  title: context.l10n.aiSetupCreateAnApiKey,
+                  subtitle: context.l10n.aiSetupCreateANewApiKey,
+                ),
+                _StepTile(
+                  number: '5',
+                  title: context.l10n.aiSetupCopyAndPasteBelow,
+                  subtitle:
+                      context.l10n.aiSetupTheKeyLooksLikeCopy(_provider.keyHint),
+                  trailing: hasKey
+                      ? Builder(builder: (context) {
+                          final success = SemanticColors.successText(
+                              Theme.of(context).brightness);
+                          return Row(
+                            children: [
+                              Icon(Icons.check_circle, color: success, size: 18),
+                              const SizedBox(width: 6),
+                              Text(
+                                _isEphemeral
+                                    ? context.l10n.aiSetupKeySetForThisSession
+                                    : context.l10n.aiSetupKeySaved,
+                                style: TextStyle(
+                                    color: success,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14),
+                              ),
+                            ],
+                          );
+                        })
+                      : null,
+                ),
+                const SizedBox(height: 20),
+
+                // ---- Key input ----
+                TextField(
+                  controller: _keyCtrl,
+                  obscureText: _obscure,
+                  decoration: InputDecoration(
+                    labelText: context.l10n.aiSetupApiKey(_provider.label),
+                    hintText: _keyExample,
+                    border: const OutlineInputBorder(),
+                    suffixIcon: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.content_paste, size: 20),
+                          tooltip: context.l10n.aiSetupPasteFromClipboard,
+                          onPressed: _pasteFromClipboard,
+                        ),
+                        IconButton(
+                          icon: Icon(
+                              _obscure ? Icons.visibility_off : Icons.visibility,
+                              size: 20),
+                          tooltip: _obscure ? context.l10n.aiSetupShowApiKey : context.l10n.aiSetupHideApiKey,
+                          onPressed: () => setState(() => _obscure = !_obscure),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        _testResult!,
-                        style: TextStyle(fontSize: 14, height: MhadType.leadingParagraph),
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: _saving || _keyCtrl.text.trim().isEmpty ? null : _save,
+                  icon: _saving
+                      ? SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: Semantics(
+                            label: context.l10n.commonLoading,
+                            child: const CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        )
+                      : const Icon(Icons.check),
+                  label: Text(_isEphemeral
+                      ? context.l10n.aiSetupUseKeyForThisSession
+                      : context.l10n.aiSetupSaveApiKey),
+                ),
+                const SizedBox(height: 8),
+
+                // ---- Test connection ----
+                // Verifies key + model + reachability before the user relies on it.
+                OutlinedButton.icon(
+                  onPressed:
+                      _testing || _keyCtrl.text.trim().isEmpty ? null : _testConnection,
+                  icon: _testing
+                      ? SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: LabeledSpinner(
+                              label: context.l10n.aiSetupTestingConnection, strokeWidth: 2),
+                        )
+                      : const Icon(Icons.wifi_tethering),
+                  label: Text(_testing ? context.l10n.aiSetupTesting : context.l10n.aiSetupTestConnection),
+                ),
+                if (_testResult != null) ...[
+                  const SizedBox(height: 8),
+                  Semantics(
+                    liveRegion: true,
+                    child: DesignCard(
+                      variant: _testOk
+                          ? DesignCardVariant.surface
+                          : DesignCardVariant.error,
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            _testOk ? Icons.check_circle_outline : Icons.error_outline,
+                            size: 18,
+                            color: _testOk
+                                ? SemanticColors.successText(
+                                    Theme.of(context).brightness)
+                                : cs.error,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              _testResult!,
+                              style: TextStyle(fontSize: 14, height: MhadType.leadingParagraph),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
+                  ),
+                ],
+                const SizedBox(height: 24),
+
+                // ---- Privacy notice ----
+                Card(
+                  color: cs.errorContainer,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.privacy_tip,
+                                size: 18, color: cs.onErrorContainer),
+                            const SizedBox(width: 8),
+                            Text(context.l10n.aiSetupPrivacyNotice,
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                    color: cs.onErrorContainer)),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          _privacyNotice,
+                          style: TextStyle(fontSize: 12, color: cs.onErrorContainer),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ],
-          const SizedBox(height: 24),
+                const SizedBox(height: 12),
 
-          // ---- Privacy notice ----
-          Card(
-            color: cs.errorContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.privacy_tip,
-                          size: 18, color: cs.onErrorContainer),
-                      const SizedBox(width: 8),
-                      Text(context.l10n.aiSetupPrivacyNotice,
-                          style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
-                              color: cs.onErrorContainer)),
-                    ],
+                // ---- Security info ----
+                Card(
+                  color: cs.surfaceContainerHighest,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.shield_outlined, size: 18, color: cs.primary),
+                            const SizedBox(width: 8),
+                            Text(context.l10n.aiSetupHowYourDataIsHandled,
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                    color: cs.onSurface)),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          context.l10n.aiSetupYourDirectiveDataIsHeld(
+                              appData.config.progressWindowMinutes),
+                          style: TextStyle(fontSize: 12, color: cs.onSurface),
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    _privacyNotice,
-                    style: TextStyle(fontSize: 12, color: cs.onErrorContainer),
-                  ),
+                ),
+
+                // ---- FAQ section (Gemini-specific) ----
+                if (_provider == AiProvider.gemini) ...[
+                const SizedBox(height: 24),
+                Text(context.l10n.aiSetupCommonQuestions,
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w600)),
+                const SizedBox(height: 8),
+                _FaqTile(
+                  question: context.l10n.aiSetupIsTheApiKeyReally,
+                  answer:
+                      context.l10n.aiSetupYesGoogleOffersAGenerous,
+                ),
+                _FaqTile(
+                  question: context.l10n.aiSetupWhatGoogleAccountShouldI,
+                  answer:
+                      context.l10n.aiSetupAnyGoogleAccountWorksA,
+                ),
+                _FaqTile(
+                  question: context.l10n.aiSetupCanIRevokeTheKey,
+                  answer:
+                      context.l10n.aiSetupYesVisitAistudioGoogleCom,
+                ),
+                _FaqTile(
+                  question: context.l10n.aiSetupWhatIfIDonT,
+                  answer:
+                      context.l10n.aiSetupTheAppWorksFullyWithout,
+                ),
                 ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-
-          // ---- Security info ----
-          Card(
-            color: cs.surfaceContainerHighest,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.shield_outlined, size: 18, color: cs.primary),
-                      const SizedBox(width: 8),
-                      Text(context.l10n.aiSetupHowYourDataIsHandled,
-                          style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
-                              color: cs.onSurface)),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    context.l10n.aiSetupYourDirectiveDataIsHeld(
-                        appData.config.progressWindowMinutes),
-                    style: TextStyle(fontSize: 12, color: cs.onSurface),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // ---- FAQ section (Gemini-specific) ----
-          if (_provider == AiProvider.gemini) ...[
-          const SizedBox(height: 24),
-          Text(context.l10n.aiSetupCommonQuestions,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleSmall
-                  ?.copyWith(fontWeight: FontWeight.w600)),
-          const SizedBox(height: 8),
-          _FaqTile(
-            question: context.l10n.aiSetupIsTheApiKeyReally,
-            answer:
-                context.l10n.aiSetupYesGoogleOffersAGenerous,
-          ),
-          _FaqTile(
-            question: context.l10n.aiSetupWhatGoogleAccountShouldI,
-            answer:
-                context.l10n.aiSetupAnyGoogleAccountWorksA,
-          ),
-          _FaqTile(
-            question: context.l10n.aiSetupCanIRevokeTheKey,
-            answer:
-                context.l10n.aiSetupYesVisitAistudioGoogleCom,
-          ),
-          _FaqTile(
-            question: context.l10n.aiSetupWhatIfIDonT,
-            answer:
-                context.l10n.aiSetupTheAppWorksFullyWithout,
-          ),
-          ],
-          const SizedBox(height: 40),
-        ],
+                const SizedBox(height: 40),
+              ],
             ),
           ),
         ],
