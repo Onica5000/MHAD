@@ -118,14 +118,19 @@ class ActiveDirectiveHero extends StatelessWidget {
                     const SizedBox(height: 16),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(DesignTokens.chipRadius),
+                      // The card's label already says how far along it is;
+                      // the bar's own value made screen readers announce the
+                      // whole card as a progress bar instead of a button.
                       child: SizedBox(
                         height: 4,
-                        child: LinearProgressIndicator(
-                          value: pct,
-                          backgroundColor:
-                              p.onPrimary.withValues(alpha: 0.20),
-                          valueColor:
-                              AlwaysStoppedAnimation(p.onPrimary),
+                        child: ExcludeSemantics(
+                          child: LinearProgressIndicator(
+                            value: pct,
+                            backgroundColor:
+                                p.onPrimary.withValues(alpha: 0.20),
+                            valueColor:
+                                AlwaysStoppedAnimation(p.onPrimary),
+                          ),
                         ),
                       ),
                     ),

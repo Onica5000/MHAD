@@ -20,7 +20,10 @@ import 'package:mhad/services/privacy_mode_service.dart';
 import 'package:mhad/services/public_session_cache.dart';
 import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
+import 'package:mhad/ui/theme/font_licenses.dart';
 import 'package:mhad/ui/widgets/breach_notice_gate.dart';
+import 'package:mhad/ui/widgets/focus_ring.dart';
+import 'package:mhad/ui/widgets/keep_focus_visible.dart';
 import 'package:mhad/ui/widgets/design/responsive_shell.dart';
 import 'package:mhad/utils/platform_utils.dart';
 import 'package:mhad/services/locked_progress/progress_autosave.dart';
@@ -109,6 +112,9 @@ Future<void> _bootstrap() async {
     lockedProgress.forgetChoiceIfNothingToUnlock();
   }
   registerPassphraseListLicense();
+  registerFontLicenses();
+  // Keyboard focus never sits on a control scrolled out of view (V5-E3).
+  KeepFocusVisible.install();
   // Learn articles in Spanish (app_data.json "learn"; on since 2026-11-29).
   // Needs AppData and the English corpus first.
   if (AppData.instance.learn.spanishArticles) {
@@ -338,9 +344,13 @@ class MhadApp extends ConsumerWidget {
               // Crisis access on wide screens is the sidebar's crisis card; on
               // mobile it lives in the "More" sheet. (The floating
               // GlobalCrisisButton was removed 2026-06-22.)
-              child: BreachNoticeGate(
-                initiallyAcknowledged: breachNoticeAcknowledged,
-                child: ResponsiveShell(child: child ?? const SizedBox.shrink()),
+              // A visible ring around the keyboard focus, drawn above every
+              // page and dialog (V5-E3).
+              child: FocusRing(
+                child: BreachNoticeGate(
+                  initiallyAcknowledged: breachNoticeAcknowledged,
+                  child: ResponsiveShell(child: child ?? const SizedBox.shrink()),
+                ),
               ),
             ),
           ),

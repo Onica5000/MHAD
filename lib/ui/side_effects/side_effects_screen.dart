@@ -28,7 +28,8 @@ import 'package:mhad/domain/model/directive.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/ui/widgets/fda_label_dialog.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/photo_action_card.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// "Are you experiencing these side effects?" — for the user's CURRENT
 /// medications the AI lists common, well-documented side effects; the user
@@ -59,6 +60,9 @@ class _SideEffectsScreenState extends ConsumerState<SideEffectsScreen> {
   bool _generating = false;
   String? _error;
 
+  /// The Medications step of this directive's form (null if it has none).
+  int? _medsStep;
+
   @override
   void initState() {
     super.initState();
@@ -69,7 +73,12 @@ class _SideEffectsScreenState extends ConsumerState<SideEffectsScreen> {
     final repo = ref.read(directiveRepositoryProvider);
     final pref = await repo.getPreferences(widget.directiveId);
     final meds = await repo.getMedications(widget.directiveId);
+    final directive = await repo.getDirectiveById(widget.directiveId);
     if (!mounted) return;
+    final medsStep = formTypeFromName(directive?.formType)
+            ?.steps
+            .indexOf(WizardStep.medications) ??
+        -1;
     // "Currently taking" = the medications the user is currently on
     // (entryType 'current'). Preferred meds are ones they'd want IF treated,
     // not ones they take now; avoid/limitation entries aren't taken either —
@@ -106,6 +115,7 @@ class _SideEffectsScreenState extends ConsumerState<SideEffectsScreen> {
       }
     }
     setState(() {
+      _medsStep = medsStep >= 0 ? medsStep : null;
       _currentMeds = names;
       _labelMeds = labelNames;
       _items = items;
@@ -253,96 +263,139 @@ class _SideEffectsScreenState extends ConsumerState<SideEffectsScreen> {
 
     return Scaffold(
       backgroundColor: p.scaffoldBackground,
-      body: Column(
-        children: [
-          const BackLink(),
-          Expanded(
-            child: _loading
-                ? const PageLoading()
-                : ListView(
-                    padding: readingPagePadding(context),
-                    children: [
-                      PageHero(
-                        art: AppArt.flowSideEffects,
-                        eyebrow: context.l10n.sideEffectsOptionalAddOn,
-                        title: EditorialHeading(text: context.l10n.medsStepSideEffectsTitle),
-                        lead: context.l10n.sideEffectsForTheMedicationsYouRe,
-                      ),
-                      const SizedBox(height: 16),
-                      if (_labelMeds.isEmpty)
-                        _noMedsCard(p)
-                      else ...[
-                        // The AI checklist covers medications taken now; a
-                        // list with only limited meds still gets the labels.
-                        if (_currentMeds.isNotEmpty) _generateBar(p, hasKey),
-                        if (_error != null) ...[
-                          const SizedBox(height: 12),
-                          InfoBanner(
-                            icon: Icons.info_outline,
-                            variant: InfoBannerVariant.warning,
-                            text: _error!,
-                          ),
-                        ],
-                        if (_items.isNotEmpty) ...[
-                          const SizedBox(height: 16),
-                          ..._buildGroupedItems(p),
-                          const SizedBox(height: 16),
-                          InfoBanner(
-                            icon: Icons.medical_information_outlined,
-                            variant: InfoBannerVariant.info,
-                            text: context
-                                .l10n
-                                .sideEffectsBringAnythingYouCheckAnd,
-                          ),
-                        ],
-                        if (_interactions.isNotEmpty) ...[
-                          const SizedBox(height: 24),
-                          SectionLabel(
-                            context.l10n.sideEffectsAskYourDoctorOrPharmacist,
-                          ),
-                          const SizedBox(height: 8),
-                          ..._interactions.map((n) => _interactionCard(p, n)),
-                          const SizedBox(height: 6),
-                          InfoBanner(
-                            icon: Icons.info_outline,
-                            variant: InfoBannerVariant.info,
-                            text: context
-                                .l10n
-                                .sideEffectsTheseArePossibleInteractionsDrawn,
-                          ),
-                        ],
-                        // AI-free: the official FDA label for every current
-                        // medication, with or without an AI key. The AI
-                        // checklist above is an optional summary of these.
-                        const SizedBox(height: 24),
-                        SectionLabel(
-                          context.l10n.sideEffectsOfficialLabelsHeading,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          context.l10n.sideEffectsOfficialLabelsIntro,
-                          style: TextStyle(
-                            fontSize: 14, height: MhadType.leadingParagraph,
-                            color: p.textMuted,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        for (final med in _labelMeds)
-                          FdaLabelCard(medName: med),
-                      ],
-                    ],
+      body: _loading
+          ? const Column(children: [
+              BackLink(),
+              Expanded(child: PageLoading()),
+            ])
+          : ReadingPage(
+            top: const BackLink(),
+            intro: PageHero(
+              art: AppArt.flowSideEffects,
+              eyebrow: context.l10n.sideEffectsOptionalAddOn,
+              title: EditorialHeading(text: context.l10n.medsStepSideEffectsTitle),
+              lead: context.l10n.sideEffectsForTheMedicationsYouRe,
+            ),
+            introGap: 16,
+            children: [
+              if (_labelMeds.isEmpty)
+                _noMedsCard(p)
+              else ...[
+                // The AI checklist covers medications taken now; a
+                // list with only limited meds still gets the labels.
+                if (_currentMeds.isNotEmpty) _generateBar(p, hasKey),
+                if (_error != null) ...[
+                  const SizedBox(height: 12),
+                  InfoBanner(
+                    icon: Icons.info_outline,
+                    variant: InfoBannerVariant.warning,
+                    text: _error!,
                   ),
+                ],
+                if (_items.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  ..._buildGroupedItems(p),
+                  const SizedBox(height: 16),
+                  InfoBanner(
+                    icon: Icons.medical_information_outlined,
+                    variant: InfoBannerVariant.info,
+                    text: context
+                        .l10n
+                        .sideEffectsBringAnythingYouCheckAnd,
+                  ),
+                ],
+                if (_interactions.isNotEmpty) ...[
+                  const SizedBox(height: 24),
+                  SectionLabel(
+                    context.l10n.sideEffectsAskYourDoctorOrPharmacist,
+                  ),
+                  const SizedBox(height: 8),
+                  ..._interactions.map((n) => _interactionCard(p, n)),
+                  const SizedBox(height: 6),
+                  InfoBanner(
+                    icon: Icons.info_outline,
+                    variant: InfoBannerVariant.info,
+                    text: context
+                        .l10n
+                        .sideEffectsTheseArePossibleInteractionsDrawn,
+                  ),
+                ],
+                // AI-free: the official FDA label for every current
+                // medication, with or without an AI key. The AI
+                // checklist above is an optional summary of these.
+                const SizedBox(height: 24),
+                SectionLabel(
+                  context.l10n.sideEffectsOfficialLabelsHeading,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  context.l10n.sideEffectsOfficialLabelsIntro,
+                  style: TextStyle(
+                    fontSize: 14, height: MhadType.leadingParagraph,
+                    color: p.textMuted,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final med in _labelMeds)
+                  FdaLabelCard(medName: med),
+              ],
+            ],
           ),
-        ],
-      ),
+
     );
   }
 
+  /// Nothing to check yet: say why, with the way to the Medications step
+  /// (when this form has one).
   Widget _noMedsCard(MhadPalette p) {
-    return InfoBanner(
+    final step = _medsStep;
+    final l = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _emptyState(step),
+        const SizedBox(height: DesignTokens.space24),
+        SectionLabel(l.sideEffectsPreviewHeading),
+        const SizedBox(height: DesignTokens.space8),
+        EqualHeightGrid(
+          columns: 3,
+          minColumnWidth: 200,
+          children: [
+            _PreviewCard(
+              icon: Icons.description_outlined,
+              title: l.sideEffectsOfficialLabelsHeading,
+              body: l.sideEffectsOfficialLabelsIntro,
+            ),
+            _PreviewCard(
+              icon: Icons.checklist_outlined,
+              title: l.sideEffectsChecklistOptionalTitle,
+              body: l.sideEffectsPreviewChecklistBody,
+            ),
+            _PreviewCard(
+              icon: Icons.forum_outlined,
+              title: l.sideEffectsAskYourDoctorOrPharmacist,
+              body: l.sideEffectsPreviewInteractionsBody,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _emptyState(int? step) {
+    return EmptyState(
       icon: Icons.medication_outlined,
-      variant: InfoBannerVariant.info,
-      text: context.l10n.sideEffectsAddTheMedicationsYouRe,
+      art: AppArt.stepMedications,
+      title: context.l10n.sideEffectsNoMedsTitle,
+      message: context.l10n.sideEffectsAddTheMedicationsYouRe,
+      action: step == null
+          ? null
+          : FilledButton.icon(
+              onPressed: () => context
+                  .go(AppRoutes.wizardStepRoute(widget.directiveId, step)),
+              icon: const Icon(Icons.medication_outlined),
+              label: Text(context.l10n.sideEffectsGoToMedications),
+            ),
     );
   }
 
@@ -622,6 +675,38 @@ class _SideEffectRow extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// One thing the side-effects page shows once medications are listed.
+class _PreviewCard extends StatelessWidget {
+  const _PreviewCard(
+      {required this.icon, required this.title, required this.body});
+  final IconData icon;
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Theme.of(context).mhadPalette;
+    final text = Theme.of(context).textTheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(DesignTokens.space16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: p.primary),
+            const SizedBox(height: DesignTokens.space8),
+            Text(title, style: text.titleSmall),
+            const SizedBox(height: DesignTokens.space4),
+            Text(body, style: text.bodySmall?.copyWith(color: p.textMuted)),
+          ],
+        ),
       ),
     );
   }

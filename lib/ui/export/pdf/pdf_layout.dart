@@ -31,8 +31,9 @@ String draftLabel(DraftMode mode) => isReferenceCopy
     ? 'TRADUCCIÓN DE REFERENCIA'
     : switch (mode) {
       DraftMode.finalCopy => '',
-      DraftMode.draftGeneral => 'DRAFT — UNSIGNED',
-      DraftMode.draftSignedAvailable => 'DRAFT — signed copy on file',
+      DraftMode.draftGeneral => tr('DRAFT — UNSIGNED', 'BORRADOR — SIN FIRMAR'),
+      DraftMode.draftSignedAvailable =>
+        tr('DRAFT — signed copy on file', 'BORRADOR — hay una copia firmada'),
     };
 
 /// A very light, rotated full-page watermark for draft exports. Returns an
@@ -43,9 +44,10 @@ pw.Widget draftWatermark(DraftMode mode) {
       ? 'TRADUCCIÓN — NO FIRMAR'
       : switch (mode) {
     DraftMode.finalCopy => '',
-    DraftMode.draftGeneral => 'DRAFT — not the signed copy',
-    DraftMode.draftSignedAvailable =>
-      'DRAFT — a signed, witnessed original exists',
+    DraftMode.draftGeneral =>
+      tr('DRAFT — not the signed copy', 'BORRADOR — no es la copia firmada'),
+    DraftMode.draftSignedAvailable => tr('DRAFT — a signed, witnessed original exists',
+        'BORRADOR — existe un original firmado ante testigos'),
   };
   if (text.isEmpty) return pw.SizedBox();
   return pw.FullPage(
@@ -413,8 +415,10 @@ pw.Widget pageFooter(String footerText) {
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
         children: [
           pw.Text(
-            tr('Disabilities Law Project 2005. All Rights Reserved.',
-                'Traducción de referencia del formulario del Disabilities Law Project (2005)'),
+            isReferenceCopy
+                ? 'Traducción de referencia del formulario del Disabilities Law Project (2005)'
+                : tr('Disabilities Law Project 2005. All Rights Reserved.',
+                    'Disabilities Law Project 2005. Todos los derechos reservados.'),
             style: pw.TextStyle(fontSize: 6.5, color: kDarkGrey),
           ),
           pw.Text(
@@ -578,7 +582,7 @@ pw.Widget medTable(
 // ---------------------------------------------------------------------------
 
 String monthName(int month) {
-  if (isReferenceCopy) {
+  if (currentFormLang == FormLang.es) {
     return const [
       '', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
       'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',

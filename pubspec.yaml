@@ -16,18 +16,15 @@ dependencies:
   flutter_riverpod: ^3.3.1
 
   # Navigation
-  go_router: ^17.5.0
+  go_router: ^18.1.4
 
-  # Database (Drift = type-safe SQLite with code generation)
-  # sqlcipher_flutter_libs replaces sqlite3_flutter_libs + adds encryption support.
-  # We do NOT use drift_flutter (it pulls in sqlite3_flutter_libs causing DEX conflict).
-  drift: ^2.31.0
-  sqlite3: ^2.4.0
-  sqlcipher_flutter_libs: ^0.6.8
+  # Database (Drift = type-safe SQLite with code generation). sqlite3 3 bundles
+  # SQLite itself through a build hook (see `hooks:` at the end) — the old
+  # sqlcipher_flutter_libs plugin reached end of life (2026-11-30). The web
+  # app loads web/sqlite3.wasm, which must come from the same sqlite3 release.
+  drift: ^2.35.4
+  sqlite3: ^3.9.2
   path_provider: ^2.1.5
-
-  # Web database support (drift WASM)
-  sqlite3_web: ^0.2.0
 
   # AI (Gemini free tier)
   google_generative_ai: ^0.4.7
@@ -90,7 +87,7 @@ dependencies:
   path: ^1.9.0
   web: ^1.1.0
   intl: ^0.20.1
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
   uuid: ^4.6.0
   collection: ^1.19.1
   # flutter_windowmanager removed — incompatible with AGP 8+
@@ -99,7 +96,7 @@ dependencies:
   speech_to_text: ^7.3.0
   # Audio capture for AI dictation (record PCM -> WAV -> Gemini transcribes).
   # speech_to_text stays the no-AI fallback. Web + native via one API.
-  record: ^6.2.1
+  record: ^7.2.0
   nfc_manager: ^4.1.1
   ndef_record: ^1.4.2
   archive: ^4.0.9
@@ -111,7 +108,9 @@ dev_dependencies:
 
   # Code generation
   build_runner: ^2.15.0
-  drift_dev: ^2.31.0
+  # After regenerating, run generated_database_test: drift_dev 2.31 with
+  # analyzer 10 once dropped every foreign key from the generated file.
+  drift_dev: ^2.35.3
 
   # App icon generation
   flutter_launcher_icons: ^0.14.1
@@ -165,3 +164,24 @@ flutter:
           weight: 400
         - asset: assets/fonts/AtkinsonHyperlegible-Bold.ttf
           weight: 700
+    # The few symbols the app shows that none of the fonts above has
+    # (☐ ✓ ● ○ ⚠ → ⋮ ⋯ ⌘ and close relatives), cut from Noto (SIL OFL) to ~18 KB
+    # in all. Without them Flutter web fetches Noto fonts from Google's
+    # servers on first use (gap audit V5-D1). Listed in kSymbolFallbacks.
+    - family: MHAD Symbols 2
+      fonts:
+        - asset: assets/fonts/NotoSansSymbols2-MhadSubset.ttf
+    - family: MHAD Symbols
+      fonts:
+        - asset: assets/fonts/NotoSansSymbols-MhadSubset.ttf
+    - family: MHAD Math
+      fonts:
+        - asset: assets/fonts/NotoSansMath-MhadSubset.ttf
+
+# Native builds (deferred) keep an encrypted database: sqlite3's build hook
+# bundles SQLCipher instead of plain SQLite (`PRAGMA key`; checked in
+# app_database_native.dart). The web app doesn't use it (sqlite3.wasm).
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher

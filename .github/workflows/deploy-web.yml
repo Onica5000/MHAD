@@ -77,7 +77,11 @@ jobs:
         # console resolve to real Dart file:line (the repo is public, so the
         # source is already visible). Helps debug production-only runtime crashes
         # that build/analyze/unit-tests can't catch.
-        run: flutter build web --release --base-href "/MHAD/" --pwa-strategy=none --source-maps
+        # --no-web-resources-cdn: the display engine (CanvasKit) and its
+        # default font ship with the app instead of loading from Google's
+        # servers, so a page load contacts no outside host (gap audit V5-D1;
+        # tool/web_smoke.py fails if one does).
+        run: flutter build web --release --base-href "/MHAD/" --pwa-strategy=none --source-maps --no-web-resources-cdn
 
       # Load the release build in headless Chromium and fail the deploy if the
       # app never reaches its first frame or throws an uncaught error. Catches

@@ -1,7 +1,9 @@
 import 'dart:typed_data';
+import 'dart:ui' show Locale;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mhad/data/database/app_database.dart';
+import 'package:mhad/l10n/app_localizations.dart';
 import 'package:mhad/ui/export/pdf/notes_pdf.dart';
 import 'package:mhad/ui/export/pdf/pdf_generator.dart';
 import 'package:mhad/ui/export/pdf/supplementary_pdf.dart';
@@ -152,6 +154,9 @@ WitnessesData _makeWitness(int number) => WitnessesData(
       phone: '215-555-000$number',
     );
 
+final _en = lookupAppLocalizations(const Locale('en'));
+final _es = lookupAppLocalizations(const Locale('es'));
+
 // ─── Tests ───────────────────────────────────────────────────────────────────
 
 void main() {
@@ -159,13 +164,13 @@ void main() {
 
   group('buildSupplementaryPages()', () {
     test('returns a non-empty list of pages', () {
-      final pages = buildSupplementaryPages();
+      final pages = buildSupplementaryPages(_en);
       expect(pages, isNotEmpty);
     });
 
     test('returns a single MultiPage (content may flow across printed pages)',
         () {
-      final pages = buildSupplementaryPages();
+      final pages = buildSupplementaryPages(_en);
       expect(pages, hasLength(1));
     });
   });
@@ -174,13 +179,66 @@ void main() {
 
   group('buildNotesPages()', () {
     test('returns a non-empty list of pages', () {
-      final pages = buildNotesPages();
+      final pages = buildNotesPages(_en);
       expect(pages, isNotEmpty);
     });
 
     test('returns exactly one page', () {
-      final pages = buildNotesPages();
+      final pages = buildNotesPages(_en);
       expect(pages, hasLength(1));
+    });
+  });
+
+  // ── The reader's language (gap audit V5-C1) ───────────────────────────────
+
+  group('app-made pages in Spanish', () {
+    test('the legal summary and the checklist build in Spanish', () {
+      expect(buildSupplementaryPages(_es), hasLength(1));
+      expect(buildNotesPages(_es), hasLength(1));
+    });
+
+    test('every page string has its own Spanish, citations unchanged', () {
+      final pairs = <String, String>{
+        _en.pdfSuppTitle: _es.pdfSuppTitle,
+        _en.pdfSuppComplyBody: _es.pdfSuppComplyBody,
+        _en.pdfSuppLimitsBody: _es.pdfSuppLimitsBody,
+        _en.pdfNotesTitle: _es.pdfNotesTitle,
+        _en.pdfLegalLangNotice: _es.pdfLegalLangNotice,
+        _en.pdfLegalLangIntro('X'): _es.pdfLegalLangIntro('X'),
+      };
+      pairs.forEach((en, es) {
+        expect(es, isNot(en));
+        for (final cite in RegExp(r'§+ ?[\d().–, ]+').allMatches(en)) {
+          expect(es, contains(cite.group(0)!.trim()), reason: en);
+        }
+      });
+      // Terms docs/SPANISH_STYLE.md rules out.
+      final all = [
+        _es.pdfSuppDivorceBody, _es.pdfSuppGuardianBody, _es.pdfSuppConflictBody,
+        _es.pdfLegalLangEffective,
+      ].join(' ').toLowerCase();
+      expect(all, isNot(contains('poder notarial')));
+      expect(all, isNot(contains('médico de cabecera')));
+    });
+
+    test('a Spanish export builds, with the form still in English', () async {
+      final bytes = await const PdfGenerator(
+        includeCombined: true,
+        includeDeclaration: false,
+        includePoa: false,
+        includeSupplementary: true,
+        includeNotes: true,
+        languageCode: 'es',
+      ).generate(
+        directive: _makeDirective(),
+        agents: const [],
+        prefs: null,
+        additional: null,
+        guardian: null,
+        medications: const [],
+        witnesses: const [],
+      );
+      expect(_pageCount(bytes), greaterThan(3));
     });
   });
 

@@ -14,6 +14,19 @@ with an independent Web Crypto implementation of the documented format and
 holds nothing readable, reload, refuse a wrong passphrase, unlock with the
 right one and get the typed text back.
 
+Last, it opens the Export page and checks the PDF preview renders: printing
+loads pdf.js through window.eval, which the CSP refuses and web/boot.js
+answers instead.
+
+It also fails when the first load grows past a size budget (FIRST_LOAD_BUDGET,
+MAIN_JS_BUDGET): a phone in a crisis should not wait for an accidental
+megabyte. Raise a budget only on purpose, after checking what grew
+(tool/bundle_sizes.py attributes main.dart.js to packages).
+
+Throughout, it fails on any Content-Security-Policy violation (the page's
+meta CSP, gap audit V5-D3: a refused script, connection or frame means the
+policy and the app disagree) and on any outside host contacted on load.
+
 Usage (from the repo root, after `flutter build web --base-href "/MHAD/"`):
 
     python3 tool/web_smoke.py build/web
@@ -78,16 +91,40 @@ DECRYPT_COPY_JS = """async (pass) => {
   }
 }"""
 
-# Outside hosts the app may contact just by loading (no user action). The
-# privacy policy names each one ("No third-party tracking" section); a new
-# host here means the policy must name it too, so the check fails until both
-# change together. Lookups the person starts (NIH/NLM, FDA, ZIP) don't run on
-# load and aren't listed.
-LOAD_HOSTS = {
-    "www.gstatic.com",  # Flutter's display engine (CanvasKit)
-    "fonts.gstatic.com",  # fallback fonts
-}
+# Outside hosts the app may contact just by loading (no user action): none.
+# Since 2026-11-30 (gap audit V5-D1) the display engine and its default font
+# ship with the app (`flutter build web --no-web-resources-cdn`) and the few
+# symbols its text fonts lack are bundled (`kSymbolFallbacks`), and the
+# privacy policy says so ("No third-party tracking" section). A host here
+# would mean the policy must name it too, so the check fails until both change
+# together. Lookups the person starts (NIH/NLM, FDA, ZIP) don't run on load.
+LOAD_HOSTS: set[str] = set()
 FIRST_FRAME_TIMEOUT_MS = 90_000
+
+# Bytes of the build fetched until the first frame (uncompressed, as files;
+# GitHub Pages gzips them on the way) and of main.dart.js alone. Measured
+# 2026-11-30: 13.8 MB and 7.25 MB. About 10% headroom (gap audit V5-G1).
+FIRST_LOAD_BUDGET = 16_000_000
+MAIN_JS_BUDGET = 8_000_000
+
+# Reports every CSP violation to Python through an exposed binding, so the
+# reports survive the walk's reload. Chrome also logs them to the console
+# ("Refused to …"); both are collected.
+CSP_LISTENER_JS = """
+document.addEventListener('securitypolicyviolation', (e) => {
+  window.__reportCsp(`${e.effectiveDirective} blocked ${e.blockedURI || '(inline)'}`);
+});
+"""
+
+
+def watch_csp(target, found: list[str]) -> None:
+    """Collect CSP violations from a Page or BrowserContext into `found`."""
+    target.expose_binding("__reportCsp", lambda _source, v: found.append(v))
+    target.add_init_script(CSP_LISTENER_JS)
+
+
+def is_csp_console(text: str) -> bool:
+    return "Content Security Policy" in text or "Content-Security-Policy" in text
 
 
 class _Handler(http.server.SimpleHTTPRequestHandler):
@@ -154,9 +191,12 @@ def locked_progress_walk(browser, url: str) -> list[str]:
         return ok
 
     context = browser.new_context(viewport={"width": 1280, "height": 900})
+    csp: list[str] = []
+    watch_csp(context, csp)
     page = context.new_page()
     errors: list[str] = []
     page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: csp.append(m.text) if is_csp_console(m.text) else None)
     try:
         _boot(page, url)
         if not step(click_named(page, "button", "Start now"),
@@ -234,8 +274,50 @@ def locked_progress_walk(browser, url: str) -> list[str]:
              "the typed text came back after unlocking")
         step(not errors, "no page errors during the walk"
              + (f" ({errors[0][:120]})" if errors else ""))
+        step(not csp, "no Content-Security-Policy violations during the walk"
+             + (f" ({csp[0][:160]})" if csp else ""))
     except PlaywrightTimeout as e:
         step(False, f"timed out: {str(e)[:160]}")
+    finally:
+        context.close()
+    return problems
+
+
+def export_preview_check(browser, url: str) -> list[str]:
+    """The Export page's PDF preview renders, with no CSP violation."""
+    problems: list[str] = []
+    context = browser.new_context(viewport={"width": 1440, "height": 1100})
+    csp: list[str] = []
+    watch_csp(context, csp)
+    page = context.new_page()
+    page.on("console", lambda m: csp.append(m.text) if is_csp_console(m.text) else None)
+    try:
+        _boot(page, url)
+        page.evaluate("() => { location.hash = '#/'; }")
+        page.wait_for_timeout(1500)
+        enable_semantics(page)
+        click_named(page, "button", "Start now")
+        page.wait_for_timeout(2000)
+        enable_semantics(page)
+        click_named(page, "button", "No, keep nothing", timeout=4000)
+        page.wait_for_timeout(1500)
+        page.evaluate("() => { location.hash = '#/export/1'; }")
+        rendered = False
+        for _ in range(30):  # up to ~30 s: pdf.js import + worker + raster
+            page.wait_for_timeout(1000)
+            enable_semantics(page)
+            if page.get_by_role("button", name=re.compile(r"^Go to page 1\b")).count():
+                rendered = True
+                break
+        for ok, what in ((rendered, "the Export page's PDF preview renders"),
+                         (not csp, "no Content-Security-Policy violations on the Export page"
+                          + (f" ({csp[0][:160]})" if csp else ""))):
+            print(("ok:   " if ok else "FAIL: ") + what)
+            if not ok:
+                problems.append(what)
+    except PlaywrightTimeout as e:
+        print(f"FAIL: export preview timed out: {str(e)[:160]}")
+        problems.append("export preview timed out")
     finally:
         context.close()
     return problems
@@ -258,18 +340,23 @@ def main() -> int:
     page_errors: list[str] = []
     failed_requests: list[str] = []
     outside_hosts: set[str] = set()
+    loaded_paths: set[str] = set()
     console_errors: list[str] = []
+    csp_violations: list[str] = []
     first_frame = False
+    first_frame_seen = False
     has_view = False
     walk_problems: list[str] = []
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1280, "height": 900})
+            watch_csp(page, csp_violations)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
             page.on(
                 "console",
-                lambda m: console_errors.append(m.text)
+                lambda m: (csp_violations if is_csp_console(m.text)
+                           else console_errors).append(m.text)
                 if m.type == "error"
                 else None,
             )
@@ -294,6 +381,12 @@ def main() -> int:
                 and urlparse(r.url).scheme in ("http", "https")
                 else None,
             )
+            page.on(
+                "requestfinished",
+                lambda r: loaded_paths.add(urlparse(r.url).path[len(BASE):] or "index.html")
+                if r.url.startswith(url) and not first_frame_seen
+                else None,
+            )
 
             page.goto(url, wait_until="load")
             try:
@@ -305,6 +398,7 @@ def main() -> int:
                 first_frame = True
             except PlaywrightTimeout:
                 pass
+            first_frame_seen = True
             has_view = page.evaluate(
                 "() => !!document.querySelector('flutter-view')"
             )
@@ -312,21 +406,43 @@ def main() -> int:
             if first_frame and has_view:
                 print("locked progress walk:")
                 walk_problems = locked_progress_walk(browser, url)
+                print("export preview:")
+                walk_problems += export_preview_check(browser, url)
             browser.close()
     finally:
         server.shutdown()
 
     unlisted = sorted(outside_hosts - LOAD_HOSTS)
+    first_load = sum((root / p).stat().st_size for p in loaded_paths
+                     if (root / p).is_file())
+    main_js = (root / "main.dart.js").stat().st_size
+    over_budget = [
+        f"{what} is {size / 1e6:.2f} MB, over its {budget / 1e6:.1f} MB budget"
+        for what, size, budget in (("the first load", first_load, FIRST_LOAD_BUDGET),
+                                   ("main.dart.js", main_js, MAIN_JS_BUDGET))
+        if size > budget]
+    print(f"first load: {first_load / 1e6:.2f} MB in {len(loaded_paths)} files "
+          f"(budget {FIRST_LOAD_BUDGET / 1e6:.1f} MB); main.dart.js "
+          f"{main_js / 1e6:.2f} MB (budget {MAIN_JS_BUDGET / 1e6:.1f} MB)")
     ok = (first_frame and has_view and not page_errors and not failed_requests
-          and not unlisted and not walk_problems)
+          and not unlisted and not walk_problems and not csp_violations
+          and not over_budget)
+    for o in over_budget:
+        print(f"over budget: {o} — find what grew with tool/bundle_sizes.py, "
+              "then shrink it or raise the budget on purpose")
     print(f"first frame reached: {first_frame}; flutter-view present: {has_view}")
     for e in page_errors:
         print(f"page error: {e}")
     for r in failed_requests:
         print(f"failed request: {r}")
     for h in unlisted:
-        print(f"outside host not named in the privacy policy: {h} "
-              "(add it there and to LOAD_HOSTS, or stop contacting it)")
+        print(f"outside host contacted on load: {h} (the privacy policy says "
+              "a page load contacts none — stop contacting it, or name it "
+              "there and in LOAD_HOSTS; a build without "
+              "--no-web-resources-cdn loads the engine from www.gstatic.com)")
+    for v in csp_violations:
+        print(f"Content-Security-Policy violation on load: {v[:200]} (web/index.html "
+              "CSP and the app disagree — see lib/services/outside_hosts.dart)")
     for c in console_errors:  # informational; not a failure on its own
         print(f"console error (not fatal): {c}")
     print("PASS" if ok else "FAIL")

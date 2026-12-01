@@ -14,7 +14,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/status_pill.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// Revocation flow (v2 prototype `m-revoke`, v3 canonical PA statutory
 /// wording).
@@ -125,30 +125,26 @@ class _RevocationScreenState extends ConsumerState<RevocationScreen> {
       // Prototype ScrRevoke (mobile-extra.jsx L1551-1656) opens with
       // CrisisBar + a thin in-body back row, then the editorial 'Are you
       // sure?' headline. No Material AppBar.
-      body: Column(children: [
-        const BackLink(),
-        Expanded(child: ListView(
-        padding: readingPagePadding(context),
-        children: [
-          // Editorial 'PERMANENT ACTION' pill replaces what was the
-          // AppBar's title. The 38pt 'Are you sure?' headline below
-          // matches the prototype L1568 wording exactly.
-          StatusPill(
+      body: ReadingPage(
+        top: const BackLink(),
+        // Editorial 'PERMANENT ACTION' pill replaces what was the
+        // AppBar's title. The 38pt 'Are you sure?' headline below
+        // matches the prototype L1568 wording exactly.
+        // Photo header (an open door): 'Are you sure?' + what revoking
+        // means. The red PERMANENT ACTION pill above keeps the weight.
+        intro: PageHero(
+          above: StatusPill(
             label: context.l10n.revocationPermanentAction,
             foreground: cs.onErrorContainer,
             background: cs.errorContainer,
           ),
-          const SizedBox(height: 12),
-          // Photo header (an open door): 'Are you sure?' + what revoking
-          // means. The red PERMANENT ACTION pill above keeps the weight.
-          PageHero(
-            art: AppArt.flowRevocation,
-            title: EditorialHeading(
-                text: context.l10n.revocationAreYouSure,),
-            lead: context.l10n.revocationYourDirectiveWillNoLonger,
-          ),
-
-          const SizedBox(height: 16),
+          art: AppArt.flowRevocation,
+          title: EditorialHeading(
+              text: context.l10n.revocationAreYouSure,),
+          lead: context.l10n.revocationYourDirectiveWillNoLonger,
+        ),
+        introGap: 16,
+        children: [
           // Plain-language "how it works" steps (artboard WebRevoke) — sits
           // above the verbatim statutory statement as an actionable summary.
           Card(
@@ -303,8 +299,7 @@ class _RevocationScreenState extends ConsumerState<RevocationScreen> {
                 context.l10n.revocationIfYouHaveAnyFurther,
           ),
         ],
-      )),
-      ]),
+      ),
     );
   }
 }

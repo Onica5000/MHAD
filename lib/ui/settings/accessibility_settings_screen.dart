@@ -10,7 +10,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/language_toggle.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// Accessibility settings. All preferences persist via SharedPreferences
 /// (see [AccessibilitySettingsNotifier]) and apply app-wide:
@@ -36,20 +36,16 @@ class AccessibilitySettingsScreen extends ConsumerWidget {
       // Prototype ScrA (gap-analysis.jsx L1067-1161) has CrisisBar + an
       // in-body Back chevron — no Material AppBar. The editorial
       // 'Make it readable.' heading owns the visual title.
-      body: Column(children: [
-        const BackLink(),
-        Expanded(child: ListView(
-        padding: readingPagePadding(context),
+      body: ReadingPage(
+        top: const BackLink(),
+        intro: PageHero(
+          art: AppArt.miscAccessibility,
+          eyebrow: context.l10n.accessibilitySettingsAccessibility,
+          title: EditorialHeading(
+              text: context.l10n.accessibilitySettingsMakeItReadable,),
+          lead: context.l10n.accessibilitySettingsAdjustHowTheAppFeels,
+        ),
         children: [
-          PageHero(
-            art: AppArt.miscAccessibility,
-            eyebrow: context.l10n.accessibilitySettingsAccessibility,
-            title: EditorialHeading(
-                text: context.l10n.accessibilitySettingsMakeItReadable,),
-            lead: context.l10n.accessibilitySettingsAdjustHowTheAppFeels,
-          ),
-
-          const SizedBox(height: 20),
           _TextSizeCard(
             value: settings.textScale,
             onChanged: (v) => ref
@@ -131,8 +127,7 @@ class AccessibilitySettingsScreen extends ConsumerWidget {
             label: Text(context.l10n.accessibilitySettingsResetAccessibilitySettings),
           ),
         ],
-      )),
-      ]),
+      ),
     );
   }
 

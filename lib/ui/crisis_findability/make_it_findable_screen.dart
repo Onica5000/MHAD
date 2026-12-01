@@ -11,7 +11,7 @@ import 'package:mhad/ui/widgets/design/action_row.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// "Make it findable in a crisis" — addresses the #1 evidence-based failure
 /// mode for psychiatric advance directives (the "transmitter/receiver problem":
@@ -32,72 +32,64 @@ class MakeItFindableScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: p.scaffoldBackground,
-      body: Column(
+      body: ReadingPage(
+        top: const BackLink(),
+        intro: PageHero(
+          art: AppArt.flowFindable,
+          eyebrow: context.l10n.makeItFindableCrisisReadiness,
+          title: EditorialHeading(text: context.l10n.makeItFindableMakeItFindableInA),
+          lead: context.l10n.makeItFindableADirectiveOnlyHelpsIf,
+        ),
         children: [
-          const BackLink(),
-          Expanded(
-            child: ListView(
-              padding: readingPagePadding(context),
-              children: [
-                PageHero(
-                  art: AppArt.flowFindable,
-                  eyebrow: context.l10n.makeItFindableCrisisReadiness,
-                  title: EditorialHeading(text: context.l10n.makeItFindableMakeItFindableInA),
-                  lead: context.l10n.makeItFindableADirectiveOnlyHelpsIf,
-                ),
-                const SizedBox(height: 20),
-                SectionLabel(context.l10n.makeItFindableDoTheseNow),
-                const SizedBox(height: 8),
-                ActionRow(
-                  icon: Icons.group_outlined,
-                  tone: ActionRowTone.primary,
-                  title: context.l10n.makeItFindableShareItWithYourAgent,
-                  subtitle:
-                      context.l10n.makeItFindableTheyShouldEachHaveA,
-                  onTap: toExport,
-                ),
-                const SizedBox(height: 12),
-                ActionRow(
-                  icon: Icons.medical_services_outlined,
-                  tone: ActionRowTone.primary,
-                  title: context.l10n.makeItFindableGiveACopyToYour,
-                  subtitle:
-                      context.l10n.makeItFindableAskYourPsychiatristTherapistPrimary,
-                  onTap: toExport,
-                ),
-                const SizedBox(height: 12),
-                ActionRow(
-                  icon: Icons.account_balance_wallet_outlined,
-                  tone: ActionRowTone.primary,
-                  title: context.l10n.makeItFindablePrintAndCarryTheWallet,
-                  subtitle:
-                      context.l10n.makeItFindableAPocketCardThatTells,
-                  onTap: toExport,
-                ),
-                const SizedBox(height: 16),
-                InfoBanner(
-                  icon: Icons.place_outlined,
-                  variant: InfoBannerVariant.info,
-                  text:
-                      context.l10n.makeItFindablePennsylvaniaHasNoStatewideDirective,
-                ),
-                const SizedBox(height: 12),
-                InfoBanner(
-                  icon: Icons.verified_outlined,
-                  variant: InfoBannerVariant.success,
-                  text:
-                      context.l10n.makeItFindableUnderPaAct194A,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  context.l10n.makeItFindableThisIsGeneralInformationAbout,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontStyle: FontStyle.italic, height: MhadType.leadingParagraph,
-                    color: p.textMuted,
-                  ),
-                ),
-              ],
+          SectionLabel(context.l10n.makeItFindableDoTheseNow),
+          const SizedBox(height: 8),
+          ActionRow(
+            icon: Icons.group_outlined,
+            tone: ActionRowTone.primary,
+            title: context.l10n.makeItFindableShareItWithYourAgent,
+            subtitle:
+                context.l10n.makeItFindableTheyShouldEachHaveA,
+            onTap: toExport,
+          ),
+          const SizedBox(height: 12),
+          ActionRow(
+            icon: Icons.medical_services_outlined,
+            tone: ActionRowTone.primary,
+            title: context.l10n.makeItFindableGiveACopyToYour,
+            subtitle:
+                context.l10n.makeItFindableAskYourPsychiatristTherapistPrimary,
+            onTap: toExport,
+          ),
+          const SizedBox(height: 12),
+          ActionRow(
+            icon: Icons.account_balance_wallet_outlined,
+            tone: ActionRowTone.primary,
+            title: context.l10n.makeItFindablePrintAndCarryTheWallet,
+            subtitle:
+                context.l10n.makeItFindableAPocketCardThatTells,
+            onTap: toExport,
+          ),
+          const SizedBox(height: 16),
+          InfoBanner(
+            icon: Icons.place_outlined,
+            variant: InfoBannerVariant.info,
+            text:
+                context.l10n.makeItFindablePennsylvaniaHasNoStatewideDirective,
+          ),
+          const SizedBox(height: 12),
+          InfoBanner(
+            icon: Icons.verified_outlined,
+            variant: InfoBannerVariant.success,
+            text:
+                context.l10n.makeItFindableUnderPaAct194A,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            context.l10n.makeItFindableThisIsGeneralInformationAbout,
+            style: TextStyle(
+              fontSize: 12,
+              fontStyle: FontStyle.italic, height: MhadType.leadingParagraph,
+              color: p.textMuted,
             ),
           ),
         ],

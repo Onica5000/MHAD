@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mhad/data/database/app_database.dart';
 import 'package:mhad/domain/model/directive.dart';
+import 'package:mhad/ui/export/pdf/form_lang.dart';
 import 'package:mhad/ui/export/pdf/pdf_generator.dart';
+import 'package:mhad/ui/export/pdf/wallet_card_generator.dart';
 
 /// PDF visual-verification harness — writes SIX artifacts to build/_pdfcmp/
 /// (filled + blank, for each of the three form types) so they can be
@@ -325,6 +327,58 @@ void main() {
         allergies: allergies,
       );
       final path = 'build/_pdfcmp_es/filled_${type.name}_with_spanish.pdf';
+      File(path).writeAsBytesSync(bytes);
+      // ignore: avoid_print
+      print('WROTE $path (${bytes.length} bytes)');
+      expect(bytes, isNotEmpty);
+    }
+  });
+
+  // The pages PA MHAD writes for the person follow the app language (V5-C1):
+  // the legal summary, the checklist, and the legal-language version.
+  test('render the app-made pages in Spanish', () async {
+    Directory('build/_pdfcmp_es').createSync(recursive: true);
+    for (final legal in [false, true]) {
+      final bytes = await PdfGenerator(
+        includeCombined: true,
+        includeDeclaration: false,
+        includePoa: false,
+        includeSupplementary: !legal,
+        includeNotes: !legal,
+        legalLanguage: legal,
+        languageCode: 'es',
+      ).generate(
+        directive: filledDirective(FormType.combined),
+        agents: agents,
+        prefs: prefs,
+        additional: additional,
+        guardian: guardian,
+        medications: medications,
+        witnesses: witnesses,
+        diagnoses: const [],
+        allergies: allergies,
+      );
+      final path = legal
+          ? 'build/_pdfcmp_es/legal_language_es.pdf'
+          : 'build/_pdfcmp_es/app_pages_es.pdf';
+      File(path).writeAsBytesSync(bytes);
+      // ignore: avoid_print
+      print('WROTE $path (${bytes.length} bytes)');
+      expect(bytes, isNotEmpty);
+    }
+  });
+
+  // The wallet card in each language the person can pick (owner,
+  // 2026-11-30); rasterise both to check the Spanish still fits the card.
+  test('render the wallet card in English and Spanish', () async {
+    Directory('build/_pdfcmp_es').createSync(recursive: true);
+    for (final lang in FormLang.values) {
+      final bytes = await const WalletCardGenerator().generate(
+        directive: filledDirective(FormType.combined),
+        agents: agents,
+        lang: lang,
+      );
+      final path = 'build/_pdfcmp_es/wallet_card_${lang.name}.pdf';
       File(path).writeAsBytesSync(bytes);
       // ignore: avoid_print
       print('WROTE $path (${bytes.length} bytes)');

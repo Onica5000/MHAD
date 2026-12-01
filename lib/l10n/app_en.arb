@@ -1647,6 +1647,14 @@
   "exportHeadsUpTheLegalLanguage": "Heads up: the legal-language version is for reference only. Sign and use the plain-language official form.",
   "exportOpenPdf": "Open PDF",
   "exportOpenWalletCardPdf": "Open wallet card (PDF)",
+  "exportWalletCardLanguage": "Card language",
+  "@exportWalletCardLanguage": {
+    "description": "Export page: label above the English / Español choice for the wallet card PDF."
+  },
+  "exportWalletCardLanguageHelp": "Hospital staff read this card. Choose the language that works for them — you can print one of each.",
+  "@exportWalletCardLanguageHelp": {
+    "description": "Export page: why the wallet card has its own language choice."
+  },
   "exportDownload": "Download",
   "exportFhirJson": "FHIR JSON",
   "exportFhirXml": "FHIR XML",
@@ -1675,6 +1683,365 @@
   "exportSpanishReferenceCopyHelp": "Adds a Spanish translation of your filled-in form at the end. Sign only the English form — it is the legal document.",
   "@exportSpanishReferenceCopyHelp": {
     "description": "Under the Spanish-copy option: the English form stays the legal document."
+  },
+  "pdfMetaTitle": "PA Mental Health Advance Directive",
+  "@pdfMetaTitle": {
+    "description": "PDF file metadata (shown by PDF viewers)."
+  },
+  "pdfMetaSubject": "Pennsylvania Mental Health Advance Directive — Act 194 of 2004",
+  "@pdfMetaSubject": {
+    "description": "PDF file metadata (shown by PDF viewers)."
+  },
+  "pdfSuppHeader": "Supplementary Legal Information",
+  "@pdfSuppHeader": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppFooter": "Supplementary Information — PA Act 194",
+  "@pdfSuppFooter": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppTitle": "SUPPLEMENTARY INFORMATION — PA Act 194 (20 Pa.C.S. Chapter 58)",
+  "@pdfSuppTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppIntro": "The following summarizes key statutory provisions that the official form does not restate. It is provided for information only and is not legal or medical advice — consult a licensed Pennsylvania attorney about your situation.",
+  "@pdfSuppIntro": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppSectionRights": "1 · Your rights and what providers must do",
+  "@pdfSuppSectionRights": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppComplyTitle": "Providers must comply (§§ 5804, 5842)",
+  "@pdfSuppComplyTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppComplyBody": "Attending physicians and mental health care providers must comply with your directive, and with your agent’s decisions to the same extent as if you had made them. A provider who cannot comply must promptly tell you (or your agent/guardian), document the reasons, make every reasonable effort to assist a transfer to a provider who will comply — and treat you consistently with the directive while the transfer is pending.",
+  "@pdfSuppComplyBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppAskTitle": "Asking about your directive (§ 5807)",
+  "@pdfSuppAskTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppAskBody": "Providers must ask whether you have a directive when you come into their care, may NOT require one as a condition of treatment, and may not accept or refuse you based only on whether you have one.",
+  "@pdfSuppAskBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppEmergencyTitle": "Emergencies and involuntary treatment (§ 5843(a))",
+  "@pdfSuppEmergencyTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppEmergencyBody": "Your directive governs your voluntary mental health care. It does not change the separate standards for involuntary emergency examination and treatment under the Mental Health Procedures Act (50 P.S. §§ 7302–7304) — treatment over your refusal is only available through those involuntary-commitment procedures, with their own protections.",
+  "@pdfSuppEmergencyBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppCourtTitle": "Urgent court review (§ 5843(d))",
+  "@pdfSuppCourtTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppCourtBody": "If following the directive could cause irreparable harm or death, an interested party may petition the orphans’ court, which must issue an order within 72 hours.",
+  "@pdfSuppCourtBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppSectionAgent": "2 · Your agent",
+  "@pdfSuppSectionAgent": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppDecideTitle": "Your agent decides as YOU would (§ 5836(d))",
+  "@pdfSuppDecideTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppDecideBody": "Your agent must make the decision you would make if you were able — guided by your instructions and known preferences, after consulting your providers about prognosis, alternatives and side effects — not what the agent personally thinks is best.",
+  "@pdfSuppDecideBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppRecordsTitle": "Records access (§ 5836(e))",
+  "@pdfSuppRecordsTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppRecordsBody": "Your agent has the same rights as you to request, examine, copy, and consent (or refuse consent) to disclosure of your mental health records — but may not disclose them except as needed to carry out the agent’s duties.",
+  "@pdfSuppRecordsBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppLimitsTitle": "Hard limits on agent authority (§ 5836(b)–(c))",
+  "@pdfSuppLimitsTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppLimitsBody": "No agent can ever consent to psychosurgery or the termination of parental rights. Electroconvulsive therapy, experimental procedures, and research require your SPECIFIC authorization in the directive (the initialed items on the form).",
+  "@pdfSuppLimitsBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppRemoveTitle": "Removing an agent (§§ 5837, 5806)",
+  "@pdfSuppRemoveTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppRemoveBody": "An agent can be removed for incapacity, willful noncompliance with your directive, assault or threats against you, coercion, voluntary withdrawal, or divorce. Interested parties may challenge an agent in the orphans’ court, and an agent who willfully fails to comply may be removed and liable for damages.",
+  "@pdfSuppRemoveBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppDivorceTitle": "Divorce (§ 5838)",
+  "@pdfSuppDivorceTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppDivorceBody": "If your agent is your spouse, the designation is automatically revoked the moment either of you files for divorce — unless your power of attorney clearly says it should continue.",
+  "@pdfSuppDivorceBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppGuardianTitle": "If a court appoints a guardian (§ 5841)",
+  "@pdfSuppGuardianTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppGuardianBody": "Your mental health power of attorney stays effective even after a guardianship adjudication, and the court is directed to prefer letting your agent continue making your mental health decisions. A guardian is bound by the same obligations as an agent.",
+  "@pdfSuppGuardianBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppSectionForce": "3 · Your directive’s legal force",
+  "@pdfSuppSectionForce": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppConflictTitle": "If documents conflict (§ 5844)",
+  "@pdfSuppConflictTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppConflictBody": "Between conflicting mental health instruments, the one signed latest controls. A mental health power of attorney ALWAYS prevails over a general power of attorney, regardless of which was signed first.",
+  "@pdfSuppConflictBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppOutOfStateTitle": "Out-of-state documents (§ 5845)",
+  "@pdfSuppOutOfStateTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppOutOfStateBody": "A mental health power of attorney executed in another state is valid in Pennsylvania if it conforms to that state’s law, unless the agent’s decisions would conflict with Pennsylvania law.",
+  "@pdfSuppOutOfStateBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppTamperTitle": "Tampering is a crime (§ 5806)",
+  "@pdfSuppTamperTitle": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfSuppTamperBody": "Willfully concealing, cancelling, altering, defacing or destroying a directive without your consent, forging one so that your care changes, or causing someone to sign one through fraud, duress, or undue influence is a felony of the third degree.",
+  "@pdfSuppTamperBody": {
+    "description": "PDF: Supplementary legal information page (20 Pa.C.S. Ch. 58 summary). Statute citations stay as written."
+  },
+  "pdfNotesHeader": "Checklist & Notes",
+  "@pdfNotesHeader": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesTitle": "YOUR MHAD CHECKLIST & NOTES",
+  "@pdfNotesTitle": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesDistribution": "Distribution — Who Should Get Copies",
+  "@pdfNotesDistribution": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesAgent": "My designated agent",
+  "@pdfNotesAgent": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesAlternate": "My alternate agent",
+  "@pdfNotesAlternate": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesPhysician": "My attending physician / psychiatrist",
+  "@pdfNotesPhysician": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesTherapist": "My therapist / counselor",
+  "@pdfNotesTherapist": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesHospital": "My local hospital",
+  "@pdfNotesHospital": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesFamily": "Family members",
+  "@pdfNotesFamily": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesFriends": "Close friends in my support network",
+  "@pdfNotesFriends": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesClergy": "Clergy / spiritual advisor",
+  "@pdfNotesClergy": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesAttorney": "My attorney",
+  "@pdfNotesAttorney": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesKeptCopy": "Kept one copy with my important papers",
+  "@pdfNotesKeptCopy": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesStorage": "Storage Reminders",
+  "@pdfNotesStorage": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesOriginalSafe": "Original is in a safe, easy-to-find place",
+  "@pdfNotesOriginalSafe": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesAgentsKnow": "Agent and alternate agent know where the original is",
+  "@pdfNotesAgentsKnow": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesNotDepositBox": "NOT in a safety deposit box",
+  "@pdfNotesNotDepositBox": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesScanned": "Scanned copy stored online or digitally",
+  "@pdfNotesScanned": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesCopies": "Made multiple copies",
+  "@pdfNotesCopies": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesCapacity": "Capacity Protection",
+  "@pdfNotesCapacity": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesCapacityLetter": "Obtained letter from treating doctor confirming capacity at time of execution",
+  "@pdfNotesCapacityLetter": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesDiscussions": "Discussions Completed",
+  "@pdfNotesDiscussions": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesDiscussedAgent": "Discussed preferences with my agent",
+  "@pdfNotesDiscussedAgent": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesDiscussedPhysician": "Discussed preferences with my attending physician",
+  "@pdfNotesDiscussedPhysician": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesDiscussedFamily": "Discussed with family members",
+  "@pdfNotesDiscussedFamily": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesRenewal": "Renewal Planning",
+  "@pdfNotesRenewal": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesCalendar": "Marked calendar for 2-year expiration date",
+  "@pdfNotesCalendar": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesReexecute": "Plan to review and re-execute before expiration",
+  "@pdfNotesReexecute": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfNotesPersonal": "Personal Notes",
+  "@pdfNotesPersonal": {
+    "description": "PDF: Checklist & notes page (a printed checklist the person ticks by hand)."
+  },
+  "pdfLegalLangHeader": "Legal-Language Version (Informational)",
+  "@pdfLegalLangHeader": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form)."
+  },
+  "pdfLegalLangFooter": "Legal-language version · informational only",
+  "@pdfLegalLangFooter": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form)."
+  },
+  "pdfLegalLangTitle": "LEGAL-LANGUAGE VERSION — INFORMATIONAL ONLY",
+  "@pdfLegalLangTitle": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form)."
+  },
+  "pdfLegalLangNotice": "This is NOT the document you sign. It restates your directive in formal statutory voice for reference only and has not been attorney-reviewed. The official PA MHAD form (your signed copy) is the authoritative, legally valid directive.",
+  "@pdfLegalLangNotice": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form)."
+  },
+  "pdfLegalLangFootnote": "Derived from the same data as your official directive. Verify against counsel before relying on this rendering.",
+  "@pdfLegalLangFootnote": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form)."
+  },
+  "pdfLegalLangNamePlaceholder": "(PRINCIPAL NAME)",
+  "@pdfLegalLangNamePlaceholder": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). Shown when the name is blank."
+  },
+  "pdfLegalLangAddressPlaceholder": "(address)",
+  "@pdfLegalLangAddressPlaceholder": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). Shown when an agent's address is blank."
+  },
+  "pdfLegalLangAgentClause": "{name}, residing at {address}",
+  "@pdfLegalLangAgentClause": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). An agent, when no relationship is given.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfLegalLangAgentClauseWithRelationship": "{name}, {relationship}, residing at {address}",
+  "@pdfLegalLangAgentClauseWithRelationship": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). An agent with their relationship to the person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "relationship": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfLegalLangIntro": "I, {name}, having capacity to make mental health decisions and being at least eighteen (18) years of age or an emancipated minor, do hereby execute this Mental Health Advance Directive pursuant to Pennsylvania Act 194 of 2004, 20 Pa.C.S. Ch. 58.",
+  "@pdfLegalLangIntro": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfLegalLangEffective": "This Directive shall become effective upon a written determination by a psychiatrist and one of the following: another psychiatrist, a licensed psychologist, a family physician, an attending physician, or a mental health treatment professional (whenever possible, one of whom is a treating professional) that I am incapable of making mental health treatment decisions.",
+  "@pdfLegalLangEffective": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form)."
+  },
+  "pdfLegalLangCondition": "I have further stated the following regarding when this Directive takes effect: “{condition}”",
+  "@pdfLegalLangCondition": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form). The condition is the person's own words.",
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfLegalLangAgent": "I hereby appoint {agent} as my mental health care agent, with the authority enumerated in 20 Pa.C.S. § 5836.",
+  "@pdfLegalLangAgent": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).",
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfLegalLangAlternate": "Should my agent be unable or unwilling to serve, I appoint {agent} as my alternate mental health care agent.",
+  "@pdfLegalLangAlternate": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form).",
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfLegalLangTermination": "This Directive shall terminate two (2) years from the date of execution unless, at the time of expiration, I am incapable of making mental health treatment decisions, in which case it shall remain in effect until my capacity returns.",
+  "@pdfLegalLangTermination": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form)."
+  },
+  "pdfLegalLangPreferences": "I have additionally stated preferences regarding treatment modalities, medications, treatment facility, and other instructions in the accompanying official form, which constitutes the complete and authoritative expression of my wishes.",
+  "@pdfLegalLangPreferences": {
+    "description": "PDF: Legal-language version (informational restatement in statutory voice; NOT the signed form)."
   },
   "exportOpenThePdfDirectiveIn": "Open the PDF directive in your viewer to print or save it",
   "exportDownloadAnEditableCopyOf": "Download a locked, editable copy of your directive",
@@ -1756,7 +2123,7 @@
   "privacyPolicyYourRights": "Your rights",
   "privacyPolicyYouCanDeleteAnyDirective": "You can delete any directive at any time from the home screen. Deleting a directive removes all its data (personal information, agents, medications and treatment choices) from this browser tab.\n\nTo erase a locked copy kept on this device right away, choose “Delete saved progress” or “Start over”, or clear this site’s data in your browser settings.\n\nYou can remove your AI provider API key(s) at any time from the AI Setup screen.",
   "privacyPolicyNoThirdPartyTracking": "No third-party tracking",
-  "privacyPolicyThisAppDoesNotInclude": "This app does not include any third-party analytics SDKs, advertising frameworks, crash reporting services (such as Firebase, Crashlytics, or Sentry), or tracking pixels.\n\nThe only outside connections this app makes are:\n  - Your chosen AI provider — Google Gemini (default), Anthropic, OpenAI, or xAI — only when you use AI features\n  - Google’s servers (www.gstatic.com, fonts.gstatic.com) — each time the app loads, for its display engine and some fonts. Nothing you type is sent, but Google sees your IP address, as with any website that uses its fonts.\n  - NIH/NLM Clinical Table Search Service — medication, condition, and provider (doctor) lookups\n  - NLM MedlinePlus Connect & RxNav — plain-language condition and medication explanations (sends only an ICD-10 code or a medication name)\n  - openFDA / U.S. FDA — official drug labels used to ground the side-effects list (sends only a medication name)\n  - Zippopotam.us and the U.S. FCC’s Area API — only when you tap to fill city, county and state from a ZIP code (sends the ZIP code, then that area’s map coordinates)\n  - Your browser’s speech recognition — only if you use voice dictation; browsers such as Chrome and Edge send the recording to their maker’s servers to turn it into text.\n\nEach lookup receives only what you typed into that search, or the code or ZIP code being looked up — never your directive. No data is sent to the app developer at any time.",
+  "privacyPolicyThisAppDoesNotInclude": "This app does not include any third-party analytics SDKs, advertising frameworks, crash reporting services (such as Firebase, Crashlytics, or Sentry), or tracking pixels.\n\nThe app is downloaded from GitHub Pages; GitHub, which hosts it, logs your IP address for security. When it opens, the app contacts nothing else: its display engine and fonts come with it. The only outside connections it makes after that are:\n  - Your chosen AI provider — Google Gemini (default), Anthropic, OpenAI, or xAI — only when you use AI features\n  - NIH/NLM Clinical Table Search Service — medication, condition, and provider (doctor) lookups\n  - NLM MedlinePlus Connect & RxNav — plain-language condition and medication explanations (sends only an ICD-10 code or a medication name)\n  - openFDA / U.S. FDA — official drug labels used to ground the side-effects list (sends only a medication name)\n  - Zippopotam.us and the U.S. FCC’s Area API — only when you tap to fill city, county and state from a ZIP code (sends the ZIP code, then that area’s map coordinates)\n  - Your browser’s speech recognition — only if you use voice dictation; browsers such as Chrome and Edge send the recording to their maker’s servers to turn it into text.\n  - Google’s servers (fonts.gstatic.com) — only if text you type or paste has a character the app’s fonts lack, such as an emoji or Chinese or Arabic writing: your browser then downloads a font for it. Google sees your IP address and which font was needed, not your text.\n\nEach lookup receives only what you typed into that search, or the code or ZIP code being looked up — never your directive. No data is sent to the app developer at any time.",
   "privacyPolicyHipaaCompliance": "HIPAA & compliance",
   "privacyPolicyThisAppIsNotHipaa": "This app is NOT HIPAA-compliant. It is not a covered entity or business associate under HIPAA. The app is intended for personal use by individuals preparing their own mental health advance directives.\n\nWhile this app implements the privacy measures described above, it has not been independently audited or certified for compliance with any privacy regulation. If you require verified regulatory compliance, consult with a privacy professional before use.",
   "privacyPolicyBreachNotification": "Breach notification",
@@ -2062,7 +2429,7 @@
   "@permissionsOverviewManagedByBrowser": {
     "description": "Permissions screen footer on the web."
   },
-  "permissionsOverviewNoAnalyticsNoTrackingPixels": "No analytics. No tracking pixels. No cookies. No third-party SDKs for advertising or measurement. The only outside connections are the lookups you start (medical terms to U.S. government databases, a ZIP code to fill in your address) and loading the app’s display engine and fonts from Google’s servers; the privacy policy lists them all.",
+  "permissionsOverviewNoAnalyticsNoTrackingPixels": "No analytics. No tracking pixels. No cookies. No third-party SDKs for advertising or measurement. Opening the app contacts no server but its host; the only outside connections are the lookups you start (medical terms to U.S. government databases, a ZIP code to fill in your address) and a font from Google’s servers if you type a character the app’s fonts lack. The privacy policy lists them all.",
   "makeItFindableMakeItFindableInA": "Make it findable in a crisis.",
   "makeItFindablePennsylvaniaHasNoStatewideDirective": "Pennsylvania has no statewide directive registry, so the people in your life are the registry: make sure your agent, a trusted person, and your providers all know you have a directive and where to find it.",
   "makeItFindableUnderPaAct194A": "Under PA Act 194, a valid directive your care team can find is meant to be followed. Findability is what makes it work.",
@@ -2087,6 +2454,26 @@
   "sideEffectsBringAnythingYouCheckAnd": "Bring anything you check — and especially anything marked “discuss with your doctor” — to your doctor or pharmacist. This list never tells you to start, stop, or change a medication.",
   "sideEffectsTheseArePossibleInteractionsDrawn": "These are possible interactions drawn from the medications’ FDA labels, written as questions to ask. They are not a warning to stop or change anything yourself — only your doctor or pharmacist can advise on your specific case.",
   "sideEffectsAddTheMedicationsYouRe": "Add the medications you’re currently taking on the Medications step first, then come back here to check their common side effects.",
+  "sideEffectsNoMedsTitle": "No medications listed yet",
+  "@sideEffectsNoMedsTitle": {
+    "description": "Side effects page, empty state title: no current medications entered."
+  },
+  "sideEffectsGoToMedications": "Add your medications",
+  "@sideEffectsGoToMedications": {
+    "description": "Side effects page, empty state button: opens the wizard's Medications step."
+  },
+  "sideEffectsPreviewHeading": "Once your medications are listed",
+  "@sideEffectsPreviewHeading": {
+    "description": "Side effects page, empty state: heading over three cards saying what the page will show."
+  },
+  "sideEffectsPreviewChecklistBody": "Your AI can turn the labels into a short list of common side effects you can tick.",
+  "@sideEffectsPreviewChecklistBody": {
+    "description": "Side effects page, empty state card under 'Want a short checklist? (optional)'."
+  },
+  "sideEffectsPreviewInteractionsBody": "When you take two or more, the checklist also names combinations worth asking about.",
+  "@sideEffectsPreviewInteractionsBody": {
+    "description": "Side effects page, empty state card under 'Ask your doctor or pharmacist'."
+  },
   "audioGuideToTranscribeYourRecordingIncluding": "To transcribe, your recording — including any personal details you speak — is sent to Google’s AI. On the free tier it may be retained and reviewed, and can’t be recalled. Don’t say anything you’re not comfortable sending; you can always type sensitive fields by hand instead.",
   "ulyssesClauseIfFutureMeRefuses": "If future-me refuses…",
   "ulyssesClauseStronglyRecommendedTalkWithA": "Strongly recommended: talk with a peer specialist or clinician before you add it. See “Find support” in the menu.",
@@ -2737,7 +3124,7 @@
   "webLandingNoCookiesNoTracking": "No cookies, no tracking",
   "webLandingNoAnalyticsNoAds": "No analytics, no ads, no trackers.",
   "@webLandingNoAnalyticsNoAds": {
-    "description": "Body under webLandingNoCookiesNoTracking. Not 'no third-party scripts': the display engine is loaded from Google's servers."
+    "description": "Body under webLandingNoCookiesNoTracking. Since 2026-11-30 a page load contacts no outside host (the display engine and fonts ship with the app), but lookups the person starts still do — never claim nothing leaves the browser."
   },
   "webLandingYouKeepTheFile": "You keep the file",
   "webLandingSaveThePdfFromYour": "Save the PDF from your viewer — we never keep a copy.",
@@ -4033,7 +4420,7 @@
   "privacyPolicyOutsideAiServices": "Outside AI services",
   "privacyPolicyIfYouUseTheAiHandoff": "If you use an outside AI service with this app, be aware of the following:\n\n1. That service decides how long it keeps what you send, and whether people or its AI models learn from it. Review its privacy policy and settings before you send sensitive content.\n\n2. Data you send to that service cannot be recalled or deleted by this app. Once sent, it is under that service’s control.\n\n3. For more privacy, use a private chat: ChatGPT’s Temporary Chat, Claude’s Incognito chat, Gemini’s Temporary chat, or Grok’s Private Chat.\n\nYou can avoid all third-party data sharing by not using the AI help.",
   "privacyPolicyYouCanDeleteAnyDirectiveHandoff": "You can delete any directive at any time from the home screen. Deleting a directive removes all its data (personal information, agents, medications and treatment choices) from this browser tab.\n\nTo erase a locked copy kept on this device right away, choose “Delete saved progress” or “Start over”, or clear this site’s data in your browser settings.\n\nConversations in an outside AI service are kept or deleted with that service’s own controls.",
-  "privacyPolicyThisAppDoesNotIncludeHandoff": "This app does not include any third-party analytics SDKs, advertising frameworks, crash reporting services (such as Firebase, Crashlytics, or Sentry), or tracking pixels.\n\nThe only outside connections this app makes are:\n  - Google’s servers (www.gstatic.com, fonts.gstatic.com) — each time the app loads, for its display engine and some fonts. Nothing you type is sent, but Google sees your IP address, as with any website that uses its fonts.\n  - NIH/NLM Clinical Table Search Service — medication, condition, and provider (doctor) lookups\n  - NLM MedlinePlus Connect & RxNav — plain-language condition and medication explanations (sends only an ICD-10 code or a medication name)\n  - openFDA / U.S. FDA — official drug labels used to ground the side-effects list (sends only a medication name)\n  - Zippopotam.us and the U.S. FCC’s Area API — only when you tap to fill city, county and state from a ZIP code (sends the ZIP code, then that area’s map coordinates)\n  - Your browser’s speech recognition — only if you use voice dictation; browsers such as Chrome and Edge send the recording to their maker’s servers to turn it into text.\n\nEach lookup receives only what you typed into that search, or the code or ZIP code being looked up — never your directive. The app never connects to an AI service: when you use the AI help, you open that service yourself. No data is sent to the app developer at any time.",
+  "privacyPolicyThisAppDoesNotIncludeHandoff": "This app does not include any third-party analytics SDKs, advertising frameworks, crash reporting services (such as Firebase, Crashlytics, or Sentry), or tracking pixels.\n\nThe app is downloaded from GitHub Pages; GitHub, which hosts it, logs your IP address for security. When it opens, the app contacts nothing else: its display engine and fonts come with it. The only outside connections it makes after that are:\n  - NIH/NLM Clinical Table Search Service — medication, condition, and provider (doctor) lookups\n  - NLM MedlinePlus Connect & RxNav — plain-language condition and medication explanations (sends only an ICD-10 code or a medication name)\n  - openFDA / U.S. FDA — official drug labels used to ground the side-effects list (sends only a medication name)\n  - Zippopotam.us and the U.S. FCC’s Area API — only when you tap to fill city, county and state from a ZIP code (sends the ZIP code, then that area’s map coordinates)\n  - Your browser’s speech recognition — only if you use voice dictation; browsers such as Chrome and Edge send the recording to their maker’s servers to turn it into text.\n  - Google’s servers (fonts.gstatic.com) — only if text you type or paste has a character the app’s fonts lack, such as an emoji or Chinese or Arabic writing: your browser then downloads a font for it. Google sees your IP address and which font was needed, not your text.\n\nEach lookup receives only what you typed into that search, or the code or ZIP code being looked up — never your directive. The app never connects to an AI service: when you use the AI help, you open that service yourself. No data is sent to the app developer at any time.",
   "legalSheetIfYouUseTheOptionalHandoff": "If you use the optional AI help, you copy instructions from this app into an AI chat service you choose (ChatGPT, Claude, Gemini or Grok) — the app never sends anything to an AI service itself. What you paste or attach there is handled under that service’s own terms: some keep conversations, use them to improve their products, or let human reviewers read them.",
   "legalSheetBoldAutomaticallyKeepsIdentifyingDetailsOutHandoff": "automatically keeps identifying details out of the instructions it writes for your AI",
   "legalSheetYourNameDateOfBirthHandoff": " — your name, date of birth, address, and the names and contact details of your agents and guardian are never included, and an automatic filter removes names, phone numbers, email addresses and similar details from anything you wrote in your own words (it can miss some, so look over what you paste). Only non-identifying context (such as conditions, medications, and care preferences) goes in, and only if you choose to use the AI help. (A document you attach for autofill is the one exception, described next.)",
@@ -4121,6 +4508,18 @@
   "crackTimeYears": "years",
   "crackTimeCenturies": "centuries",
   "passphraseTip": "Tip: three or four unrelated words, with a capital and a symbol, are easy to remember and hard to guess.",
+  "passphraseSaveChoice": "Let this browser’s password manager save it",
+  "@passphraseSaveChoice": {
+    "description": "Checkbox under a downloaded file's passphrase (choosing it, or opening a file). Off by default."
+  },
+  "passphraseSaveChoiceHelp": "Only on your own device. Left off, PA MHAD doesn’t ask the browser to keep the passphrase on this computer: type or paste it each time, and if the browser offers to save it anyway, decline.",
+  "@passphraseSaveChoiceHelp": {
+    "description": "Help under passphraseSaveChoice."
+  },
+  "passphraseExpiringNoManager": "PA MHAD doesn’t offer this passphrase to password managers: one would keep it after this copy is erased. If your browser offers to save it anyway, decline. A file you download is locked with it too; when you open that file, you can let the password manager save it.",
+  "@passphraseExpiringNoManager": {
+    "description": "Note on the passphrase page for the copy kept on this device (it expires), gap audit V5-E2."
+  },
   "passphraseLockProgress": "Lock my progress",
   "passphraseLockAndDownload": "Lock and download",
   "resumeTitle": "Welcome back",

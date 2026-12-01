@@ -139,3 +139,53 @@ class EqualHeightRow extends StatelessWidget {
     );
   }
 }
+
+/// Sibling cards in rows of [columns] ([EqualHeightRow]: each row as tall
+/// as its tallest card) when every column gets at least [minColumnWidth];
+/// one column otherwise. An odd card left over at the end spans the row.
+/// For a list of short cards that would otherwise stretch, mostly empty,
+/// across a wide column (owner, 2026-11-30: no empty space).
+class EqualHeightGrid extends StatelessWidget {
+  final List<Widget> children;
+  final int columns;
+  final double minColumnWidth;
+  final double gap;
+
+  /// Space between rows (0 when the cards bring their own bottom margin).
+  final double runGap;
+
+  const EqualHeightGrid({
+    required this.children,
+    this.columns = 2,
+    this.minColumnWidth = 300,
+    this.gap = DesignTokens.space16,
+    this.runGap = DesignTokens.space16,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, box) {
+      var cols = columns;
+      while (cols > 1 && (box.maxWidth - gap * (cols - 1)) / cols < minColumnWidth) {
+        cols--;
+      }
+      final rows = <Widget>[];
+      for (var i = 0; i < children.length; i += cols) {
+        final chunk = children.sublist(i, (i + cols).clamp(0, children.length));
+        rows.add(chunk.length == 1
+            ? chunk.single
+            : EqualHeightRow(gap: gap, children: chunk));
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < rows.length; i++) ...[
+            if (i > 0 && runGap > 0) SizedBox(height: runGap),
+            rows[i],
+          ],
+        ],
+      );
+    });
+  }
+}

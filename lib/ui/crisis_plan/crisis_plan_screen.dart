@@ -13,7 +13,8 @@ import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/pills.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/photo_action_card.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// Crisis plan / wellness toolbox optional add-on (v2 prototype `m-crisisplan`).
 ///
@@ -113,59 +114,63 @@ class _CrisisPlanScreenState extends ConsumerState<CrisisPlanScreen> {
       // Prototype ScrCrisisPlan (gap-analysis.jsx L434-626) uses CrisisBar
       // + in-body back chevron, then a 38pt editorial heading. No Material
       // AppBar — the "How I know I'm not okay" headline owns the title.
-      body: Column(children: [
-        const BackLink(),
-        Expanded(child: ListView(
-        padding: readingPagePadding(context),
+      body: ReadingPage(
+        top: const BackLink(),
+        intro: PageHero(
+          art: AppArt.flowCrisisPlan,
+          eyebrow: context.l10n.crisisPlanOptionalAddOnCrisisPlan,
+          title: EditorialHeading(text: context.l10n.crisisPlanHowIKnowIM),
+          lead: context.l10n.crisisPlanHelpThePeopleAroundYou,
+        ),
         children: [
-          PageHero(
-            art: AppArt.flowCrisisPlan,
-            eyebrow: context.l10n.crisisPlanOptionalAddOnCrisisPlan,
-            title: EditorialHeading(text: context.l10n.crisisPlanHowIKnowIM),
-            lead: context.l10n.crisisPlanHelpThePeopleAroundYou,
-          ),
-          const SizedBox(height: 20),
-          _Section(
-            title: context.l10n.crisisPlanEarlyWarningSigns,
-            sub: context.l10n.crisisPlanTheFirstThingsINotice,
-            icon: Icons.wb_sunny_outlined,
-            items: _data['earlyWarning']!,
-            onAdd: () => _addItem('earlyWarning'),
-            onRemove: (i) => _removeItem('earlyWarning', i),
-          ),
-          _Section(
-            title: context.l10n.crisisPlanTriggersToWatchFor,
-            sub: context.l10n.crisisPlanExternalThingsThatHaveSet,
-            icon: Icons.warning_amber_rounded,
-            tone: _SecTone.crisis,
-            items: _data['triggers']!,
-            onAdd: () => _addItem('triggers'),
-            onRemove: (i) => _removeItem('triggers', i),
-          ),
-          _Section(
-            title: context.l10n.crisisPlanThingsThatGenuinelyHelp,
-            sub: context.l10n.crisisPlanSpecificConcreteNotSelfCare,
-            icon: Icons.favorite_outline,
-            items: _data['helps']!,
-            onAdd: () => _addItem('helps'),
-            onRemove: (i) => _removeItem('helps', i),
-          ),
-          _Section(
-            title: context.l10n.crisisPlanThingsToSayToMe,
-            sub: context.l10n.crisisPlanWordsThatGroundMeUseful,
-            icon: Icons.chat_bubble_outline,
-            items: _data['sayToMe']!,
-            onAdd: () => _addItem('sayToMe'),
-            onRemove: (i) => _removeItem('sayToMe', i),
-          ),
-          _Section(
-            title: context.l10n.crisisPlanDonTDoThese,
-            sub: context.l10n.crisisPlanApproachesThatEscalateMeBe,
-            icon: Icons.do_not_disturb_outlined,
-            tone: _SecTone.crisis,
-            items: _data['dontDo']!,
-            onAdd: () => _addItem('dontDo'),
-            onRemove: (i) => _removeItem('dontDo', i),
+          // Two to a row on a wide column: five short cards stretched
+          // across it were mostly empty (owner, 2026-11-30).
+          EqualHeightGrid(
+            runGap: 0, // each section brings its own bottom margin
+            children: [
+              _Section(
+                title: context.l10n.crisisPlanEarlyWarningSigns,
+                sub: context.l10n.crisisPlanTheFirstThingsINotice,
+                icon: Icons.wb_sunny_outlined,
+                items: _data['earlyWarning']!,
+                onAdd: () => _addItem('earlyWarning'),
+                onRemove: (i) => _removeItem('earlyWarning', i),
+              ),
+              _Section(
+                title: context.l10n.crisisPlanTriggersToWatchFor,
+                sub: context.l10n.crisisPlanExternalThingsThatHaveSet,
+                icon: Icons.warning_amber_rounded,
+                tone: _SecTone.crisis,
+                items: _data['triggers']!,
+                onAdd: () => _addItem('triggers'),
+                onRemove: (i) => _removeItem('triggers', i),
+              ),
+              _Section(
+                title: context.l10n.crisisPlanThingsThatGenuinelyHelp,
+                sub: context.l10n.crisisPlanSpecificConcreteNotSelfCare,
+                icon: Icons.favorite_outline,
+                items: _data['helps']!,
+                onAdd: () => _addItem('helps'),
+                onRemove: (i) => _removeItem('helps', i),
+              ),
+              _Section(
+                title: context.l10n.crisisPlanThingsToSayToMe,
+                sub: context.l10n.crisisPlanWordsThatGroundMeUseful,
+                icon: Icons.chat_bubble_outline,
+                items: _data['sayToMe']!,
+                onAdd: () => _addItem('sayToMe'),
+                onRemove: (i) => _removeItem('sayToMe', i),
+              ),
+              _Section(
+                title: context.l10n.crisisPlanDonTDoThese,
+                sub: context.l10n.crisisPlanApproachesThatEscalateMeBe,
+                icon: Icons.do_not_disturb_outlined,
+                tone: _SecTone.crisis,
+                items: _data['dontDo']!,
+                onAdd: () => _addItem('dontDo'),
+                onRemove: (i) => _removeItem('dontDo', i),
+              ),
+            ],
           ),
           const SizedBox(height: 16),
           InfoBanner(
@@ -175,8 +180,7 @@ class _CrisisPlanScreenState extends ConsumerState<CrisisPlanScreen> {
                 context.l10n.crisisPlanHeadsUpThisSectionIs,
           ),
         ],
-      )),
-      ]),
+      ),
     );
   }
 }

@@ -46,7 +46,9 @@ jobs:
         run: python3 tool/gen_privacy_html.py --check
 
       - name: Build web
-        run: flutter build web --release --base-href "/MHAD/" --pwa-strategy=none --source-maps
+        # Same flags as deploy-web.yml (--no-web-resources-cdn: nothing loads
+        # from outside hosts — see the comment there).
+        run: flutter build web --release --base-href "/MHAD/" --pwa-strategy=none --source-maps --no-web-resources-cdn
 
       - name: Browser smoke test
         run: |

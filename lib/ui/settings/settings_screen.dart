@@ -20,7 +20,7 @@ import 'package:mhad/ui/widgets/design/design_card.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/utils/platform_utils.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// Central settings hub — AI setup, privacy policy, screenshot protection,
 /// appearance (theme + mode), and app info.
@@ -47,19 +47,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       body: Column(
         children: [
           Expanded(
-            child: ListView(
-              padding: readingPagePadding(context),
-              children: [
-                // Compact photo header (photo beside the title on wide
-                // screens, a small thumbnail beside it on phones).
-                PageHero(
-                  art: AppArt.miscSettings,
-                  eyebrow: context.l10n.settingsAccount,
-                  title: EditorialHeading(
-                    text: context.l10n.navSettings,
-                  ),
+            child: ReadingPage(
+              // Compact photo header (photo beside the title on wide
+              // screens, a small thumbnail beside it on phones).
+              intro: PageHero(
+                art: AppArt.miscSettings,
+                eyebrow: context.l10n.settingsAccount,
+                title: EditorialHeading(
+                  text: context.l10n.navSettings,
                 ),
-                const SizedBox(height: 16),
+              ),
+              introGap: 16,
+              children: [
                 // Profile chip — matches prototype `ScrSettings` profile chip
                 // (mobile-extra.jsx L1076-1088). Pulls the user's name from the
                 // most-recently-edited directive (same source as the home

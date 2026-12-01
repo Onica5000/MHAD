@@ -28,6 +28,7 @@ import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/ui/widgets/friendly_error.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 import 'package:mhad/ui/widgets/design/reading_width.dart';
 
 /// AI consistency check (v2 prototype `m-conflict`).
@@ -589,107 +590,104 @@ Return plain-text suggestions (short bullets are fine). No preamble.''';
     final okText = dark
         ? SemanticColors.successTextDark
         : SemanticColors.successTextLight;
+    // Footer CTAs (artboard WebConflict): give the user an explicit way
+    // out — ignore the warnings and continue, or jump back to the wizard
+    // to resolve them. On a desktop it sits under the reading column.
+    final footer = _ConflictFooter(
+      hasConflicts: _conflicts.isNotEmpty,
+      onResolve: () =>
+          context.push(AppRoutes.wizardRoute(widget.directiveId)),
+      onContinue: () => Navigator.of(context).maybePop(),
+    );
     return Scaffold(
       backgroundColor: p.scaffoldBackground,
       // Prototype ScrConflict has CrisisBar + an in-body Back chevron — no
       // Material AppBar. The editorial "I noticed N things." heading owns the
       // visual title (it duplicated the dropped AppBar title).
-      body: Column(children: [
-        const BackLink(),
-        Expanded(
-          child: _loading
-              ? PageLoading(label: context.l10n.aiConsistencyCheckingYourDirective)
-              : _error != null
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.error_outline, color: p.primary, size: 40),
-                        const SizedBox(height: 12),
-                        Text(
-                          context.l10n.aiConsistencyCheckFailed('$_error'),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 16),
-                        FilledButton.icon(
-                          onPressed: _check,
-                          icon: const Icon(Icons.refresh),
-                          label: Text(context.l10n.pickTryAgain),
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              : ListView(
-                  padding: readingPagePadding(context),
-              children: [
-                PageHero(
-                  art: AppArt.aiCheck,
-                  eyebrow: context.l10n.aiConsistencyConsistencyCheckCheckedAtReview,
-                  // Nothing found: say so once ("I noticed 0 things." plus a
-                  // lead and a green banner said it three times). Issues:
-                  // "I noticed N things."
-                  title: _conflicts.isEmpty
-                      ? EditorialHeading(
-                          text: context.l10n.aiConsistencyAllConsistent,
-                          color: okText,
-                        )
-                      : EditorialHeading(
-                          textSpan: TextSpan(
+      body: _loading || _error != null
+          ? Column(children: [
+              const BackLink(),
+              Expanded(
+                child: _loading
+                    ? PageLoading(label: context.l10n.aiConsistencyCheckingYourDirective)
+                    : Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              TextSpan(
-                                  text: context.l10n.aiConsistencyINoticed),
-                              TextSpan(
-                                text: context.l10n.aiConsistencyThingsCount(
-                                    _conflicts.length),
-                                style: TextStyle(color: warnText),
+                              Icon(Icons.error_outline, color: p.primary, size: 40),
+                              const SizedBox(height: 12),
+                              Text(
+                                context.l10n.aiConsistencyCheckFailed('$_error'),
+                                textAlign: TextAlign.center,
                               ),
-                              const TextSpan(text: '.'),
+                              const SizedBox(height: 16),
+                              FilledButton.icon(
+                                onPressed: _check,
+                                icon: const Icon(Icons.refresh),
+                                label: Text(context.l10n.pickTryAgain),
+                              ),
                             ],
                           ),
                         ),
-                  lead: _conflicts.isEmpty
-                      ? context.l10n.aiConsistencyNoContradictions
-                      : context.l10n.aiConsistencyWarningsOnly,
-                ),
-                const SizedBox(height: 16),
-                if (_conflicts.isNotEmpty)
-                  for (var i = 0; i < _conflicts.length; i++)
-                    _ConflictCard(
-                      index: i,
-                      conflict: _conflicts[i],
-                      directiveId: widget.directiveId,
+                      ),
+              ),
+              if (!_loading) ReadingColumn(child: footer),
+            ])
+          : ReadingPage(
+            top: const BackLink(),
+            bottom: footer,
+            intro: PageHero(
+              art: AppArt.aiCheck,
+              eyebrow: context.l10n.aiConsistencyConsistencyCheckCheckedAtReview,
+              // Nothing found: say so once ("I noticed 0 things." plus a
+              // lead and a green banner said it three times). Issues:
+              // "I noticed N things."
+              title: _conflicts.isEmpty
+                  ? EditorialHeading(
+                      text: context.l10n.aiConsistencyAllConsistent,
+                      color: okText,
+                    )
+                  : EditorialHeading(
+                      textSpan: TextSpan(
+                        children: [
+                          TextSpan(
+                              text: context.l10n.aiConsistencyINoticed),
+                          TextSpan(
+                            text: context.l10n.aiConsistencyThingsCount(
+                                _conflicts.length),
+                            style: TextStyle(color: warnText),
+                          ),
+                          const TextSpan(text: '.'),
+                        ],
+                      ),
                     ),
-                const SizedBox(height: 20),
-                ..._buildAiSection(p),
-                const SizedBox(height: 16),
-                InfoBanner(
-                  icon: Icons.auto_awesome,
-                  variant: InfoBannerVariant.info,
-                  text: appData.ai.apiModeVisible
-                      ? context.l10n.aiConsistencyRulesExplainer
-                      : context.l10n.aiConsistencyRulesExplainerHandoff,
-                ),
-              ],
+              lead: _conflicts.isEmpty
+                  ? context.l10n.aiConsistencyNoContradictions
+                  : context.l10n.aiConsistencyWarningsOnly,
             ),
-        ),
-        // Footer CTAs (artboard WebConflict): give the user an explicit way
-        // out — ignore the warnings and continue, or jump back to the wizard
-        // to resolve them.
-        // In the reading column on a desktop, like the page above it (it
-        // stretched across the whole content area once pages went full width).
-        if (!_loading)
-          ReadingColumn(
-            child: _ConflictFooter(
-              hasConflicts: _conflicts.isNotEmpty,
-              onResolve: () =>
-                  context.push(AppRoutes.wizardRoute(widget.directiveId)),
-              onContinue: () => Navigator.of(context).maybePop(),
-            ),
+            introGap: 16,
+            children: [
+              if (_conflicts.isNotEmpty)
+                for (var i = 0; i < _conflicts.length; i++)
+                  _ConflictCard(
+                    index: i,
+                    conflict: _conflicts[i],
+                    directiveId: widget.directiveId,
+                  ),
+              const SizedBox(height: 20),
+              ..._buildAiSection(p),
+              const SizedBox(height: 16),
+              InfoBanner(
+                icon: Icons.auto_awesome,
+                variant: InfoBannerVariant.info,
+                text: appData.ai.apiModeVisible
+                    ? context.l10n.aiConsistencyRulesExplainer
+                    : context.l10n.aiConsistencyRulesExplainerHandoff,
+              ),
+            ],
           ),
-      ]),
     );
   }
 }

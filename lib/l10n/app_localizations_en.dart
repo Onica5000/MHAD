@@ -3811,6 +3811,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportOpenWalletCardPdf => 'Open wallet card (PDF)';
 
   @override
+  String get exportWalletCardLanguage => 'Card language';
+
+  @override
+  String get exportWalletCardLanguageHelp =>
+      'Hospital staff read this card. Choose the language that works for them — you can print one of each.';
+
+  @override
   String get exportDownload => 'Download';
 
   @override
@@ -3889,6 +3896,293 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get exportSpanishReferenceCopyHelp =>
       'Adds a Spanish translation of your filled-in form at the end. Sign only the English form — it is the legal document.';
+
+  @override
+  String get pdfMetaTitle => 'PA Mental Health Advance Directive';
+
+  @override
+  String get pdfMetaSubject =>
+      'Pennsylvania Mental Health Advance Directive — Act 194 of 2004';
+
+  @override
+  String get pdfSuppHeader => 'Supplementary Legal Information';
+
+  @override
+  String get pdfSuppFooter => 'Supplementary Information — PA Act 194';
+
+  @override
+  String get pdfSuppTitle =>
+      'SUPPLEMENTARY INFORMATION — PA Act 194 (20 Pa.C.S. Chapter 58)';
+
+  @override
+  String get pdfSuppIntro =>
+      'The following summarizes key statutory provisions that the official form does not restate. It is provided for information only and is not legal or medical advice — consult a licensed Pennsylvania attorney about your situation.';
+
+  @override
+  String get pdfSuppSectionRights =>
+      '1 · Your rights and what providers must do';
+
+  @override
+  String get pdfSuppComplyTitle => 'Providers must comply (§§ 5804, 5842)';
+
+  @override
+  String get pdfSuppComplyBody =>
+      'Attending physicians and mental health care providers must comply with your directive, and with your agent’s decisions to the same extent as if you had made them. A provider who cannot comply must promptly tell you (or your agent/guardian), document the reasons, make every reasonable effort to assist a transfer to a provider who will comply — and treat you consistently with the directive while the transfer is pending.';
+
+  @override
+  String get pdfSuppAskTitle => 'Asking about your directive (§ 5807)';
+
+  @override
+  String get pdfSuppAskBody =>
+      'Providers must ask whether you have a directive when you come into their care, may NOT require one as a condition of treatment, and may not accept or refuse you based only on whether you have one.';
+
+  @override
+  String get pdfSuppEmergencyTitle =>
+      'Emergencies and involuntary treatment (§ 5843(a))';
+
+  @override
+  String get pdfSuppEmergencyBody =>
+      'Your directive governs your voluntary mental health care. It does not change the separate standards for involuntary emergency examination and treatment under the Mental Health Procedures Act (50 P.S. §§ 7302–7304) — treatment over your refusal is only available through those involuntary-commitment procedures, with their own protections.';
+
+  @override
+  String get pdfSuppCourtTitle => 'Urgent court review (§ 5843(d))';
+
+  @override
+  String get pdfSuppCourtBody =>
+      'If following the directive could cause irreparable harm or death, an interested party may petition the orphans’ court, which must issue an order within 72 hours.';
+
+  @override
+  String get pdfSuppSectionAgent => '2 · Your agent';
+
+  @override
+  String get pdfSuppDecideTitle =>
+      'Your agent decides as YOU would (§ 5836(d))';
+
+  @override
+  String get pdfSuppDecideBody =>
+      'Your agent must make the decision you would make if you were able — guided by your instructions and known preferences, after consulting your providers about prognosis, alternatives and side effects — not what the agent personally thinks is best.';
+
+  @override
+  String get pdfSuppRecordsTitle => 'Records access (§ 5836(e))';
+
+  @override
+  String get pdfSuppRecordsBody =>
+      'Your agent has the same rights as you to request, examine, copy, and consent (or refuse consent) to disclosure of your mental health records — but may not disclose them except as needed to carry out the agent’s duties.';
+
+  @override
+  String get pdfSuppLimitsTitle =>
+      'Hard limits on agent authority (§ 5836(b)–(c))';
+
+  @override
+  String get pdfSuppLimitsBody =>
+      'No agent can ever consent to psychosurgery or the termination of parental rights. Electroconvulsive therapy, experimental procedures, and research require your SPECIFIC authorization in the directive (the initialed items on the form).';
+
+  @override
+  String get pdfSuppRemoveTitle => 'Removing an agent (§§ 5837, 5806)';
+
+  @override
+  String get pdfSuppRemoveBody =>
+      'An agent can be removed for incapacity, willful noncompliance with your directive, assault or threats against you, coercion, voluntary withdrawal, or divorce. Interested parties may challenge an agent in the orphans’ court, and an agent who willfully fails to comply may be removed and liable for damages.';
+
+  @override
+  String get pdfSuppDivorceTitle => 'Divorce (§ 5838)';
+
+  @override
+  String get pdfSuppDivorceBody =>
+      'If your agent is your spouse, the designation is automatically revoked the moment either of you files for divorce — unless your power of attorney clearly says it should continue.';
+
+  @override
+  String get pdfSuppGuardianTitle => 'If a court appoints a guardian (§ 5841)';
+
+  @override
+  String get pdfSuppGuardianBody =>
+      'Your mental health power of attorney stays effective even after a guardianship adjudication, and the court is directed to prefer letting your agent continue making your mental health decisions. A guardian is bound by the same obligations as an agent.';
+
+  @override
+  String get pdfSuppSectionForce => '3 · Your directive’s legal force';
+
+  @override
+  String get pdfSuppConflictTitle => 'If documents conflict (§ 5844)';
+
+  @override
+  String get pdfSuppConflictBody =>
+      'Between conflicting mental health instruments, the one signed latest controls. A mental health power of attorney ALWAYS prevails over a general power of attorney, regardless of which was signed first.';
+
+  @override
+  String get pdfSuppOutOfStateTitle => 'Out-of-state documents (§ 5845)';
+
+  @override
+  String get pdfSuppOutOfStateBody =>
+      'A mental health power of attorney executed in another state is valid in Pennsylvania if it conforms to that state’s law, unless the agent’s decisions would conflict with Pennsylvania law.';
+
+  @override
+  String get pdfSuppTamperTitle => 'Tampering is a crime (§ 5806)';
+
+  @override
+  String get pdfSuppTamperBody =>
+      'Willfully concealing, cancelling, altering, defacing or destroying a directive without your consent, forging one so that your care changes, or causing someone to sign one through fraud, duress, or undue influence is a felony of the third degree.';
+
+  @override
+  String get pdfNotesHeader => 'Checklist & Notes';
+
+  @override
+  String get pdfNotesTitle => 'YOUR MHAD CHECKLIST & NOTES';
+
+  @override
+  String get pdfNotesDistribution => 'Distribution — Who Should Get Copies';
+
+  @override
+  String get pdfNotesAgent => 'My designated agent';
+
+  @override
+  String get pdfNotesAlternate => 'My alternate agent';
+
+  @override
+  String get pdfNotesPhysician => 'My attending physician / psychiatrist';
+
+  @override
+  String get pdfNotesTherapist => 'My therapist / counselor';
+
+  @override
+  String get pdfNotesHospital => 'My local hospital';
+
+  @override
+  String get pdfNotesFamily => 'Family members';
+
+  @override
+  String get pdfNotesFriends => 'Close friends in my support network';
+
+  @override
+  String get pdfNotesClergy => 'Clergy / spiritual advisor';
+
+  @override
+  String get pdfNotesAttorney => 'My attorney';
+
+  @override
+  String get pdfNotesKeptCopy => 'Kept one copy with my important papers';
+
+  @override
+  String get pdfNotesStorage => 'Storage Reminders';
+
+  @override
+  String get pdfNotesOriginalSafe =>
+      'Original is in a safe, easy-to-find place';
+
+  @override
+  String get pdfNotesAgentsKnow =>
+      'Agent and alternate agent know where the original is';
+
+  @override
+  String get pdfNotesNotDepositBox => 'NOT in a safety deposit box';
+
+  @override
+  String get pdfNotesScanned => 'Scanned copy stored online or digitally';
+
+  @override
+  String get pdfNotesCopies => 'Made multiple copies';
+
+  @override
+  String get pdfNotesCapacity => 'Capacity Protection';
+
+  @override
+  String get pdfNotesCapacityLetter =>
+      'Obtained letter from treating doctor confirming capacity at time of execution';
+
+  @override
+  String get pdfNotesDiscussions => 'Discussions Completed';
+
+  @override
+  String get pdfNotesDiscussedAgent => 'Discussed preferences with my agent';
+
+  @override
+  String get pdfNotesDiscussedPhysician =>
+      'Discussed preferences with my attending physician';
+
+  @override
+  String get pdfNotesDiscussedFamily => 'Discussed with family members';
+
+  @override
+  String get pdfNotesRenewal => 'Renewal Planning';
+
+  @override
+  String get pdfNotesCalendar => 'Marked calendar for 2-year expiration date';
+
+  @override
+  String get pdfNotesReexecute =>
+      'Plan to review and re-execute before expiration';
+
+  @override
+  String get pdfNotesPersonal => 'Personal Notes';
+
+  @override
+  String get pdfLegalLangHeader => 'Legal-Language Version (Informational)';
+
+  @override
+  String get pdfLegalLangFooter =>
+      'Legal-language version · informational only';
+
+  @override
+  String get pdfLegalLangTitle => 'LEGAL-LANGUAGE VERSION — INFORMATIONAL ONLY';
+
+  @override
+  String get pdfLegalLangNotice =>
+      'This is NOT the document you sign. It restates your directive in formal statutory voice for reference only and has not been attorney-reviewed. The official PA MHAD form (your signed copy) is the authoritative, legally valid directive.';
+
+  @override
+  String get pdfLegalLangFootnote =>
+      'Derived from the same data as your official directive. Verify against counsel before relying on this rendering.';
+
+  @override
+  String get pdfLegalLangNamePlaceholder => '(PRINCIPAL NAME)';
+
+  @override
+  String get pdfLegalLangAddressPlaceholder => '(address)';
+
+  @override
+  String pdfLegalLangAgentClause(String name, String address) {
+    return '$name, residing at $address';
+  }
+
+  @override
+  String pdfLegalLangAgentClauseWithRelationship(
+    String name,
+    String relationship,
+    String address,
+  ) {
+    return '$name, $relationship, residing at $address';
+  }
+
+  @override
+  String pdfLegalLangIntro(String name) {
+    return 'I, $name, having capacity to make mental health decisions and being at least eighteen (18) years of age or an emancipated minor, do hereby execute this Mental Health Advance Directive pursuant to Pennsylvania Act 194 of 2004, 20 Pa.C.S. Ch. 58.';
+  }
+
+  @override
+  String get pdfLegalLangEffective =>
+      'This Directive shall become effective upon a written determination by a psychiatrist and one of the following: another psychiatrist, a licensed psychologist, a family physician, an attending physician, or a mental health treatment professional (whenever possible, one of whom is a treating professional) that I am incapable of making mental health treatment decisions.';
+
+  @override
+  String pdfLegalLangCondition(String condition) {
+    return 'I have further stated the following regarding when this Directive takes effect: “$condition”';
+  }
+
+  @override
+  String pdfLegalLangAgent(String agent) {
+    return 'I hereby appoint $agent as my mental health care agent, with the authority enumerated in 20 Pa.C.S. § 5836.';
+  }
+
+  @override
+  String pdfLegalLangAlternate(String agent) {
+    return 'Should my agent be unable or unwilling to serve, I appoint $agent as my alternate mental health care agent.';
+  }
+
+  @override
+  String get pdfLegalLangTermination =>
+      'This Directive shall terminate two (2) years from the date of execution unless, at the time of expiration, I am incapable of making mental health treatment decisions, in which case it shall remain in effect until my capacity returns.';
+
+  @override
+  String get pdfLegalLangPreferences =>
+      'I have additionally stated preferences regarding treatment modalities, medications, treatment facility, and other instructions in the accompanying official form, which constitutes the complete and authoritative expression of my wishes.';
 
   @override
   String get exportOpenThePdfDirectiveIn =>
@@ -4141,7 +4435,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyThisAppDoesNotInclude =>
-      'This app does not include any third-party analytics SDKs, advertising frameworks, crash reporting services (such as Firebase, Crashlytics, or Sentry), or tracking pixels.\n\nThe only outside connections this app makes are:\n  - Your chosen AI provider — Google Gemini (default), Anthropic, OpenAI, or xAI — only when you use AI features\n  - Google’s servers (www.gstatic.com, fonts.gstatic.com) — each time the app loads, for its display engine and some fonts. Nothing you type is sent, but Google sees your IP address, as with any website that uses its fonts.\n  - NIH/NLM Clinical Table Search Service — medication, condition, and provider (doctor) lookups\n  - NLM MedlinePlus Connect & RxNav — plain-language condition and medication explanations (sends only an ICD-10 code or a medication name)\n  - openFDA / U.S. FDA — official drug labels used to ground the side-effects list (sends only a medication name)\n  - Zippopotam.us and the U.S. FCC’s Area API — only when you tap to fill city, county and state from a ZIP code (sends the ZIP code, then that area’s map coordinates)\n  - Your browser’s speech recognition — only if you use voice dictation; browsers such as Chrome and Edge send the recording to their maker’s servers to turn it into text.\n\nEach lookup receives only what you typed into that search, or the code or ZIP code being looked up — never your directive. No data is sent to the app developer at any time.';
+      'This app does not include any third-party analytics SDKs, advertising frameworks, crash reporting services (such as Firebase, Crashlytics, or Sentry), or tracking pixels.\n\nThe app is downloaded from GitHub Pages; GitHub, which hosts it, logs your IP address for security. When it opens, the app contacts nothing else: its display engine and fonts come with it. The only outside connections it makes after that are:\n  - Your chosen AI provider — Google Gemini (default), Anthropic, OpenAI, or xAI — only when you use AI features\n  - NIH/NLM Clinical Table Search Service — medication, condition, and provider (doctor) lookups\n  - NLM MedlinePlus Connect & RxNav — plain-language condition and medication explanations (sends only an ICD-10 code or a medication name)\n  - openFDA / U.S. FDA — official drug labels used to ground the side-effects list (sends only a medication name)\n  - Zippopotam.us and the U.S. FCC’s Area API — only when you tap to fill city, county and state from a ZIP code (sends the ZIP code, then that area’s map coordinates)\n  - Your browser’s speech recognition — only if you use voice dictation; browsers such as Chrome and Edge send the recording to their maker’s servers to turn it into text.\n  - Google’s servers (fonts.gstatic.com) — only if text you type or paste has a character the app’s fonts lack, such as an emoji or Chinese or Arabic writing: your browser then downloads a font for it. Google sees your IP address and which font was needed, not your text.\n\nEach lookup receives only what you typed into that search, or the code or ZIP code being looked up — never your directive. No data is sent to the app developer at any time.';
 
   @override
   String get privacyPolicyHipaaCompliance => 'HIPAA & compliance';
@@ -5047,7 +5341,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsOverviewNoAnalyticsNoTrackingPixels =>
-      'No analytics. No tracking pixels. No cookies. No third-party SDKs for advertising or measurement. The only outside connections are the lookups you start (medical terms to U.S. government databases, a ZIP code to fill in your address) and loading the app’s display engine and fonts from Google’s servers; the privacy policy lists them all.';
+      'No analytics. No tracking pixels. No cookies. No third-party SDKs for advertising or measurement. Opening the app contacts no server but its host; the only outside connections are the lookups you start (medical terms to U.S. government databases, a ZIP code to fill in your address) and a font from Google’s servers if you type a character the app’s fonts lack. The privacy policy lists them all.';
 
   @override
   String get makeItFindableMakeItFindableInA => 'Make it findable in a crisis.';
@@ -5134,6 +5428,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sideEffectsAddTheMedicationsYouRe =>
       'Add the medications you’re currently taking on the Medications step first, then come back here to check their common side effects.';
+
+  @override
+  String get sideEffectsNoMedsTitle => 'No medications listed yet';
+
+  @override
+  String get sideEffectsGoToMedications => 'Add your medications';
+
+  @override
+  String get sideEffectsPreviewHeading => 'Once your medications are listed';
+
+  @override
+  String get sideEffectsPreviewChecklistBody =>
+      'Your AI can turn the labels into a short list of common side effects you can tick.';
+
+  @override
+  String get sideEffectsPreviewInteractionsBody =>
+      'When you take two or more, the checklist also names combinations worth asking about.';
 
   @override
   String get audioGuideToTranscribeYourRecordingIncluding =>
@@ -8012,7 +8323,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyThisAppDoesNotIncludeHandoff =>
-      'This app does not include any third-party analytics SDKs, advertising frameworks, crash reporting services (such as Firebase, Crashlytics, or Sentry), or tracking pixels.\n\nThe only outside connections this app makes are:\n  - Google’s servers (www.gstatic.com, fonts.gstatic.com) — each time the app loads, for its display engine and some fonts. Nothing you type is sent, but Google sees your IP address, as with any website that uses its fonts.\n  - NIH/NLM Clinical Table Search Service — medication, condition, and provider (doctor) lookups\n  - NLM MedlinePlus Connect & RxNav — plain-language condition and medication explanations (sends only an ICD-10 code or a medication name)\n  - openFDA / U.S. FDA — official drug labels used to ground the side-effects list (sends only a medication name)\n  - Zippopotam.us and the U.S. FCC’s Area API — only when you tap to fill city, county and state from a ZIP code (sends the ZIP code, then that area’s map coordinates)\n  - Your browser’s speech recognition — only if you use voice dictation; browsers such as Chrome and Edge send the recording to their maker’s servers to turn it into text.\n\nEach lookup receives only what you typed into that search, or the code or ZIP code being looked up — never your directive. The app never connects to an AI service: when you use the AI help, you open that service yourself. No data is sent to the app developer at any time.';
+      'This app does not include any third-party analytics SDKs, advertising frameworks, crash reporting services (such as Firebase, Crashlytics, or Sentry), or tracking pixels.\n\nThe app is downloaded from GitHub Pages; GitHub, which hosts it, logs your IP address for security. When it opens, the app contacts nothing else: its display engine and fonts come with it. The only outside connections it makes after that are:\n  - NIH/NLM Clinical Table Search Service — medication, condition, and provider (doctor) lookups\n  - NLM MedlinePlus Connect & RxNav — plain-language condition and medication explanations (sends only an ICD-10 code or a medication name)\n  - openFDA / U.S. FDA — official drug labels used to ground the side-effects list (sends only a medication name)\n  - Zippopotam.us and the U.S. FCC’s Area API — only when you tap to fill city, county and state from a ZIP code (sends the ZIP code, then that area’s map coordinates)\n  - Your browser’s speech recognition — only if you use voice dictation; browsers such as Chrome and Edge send the recording to their maker’s servers to turn it into text.\n  - Google’s servers (fonts.gstatic.com) — only if text you type or paste has a character the app’s fonts lack, such as an emoji or Chinese or Arabic writing: your browser then downloads a font for it. Google sees your IP address and which font was needed, not your text.\n\nEach lookup receives only what you typed into that search, or the code or ZIP code being looked up — never your directive. The app never connects to an AI service: when you use the AI help, you open that service yourself. No data is sent to the app developer at any time.';
 
   @override
   String get legalSheetIfYouUseTheOptionalHandoff =>
@@ -8298,6 +8609,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get passphraseTip =>
       'Tip: three or four unrelated words, with a capital and a symbol, are easy to remember and hard to guess.';
+
+  @override
+  String get passphraseSaveChoice =>
+      'Let this browser’s password manager save it';
+
+  @override
+  String get passphraseSaveChoiceHelp =>
+      'Only on your own device. Left off, PA MHAD doesn’t ask the browser to keep the passphrase on this computer: type or paste it each time, and if the browser offers to save it anyway, decline.';
+
+  @override
+  String get passphraseExpiringNoManager =>
+      'PA MHAD doesn’t offer this passphrase to password managers: one would keep it after this copy is erased. If your browser offers to save it anyway, decline. A file you download is locked with it too; when you open that file, you can let the password manager save it.';
 
   @override
   String get passphraseLockProgress => 'Lock my progress';

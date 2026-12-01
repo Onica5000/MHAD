@@ -12,7 +12,8 @@ import 'package:mhad/ui/progress/passphrase_form.dart';
 void main() {
   ChosenPassphrase? chosen;
 
-  Future<void> pumpForm(WidgetTester tester) async {
+  Future<void> pumpForm(WidgetTester tester,
+      {PassphraseUse use = PassphraseUse.expiringCopy}) async {
     PassphraseLists.debugUseLists(PassphraseLists.fromJson(
         File('assets/data/passphrase_lists.json').readAsStringSync()));
     await tester.pumpWidget(MaterialApp(
@@ -20,7 +21,7 @@ void main() {
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: SingleChildScrollView(
-          child: PassphraseForm(onChanged: (c) => chosen = c),
+          child: PassphraseForm(use: use, onChanged: (c) => chosen = c),
         ),
       ),
     ));
@@ -68,5 +69,32 @@ void main() {
     await tester.pump();
     expect(chosen?.passphrase, 'Blue horse tea!');
     expect(find.text('Strength: Strong'), findsOneWidget);
+  });
+
+  // Gap audit V5-E2 (owner, 2026-11-30): a password manager can't be told to
+  // forget a passphrase when the copy kept here expires, so those fields
+  // carry no autofill hint (the web engine writes autocomplete="off"). A
+  // downloaded file's passphrase may be saved: new-password hints in an
+  // autofill group that never saves just by closing.
+  testWidgets('the expiring copy is not offered to password managers',
+      (tester) async {
+    await pumpForm(tester);
+    for (final f in tester.widgetList<TextField>(find.byType(TextField))) {
+      expect(f.autofillHints, isNull);
+    }
+    expect(find.byType(AutofillGroup), findsNothing);
+  });
+
+  testWidgets('a document passphrase can be saved by a password manager',
+      (tester) async {
+    await pumpForm(tester, use: PassphraseUse.document);
+    final fields = tester.widgetList<TextField>(find.byType(TextField));
+    expect(fields, hasLength(2));
+    for (final f in fields) {
+      expect(f.autofillHints, [AutofillHints.newPassword]);
+    }
+    final group = tester.widget<AutofillGroup>(find.byType(AutofillGroup));
+    expect(group.onDisposeAction, AutofillContextAction.cancel,
+        reason: 'leaving the page must not save it — only the choice does');
   });
 }

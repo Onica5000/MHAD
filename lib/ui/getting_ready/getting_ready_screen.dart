@@ -14,7 +14,7 @@ import 'package:mhad/ui/widgets/design/page_hero.dart';
 import 'package:mhad/ui/widgets/design/section_label.dart';
 import 'package:mhad/utils/file_names.dart';
 import 'package:printing/printing.dart';
-import 'package:mhad/ui/widgets/design/reading_width.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// "Getting ready": what makes the directive valid, what to gather (in the
 /// wizard's order), and what to do after signing — online and printable.
@@ -59,15 +59,14 @@ class _GettingReadyScreenState extends State<GettingReadyScreen> {
         children: [
           const BackLink(),
           Expanded(
-            child: ListView(
-              padding: readingPagePadding(context),
+            child: ReadingPage(
+              intro: PageHero(
+                art: AppArt.learnChecklists,
+                title: EditorialHeading(text: l.gettingReadyTitle),
+                lead: l.gettingReadyLead,
+              ),
+              introGap: 16,
               children: [
-                PageHero(
-                  art: AppArt.learnChecklists,
-                  title: EditorialHeading(text: l.gettingReadyTitle),
-                  lead: l.gettingReadyLead,
-                ),
-                const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(

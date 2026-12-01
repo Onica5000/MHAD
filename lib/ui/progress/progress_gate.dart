@@ -66,8 +66,10 @@ Future<void> downloadLockedProgress(
   if (!store.hasPassphrase) {
     final chosen = await Navigator.of(context).push<ChosenPassphrase>(
       MaterialPageRoute(
-        builder: (_) =>
-            PassphraseSetupScreen(actionLabel: l.passphraseLockAndDownload),
+        builder: (_) => PassphraseSetupScreen(
+          actionLabel: l.passphraseLockAndDownload,
+          use: PassphraseUse.document,
+        ),
       ),
     );
     if (chosen == null) return;
@@ -115,23 +117,30 @@ Future<void> downloadLockedProgress(
 Future<Object?> openLockedFile(WidgetRef ref, LockedBlob blob) async {
   final store = ref.read(lockedProgressProvider);
   final autosave = ref.read(progressAutosaveProvider.notifier);
-  var wrong = false;
-  while (true) {
-    final context = rootNavigatorKey.currentContext;
-    if (context == null || !context.mounted) return null;
-    final passphrase = await showDialog<String>(
-      context: context,
-      builder: (_) => _FilePassphraseDialog(wrong: wrong),
-    );
-    if (passphrase == null) return null;
-    try {
-      final payload = await store.openFile(blob, passphrase);
-      noteStrengthOf(autosave, passphrase);
-      return payload;
-    } on LockOpenException {
-      wrong = true;
-    }
-  }
+  final context = rootNavigatorKey.currentContext;
+  if (context == null || !context.mounted) return null;
+  final opened = await showDialog<_Opened>(
+    context: context,
+    builder: (_) => _FilePassphraseDialog(
+      open: (passphrase) async {
+        try {
+          return _Opened(await store.openFile(blob, passphrase), passphrase);
+        } on LockOpenException {
+          return null;
+        }
+      },
+    ),
+  );
+  if (opened == null) return null;
+  noteStrengthOf(autosave, opened.passphrase);
+  return opened.payload;
+}
+
+/// A file the dialog opened, and the passphrase that opened it.
+class _Opened {
+  const _Opened(this.payload, this.passphrase);
+  final Object? payload;
+  final String passphrase;
 }
 
 /// Remembers how strong [passphrase] is (never the passphrase itself), for
@@ -174,17 +183,27 @@ Future<void> offerKeepCopyAfterFile(WidgetRef ref) async {
   autosave.choiceChanged();
 }
 
+/// The passphrase of a downloaded file ([PassphraseUse.document]). Stays
+/// open until [open] succeeds (null = wrong passphrase) or the person
+/// cancels. A password manager can fill the field, and is asked to save it
+/// only when the person ticked [SavePassphraseChoice] and the file opened.
 class _FilePassphraseDialog extends StatefulWidget {
-  const _FilePassphraseDialog({required this.wrong});
-  final bool wrong;
+  const _FilePassphraseDialog({required this.open});
+  final Future<_Opened?> Function(String passphrase) open;
 
   @override
   State<_FilePassphraseDialog> createState() => _FilePassphraseDialogState();
 }
 
+/// The passphrase dialog's content width cap.
+const double _dialogMaxWidth = 520;
+
 class _FilePassphraseDialogState extends State<_FilePassphraseDialog> {
   final _field = TextEditingController();
   bool _show = false;
+  bool _save = false;
+  bool _wrong = false;
+  bool _busy = false;
 
   @override
   void dispose() {
@@ -192,49 +211,82 @@ class _FilePassphraseDialogState extends State<_FilePassphraseDialog> {
     super.dispose();
   }
 
-  void _submit() {
-    if (_field.text.isNotEmpty) Navigator.pop(context, _field.text);
+  Future<void> _submit() async {
+    final passphrase = _field.text;
+    if (passphrase.isEmpty || _busy) return;
+    setState(() => _busy = true);
+    final opened = await widget.open(passphrase);
+    if (!mounted) return;
+    if (opened == null) {
+      setState(() {
+        _busy = false;
+        _wrong = true;
+      });
+      return;
+    }
+    finishPassphraseAutofill(save: _save);
+    Navigator.pop(context, opened);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final field = TextField(
+      controller: _field,
+      obscureText: !_show,
+      autofocus: true,
+      autocorrect: false,
+      enableSuggestions: false,
+      keyboardType: TextInputType.visiblePassword,
+      autofillHints: const [AutofillHints.password],
+      onSubmitted: (_) => _submit(),
+      decoration: InputDecoration(
+        labelText: l.passphraseFieldLabel,
+        errorText: _wrong ? l.importLockedWrong : null,
+        errorMaxLines: 3,
+        suffixIcon: IconButton(
+          tooltip: _show ? l.passphraseHide : l.passphraseShow,
+          icon: Icon(_show
+              ? Icons.visibility_off_outlined
+              : Icons.visibility_outlined),
+          onPressed: () => setState(() => _show = !_show),
+        ),
+      ),
+    );
     return AlertDialog(
       title: Text(l.importLockedTitle),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l.importLockedBody),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _field,
-            obscureText: !_show,
-            autofocus: true,
-            autocorrect: false,
-            enableSuggestions: false,
-            keyboardType: TextInputType.visiblePassword,
-            onSubmitted: (_) => _submit(),
-            decoration: InputDecoration(
-              labelText: l.passphraseFieldLabel,
-              errorText: widget.wrong ? l.importLockedWrong : null,
-              errorMaxLines: 3,
-              suffixIcon: IconButton(
-                tooltip: _show ? l.passphraseHide : l.passphraseShow,
-                icon: Icon(_show
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined),
-                onPressed: () => setState(() => _show = !_show),
+      // A dialog's width follows its widest line: without a cap the save
+      // choice's help text stretched it across a desktop window.
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _dialogMaxWidth),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.importLockedBody),
+              const SizedBox(height: 12),
+              // Closing the dialog never saves by itself (_submit decides).
+              AutofillGroup(
+                onDisposeAction: AutofillContextAction.cancel,
+                child: field,
               ),
-            ),
+              const SizedBox(height: 8),
+              SavePassphraseChoice(
+                value: _save,
+                onChanged: (v) => setState(() => _save = v),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: _busy ? null : () => Navigator.pop(context),
             child: Text(l.cancel)),
-        FilledButton(onPressed: _submit, child: Text(l.importLockedOpen)),
+        FilledButton(
+            onPressed: _busy ? null : _submit,
+            child: Text(l.importLockedOpen)),
       ],
     );
   }

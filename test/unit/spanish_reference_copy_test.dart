@@ -21,6 +21,22 @@ void main() {
     expect(tr('Address', 'Dirección'), 'Address');
   });
 
+  test('pages for the person are Spanish without the reference marks (V5-C1)',
+      () {
+    inPersonLang(FormLang.es, () {
+      expect(tr('Address', 'Dirección'), 'Dirección');
+      expect(isReferenceCopy, isFalse);
+      // Draft marks in Spanish, not "reference translation".
+      expect(draftLabel(DraftMode.draftGeneral), 'BORRADOR — SIN FIRMAR');
+      expect(draftLabel(DraftMode.finalCopy), '');
+      expect(monthName(11), 'noviembre');
+    });
+    inPersonLang(FormLang.en, () {
+      expect(tr('Address', 'Dirección'), 'Address');
+      expect(draftLabel(DraftMode.draftGeneral), 'DRAFT — UNSIGNED');
+    });
+  });
+
   test('a page callback keeps the language it was made in', () {
     final callback =
         inFormLang(FormLang.es, () => keepFormLang((int _) => tr('Page', 'Página')));

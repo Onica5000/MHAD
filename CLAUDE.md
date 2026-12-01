@@ -37,7 +37,12 @@ Source PDF: `docs/PA MHAD.pdf` (English, 2005) — **canon; its text stays as wr
 - Flutter 3.47.9, Dart 3.13.7 (CI pins the same version in `deploy-web.yml`; keep local and CI in step)
 - Run with: `D:\flutter\bin\flutter.bat run`
 - **Ship target (web — what actually deploys):** `D:\flutter\bin\flutter.bat build web --release`
-  (CI uses `--pwa-strategy=none --source-maps --base-href "/MHAD/"`; auto-deploys to GitHub Pages on push to `main`).
+  (CI uses `--pwa-strategy=none --source-maps --base-href "/MHAD/" --no-web-resources-cdn`; auto-deploys to GitHub Pages on push to `main`).
+  **Always build with `--no-web-resources-cdn`**: without it CanvasKit loads from Google and `web_smoke` fails.
+  **First load (V5-G1):** `index.html` preloads the two app scripts and `web/boot.js` the fonts and
+  data files (not on Apple's WebKit, which downloads them twice) — `preload_test` keeps the list in
+  step with pubspec. `web_smoke` fails past `FIRST_LOAD_BUDGET` / `MAIN_JS_BUDGET`; find what grew
+  with `python tool/bundle_sizes.py build/web`.
 - Build debug APK (native, deferred): `D:\flutter\bin\flutter.bat build apk`
 - Build release APK (native, deferred): `D:\flutter\bin\flutter.bat build apk --release --obfuscate --split-debug-info=build/debug-info`
 - Code gen: `D:\flutter\bin\flutter.bat pub run build_runner build --delete-conflicting-outputs`
@@ -73,7 +78,10 @@ lib/
 
 ## Key Packages
 - **State**: flutter_riverpod 3 (hand-written providers; `StateProvider`/`StateNotifierProvider`/`ChangeNotifierProvider` come from `package:flutter_riverpod/legacy.dart`). Auto-retry is disabled at the root `ProviderScope` (`retry: (_, _) => null`).
-- **Database**: drift + sqlcipher_flutter_libs (encrypted SQLite; code gen — run build_runner after schema changes)
+- **Database**: drift 2.35 + sqlite3 3 (code gen — run build_runner after schema changes). SQLite comes from
+  sqlite3's build hook: SQLCipher on native (pubspec `hooks:`; `requireSqlCipher` refuses plain SQLite,
+  `sqlcipher_test`) and `web/sqlite3.wasm` on the web, from the same sqlite3 release (`sqlite3_wasm_bundle_test`
+  checks its sha256 — download it from that release's GitHub page). `sqlcipher_flutter_libs` (EOL) was dropped 2026-11-30
 - **Navigation**: go_router
 - **AI**: multi-provider (BYO key) via `LlmClient` — Google Gemini (default, `google_generative_ai`), Anthropic Claude, OpenAI, xAI Grok (REST)
 - **PDF**: pdf + printing (pixel-perfect PDF generation)
@@ -83,6 +91,8 @@ lib/
 ## After Any Database Schema Change
 Run: `flutter pub run build_runner build --delete-conflicting-outputs`
 This regenerates `app_database.g.dart`.
+Then run `generated_database_test`: drift_dev 2.31 with `analyzer` 10 once silently dropped every foreign key
+from the generated file (2026-11-30; drift 2.35 fixed it, the test stays).
 
 ## Form Types & Wizard Steps
 - COMBINED: all steps including agent designation, alternate agent, agent authority
@@ -105,7 +115,9 @@ This regenerates `app_database.g.dart`.
   DHS Spanish edition (`docs/PA MHAD - Spanish.pdf`; it changes legal rules). The English
   must stay pixel-identical: `flutter test test/render_pdf_tool_test.dart` +
   `python tool/pdf_compare.py diff`; the Spanish copies land in `build/_pdfcmp_es/`
-  (`spanish_reference_copy_test`)
+  (`spanish_reference_copy_test`). The reference copy carries the attachments too. Zone values:
+  `inFormLang(es)` = the reference copy (marked); `inPersonLang(lang)` = the person's own pages in
+  their language (`tr` follows the language, `isReferenceCopy` only the reference copy)
 
 ## AI — copy-and-paste handoff (what users see; user decision 2026-11-17)
 No API key in view: the person copies MHAD's instructions into ChatGPT / Claude / Gemini /
@@ -171,15 +183,18 @@ key would need a **relay server** — keys never ship to the browser.
 | Life | `LockedProgressStore` | Expires `progressWindowMinutes` (30) after the page was last open. A closed tab can't erase it, so `sweep()` erases it unopened at the next start. 10 wrong passphrases erase it; one tab writes at a time |
 | Saving | `ProgressAutosave` | 2 s after any DB change; quietly when hidden (`WizardStepMixin.saveQuietly` — steps use `showWarnings` / `saveSubStep`, `quiet_save_rule_test`); 60 s heartbeat |
 | Passphrase | `services/passphrase/` | Min 4, no max; lowercase + capital + symbol or space; common-passphrase blocklist (zxcvbn-ts lists, MIT + ODC-BY notice); strength gauge; never stored |
+| Password managers | `PassphraseUse` (`ui/progress/passphrase_form.dart`) | Owner, 2026-11-30 (V5-E2): the copy kept here is **never** offered to one (no autofill hint, nothing submitted — a page can't make a saved password expire with the copy). A downloaded file's passphrase may be saved, **opt-in** (`SavePassphraseChoice`, off): `new-password` / `current-password` in an `AutofillGroup` that never saves by closing; the browser is asked only after the file opened (`finishPassphraseAutofill`). Off, it's used without being saved on the machine |
 | Files | `downloadLockedProgress`, `saved_file_import.dart` | Downloads are always locked (no expiry); older readable / app-key `.mhad` files still open |
 | Wording | ARB | Never an unqualified "Nothing is saved" ("unless you choose"); the window comes from the setting, never a typed "30" |
 
-## Privacy facts (verified in a browser 2026-11-19)
+## Privacy facts (verified in a browser 2026-11-30)
 | Fact | Where | Rule |
 |---|---|---|
-| Outside hosts on load | `tool/web_smoke.py` `LOAD_HOSTS` | Google's `www.gstatic.com` (CanvasKit) + `fonts.gstatic.com`; the smoke test fails on any other — name a new host in the privacy policy first |
+| Outside hosts on load | `tool/web_smoke.py` `LOAD_HOSTS` (empty) | **None** since 2026-11-30 (V5-D1): CanvasKit + Roboto ship with the app (`--no-web-resources-cdn`), and the signs the text fonts lack are bundled (`MHAD Symbols*`, `kSymbolFallbacks`; cut by `tool/fonts/build_symbol_fonts.py`). `font_coverage_test` fails on app text no bundled font has. The smoke test fails on any outside host — name a new one in the privacy policy first. GitHub Pages (the host) logs IPs; the policy says so |
+| Fonts for typed text | privacy policy | A character the person types or pastes that no bundled font has (emoji, Chinese or Arabic writing; Roboto covers Greek and Cyrillic) still makes the browser fetch a Noto font from `fonts.gstatic.com` (on use, named in the policy) |
 | Lookups the person starts | privacy policy "No third-party tracking" | NIH/NLM, MedlinePlus/RxNav, openFDA, Zippopotam.us + FCC (ZIP fill), browser speech service (dictation). Never claim "nothing leaves your browser" without naming them |
-| pdf.js | `web/pdfjs/` (index.html `dartPdfJsBaseUrl`) | Served with the app, not unpkg; pinned to printing's version (`pdfjs_bundle_test`) |
+| Content-Security-Policy | `web/index.html` meta; hosts = `lib/services/outside_hosts.dart` (`kOutsideHosts` + `kFontFallbackHost`) | Browser-enforced since 2026-11-30 (V5-D3): any other host, inline script and eval are refused; start-up code lives in `web/boot.js`, which also answers printing's two pdf.js `window.eval` snippets without eval (`pdfjs_bundle_test` fails if printing changes them). A new outside call → add its host to `outside_hosts.dart`, the CSP and the privacy policy (`csp_test` fails until they match); `web_smoke` fails on any violation |
+| pdf.js | `web/pdfjs/` (`web/boot.js` sets `dartPdfJsBaseUrl`) | Served with the app, not unpkg; pinned to printing's version (`pdfjs_bundle_test`) |
 | ICD lookups | `ClinicalDataService.searchConditions` (NLM, English) | **English only, on purpose** (user, 2026-11-22): no keyless Spanish ICD-10-CM API exists, and a bundled Spanish table (CIE-10-ES) was rejected — bundled data goes stale and needs manual updates. A Spanish search term finds nothing; type the English name |
 | MedlinePlus language | `MedlinePlusService` (`languageCode`) | Asked in the reader's language (`informationRecipient.languageCode.c`) — a live API option, nothing bundled |
 | Deleting | `DirectiveRepository.directiveChildTables` | No FK cascade (no `PRAGMA foreign_keys`): deletes remove child rows themselves (`directive_delete_test`) |
@@ -213,8 +228,9 @@ key would need a **relay server** — keys never ship to the browser.
 | Copy | `lib/l10n/app_{en,es}.arb` | Sentence case (form names, orgs, acronyms excepted); ’ “ ” … not ' " ... (`arb_typography_test`); one key per meaning (merge, don't copy); "PA MHAD" = the app, "directive" / es "DASM" = the document; plain words for legal terms ("the person who made it", not "principal"); never suggest another app or a future release (`only_web_copy_test`). Semantic sweep of ALL copy for that, for legal-canon contradictions and for English left in Spanish: `tool/jev_copy_sweep.py run` then `report a|b|c` (Jev, ~12 s, ~$0.13; hits are leads — check each against the source) |
 | File names | `mhadFileName()` (`lib/utils/file_names.dart`) | Never hand-build a download name (blank parts were leaving `PA_MHAD_.pdf`) |
 | Nothing-removed check | `tool/ui_inventory.py --build build/web --out after.json`, then `--diff tool/ui_inventory_before.json after.json` | **Nothing removed ≠ nothing changed** (user, 2026-11-23): renaming, rewording, moving and redesigning are allowed; the check guards against *losing* a control. The diff sorts each control not found under its old name: `>` behind a tap (More sheet, “Show all”), `~` renamed? (a guessed pairing — check it), `-` not found on its page (“also on …” hint). Only `-` fails: explain each (moved, merged) or put it back. Baseline re-captured 2026-11-29 (records what “Show all” reveals as `behind_tap`) — re-capture after each explained diff |
+| Keyboard focus | `FocusRing`, `KeepFocusVisible` (`lib/ui/widgets/`, both installed in `main.dart`) | One two-tone ring marks keyboard focus everywhere (an InkWell inside a colored Container paints its highlight underneath — give it a `Material(type: transparency)`), and focus is scrolled into view; neither shows for touch or mouse (V5-E3) |
 | Wizard step padding | `DesignTokens.pagePadding` | Every step's own list uses it, so the form lines up with the step header (`wizard_step_padding_rule_test`) |
-| Reading pages (desktop) | `kReadingMaxWidth`, `readingInsetFor`, `ReadingInset`, `readingPagePadding`, `ReadingColumn` (`widgets/design/reading_width.dart`) | The page spans the content area (scrollbar at the window edge, the wheel works over the margins); its content keeps the centred 760px column. A reading screen's main scroll view uses `readingPagePadding(context)`; an app-bar page or a pinned footer outside the scroll view wraps in `ReadingColumn` (`reading_page_padding_rule_test`); pages outside the shell's inset (Sign, the Learn article) give their own `ReadingInset(inset: readingInsetFor(width))` so “‹ Back” lines up |
+| Reading pages | `ReadingPage(top:, intro:, children:, bottom:)` (`widgets/design/reading_page.dart`; one-column measure in `reading_width.dart`) | **No empty space** (owner, 2026-11-30 — not to be confused with spacing). Content area ≥ 988px (a 1280px window): the intro (`PageHero`, photo full width under the text) sits in a side pane beside the content, which keeps the 720px reading measure; the wheel over the pane scrolls the content; `top` (BackLink) and `bottom` (pinned footer) line up with the panes. Narrower: the old centred 760px column. Every routed reading page is one (`reading_page_padding_rule_test`); wide `PageHero` photos match the text's height. Measure it: `python tool/empty_space_survey.py build/web OUT` (every page at 1440/1024/390, empty blocks ≥120px tinted red, worst first) |
 | Step header (phones) | `StepHead(compact:)` | Collapses to one line while the step is scrolled, expands at the top — never toggled by the keyboard (R5) |
 | Welcome photo (phones) | `SplitHeroBanner` | Placed by the screen as the first item of its own scroll, so it scrolls away; the consent row + CTA stay pinned |
 | Getting ready | `GettingReadyChecklist` (`lib/data/getting_ready_content.dart`) → `/getting-ready?form=` + PDF | One definition for page and PDF; validity facts only from the legal canon / booklet (Jev-checked) |
@@ -243,7 +259,12 @@ the Learn articles (as `main()` does) and makes `ArtImage` paint placeholders.
   text; it is the signed legal document — Export can append a Spanish reference copy, see
   *PDF Generation*), medication / allergy / diagnosis names (English-only lookups), AI prompts
   (AI-facing), data-file formats, the owner-only admin screen, logs, proper names. The
-  app-made PDF pages (attachments, legal summary, notes, wallet card) are still English.
+  app-made PDF pages follow it too (V5-C1, 2026-11-30): the legal summary, the checklist and the
+  legal-language version (ARB `pdf*` keys; `PdfGenerator.languageCode`, built in `inPersonLang` —
+  Spanish header band, no reference-copy marks). The attachments are part of the signed packet, so
+  they stay English like the form and get a Spanish copy in the reference appendix. The wallet card
+  is read by hospital staff: the person picks English or Spanish on Export (starts in the app
+  language; owner, 2026-11-30, V5-C4b).
 - **Spanish style** (terms, typography, names): `docs/SPANISH_STYLE.md`, one source for
   `app_es.arb` and the Learn articles.
 - **Editing copy in place:** `tool/arb_edit.py spec.json` (set / add / remove in both ARB

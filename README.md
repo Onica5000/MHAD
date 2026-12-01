@@ -79,8 +79,10 @@ flutter pub get
 # Re-run after any database schema change
 flutter pub run build_runner build --delete-conflicting-outputs
 
-# The web app (what ships; CI adds --pwa-strategy=none --source-maps)
-flutter build web --release --base-href "/MHAD/"   # run from PowerShell
+# The web app (what ships; CI adds --pwa-strategy=none --source-maps).
+# --no-web-resources-cdn: the display engine ships with the app, so a page
+# load contacts no outside host (the browser smoke test checks it).
+flutter build web --release --base-href "/MHAD/" --no-web-resources-cdn   # run from PowerShell
 
 # Postponed native targets: they still build, but are not distributed
 flutter build apk --debug

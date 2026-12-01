@@ -806,8 +806,8 @@ class _AutoCompleteRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  RichText(
-                    text: TextSpan(
+                  Text.rich(
+                    TextSpan(
                       style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600, height: MhadType.leadingUi,
