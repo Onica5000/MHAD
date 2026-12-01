@@ -43,39 +43,14 @@ extension _PipelinePickUi on _PipelineScreenState {
                   style: EditorialHeading.styleFor(context, HeadingLevel.page).copyWith(color: p.text),
                 ),
               ),
-              const SizedBox(height: 12),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.privacy_tip_outlined, size: 15, color: p.textMuted),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      context.l10n.pickPrivacyNote,
-                      style: TextStyle(
-                        fontSize: 14, height: MhadType.leadingParagraph,
-                        color: p.textMuted,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              // Voice path: the read-aloud questionnaire + how-to (printable).
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () =>
-                      appRouter.push(AppRoutes.audioGuideFor(_activeFormType)),
-                  icon: const Icon(Icons.mic_none, size: 16),
-                  label: Text(context.l10n.pickVoiceGuideLink),
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    minimumSize: const Size(0, 36),
-                    alignment: Alignment.centerLeft,
-                  ),
-                ),
-              ),
+              // On a wide window the handoff layout carries these in its
+              // right column instead (_handoffAutofill).
+              if (!(wide && !appData.ai.apiModeVisible)) ...[
+                const SizedBox(height: 12),
+                _privacyNote(p),
+                const SizedBox(height: 12),
+                _voiceGuideLink(),
+              ],
               const SizedBox(height: 20),
               if (_error != null) ...[
                 _errorCard(p),
@@ -248,15 +223,64 @@ extension _PipelinePickUi on _PipelineScreenState {
         ],
       );
     }
+    // Wide: what works well, the privacy note and the voice option beside
+    // the card, so the right column isn't short beside a long one (owner,
+    // 2026-11-30: no empty space).
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(flex: 3, child: left),
         const SizedBox(width: 16),
-        Expanded(flex: 2, child: _targetsPanel(p, interactive: false)),
+        Expanded(
+          flex: 2,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _targetsPanel(p, interactive: false),
+              const SizedBox(height: 20),
+              _privacyNote(p),
+              const SizedBox(height: 12),
+              _voiceGuideLink(),
+            ],
+          ),
+        ),
       ],
     );
   }
+
+  /// What to keep out of an upload (any field can be typed instead).
+  Widget _privacyNote(MhadPalette p) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.privacy_tip_outlined, size: 15, color: p.textMuted),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              context.l10n.pickPrivacyNote,
+              style: TextStyle(
+                fontSize: 14, height: MhadType.leadingParagraph,
+                color: p.textMuted,
+              ),
+            ),
+          ),
+        ],
+      );
+
+  /// Voice path: the read-aloud questionnaire + how-to (printable).
+  Widget _voiceGuideLink() => Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          onPressed: () =>
+              appRouter.push(AppRoutes.audioGuideFor(_activeFormType)),
+          icon: const Icon(Icons.mic_none, size: 16),
+          label: Text(context.l10n.pickVoiceGuideLink),
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            minimumSize: const Size(0, 36),
+            alignment: Alignment.centerLeft,
+          ),
+        ),
+      );
 
   // Human-readable byte size for the pending-file rows ("1.4 MB", "812 KB").
   String _humanSize(int? bytes) {

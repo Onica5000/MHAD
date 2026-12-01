@@ -10,6 +10,7 @@ import 'package:mhad/ui/theme/app_art.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/editorial_heading.dart';
 import 'package:mhad/ui/widgets/design/page_hero.dart';
+import 'package:mhad/ui/widgets/design/reading_page.dart';
 
 /// "Ask AI" — the visible AI help since 2026-11-17 (copy-and-paste handoff,
 /// no API key): type or pick a question, copy it with the Pennsylvania context
@@ -33,16 +34,17 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
     final t = Theme.of(context).textTheme;
     return Scaffold(
       backgroundColor: p.scaffoldBackground,
-      body: ListView(
-        padding: DesignTokens.pagePadding,
+      // Wide windows: the intro beside the questions (no empty space,
+      // owner 2026-11-30); phones: one column, as before.
+      body: ReadingPage(
+        intro: PageHero(
+          art: AppArt.aiAssistant,
+          eyebrow: context.l10n.askAiEyebrow,
+          title: EditorialHeading(text: context.l10n.navAskAi),
+          lead: context.l10n.askAiLead,
+        ),
+        introGap: 24,
         children: [
-          PageHero(
-            art: AppArt.aiAssistant,
-            eyebrow: context.l10n.askAiEyebrow,
-            title: EditorialHeading(text: context.l10n.navAskAi),
-            lead: context.l10n.askAiLead,
-          ),
-          const SizedBox(height: 24),
           AiQuestionHandoff(
             suggestions: generalAiQuestions(context.l10n),
             ref: 'general',

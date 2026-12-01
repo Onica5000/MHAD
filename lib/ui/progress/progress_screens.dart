@@ -15,6 +15,8 @@ import 'package:mhad/ui/router.dart';
 import 'package:mhad/ui/theme/app_theme.dart';
 import 'package:mhad/ui/widgets/design/info_banner.dart';
 import 'package:mhad/ui/widgets/design/photo_action_card.dart';
+import 'package:mhad/ui/widgets/design/responsive_shell.dart'
+    show kWideLayoutBreakpoint;
 import 'package:mhad/ui/widgets/design/split_hero.dart';
 import 'package:mhad/ui/theme/app_art.dart';
 import 'package:mhad/ui/widgets/design/reading_width.dart';
@@ -31,17 +33,40 @@ const double _widePageWidth = 1040;
 /// view is full width (its scrollbar at the window edge, the wheel works
 /// over the margins); the padding centres the column (2026-11-23).
 class _Page extends StatelessWidget {
-  const _Page({required this.children, this.maxWidth = _pageWidth});
+  const _Page({
+    required this.children,
+    this.maxWidth = _pageWidth,
+    this.centerBesidePhoto = false,
+  });
   final List<Widget> children;
   final double maxWidth;
+
+  /// A one-field page ("Welcome back"): beside the photo panel on a wide
+  /// window ([_WithPhoto]) the form sits in the middle of the panel's height,
+  /// like a sign-in card, instead of at the top above an empty half.
+  final bool centerBesidePhoto;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, box) {
           final side = 16 + readingInsetFor(box.maxWidth, maxWidth: maxWidth);
-          return ListView(
-            padding: EdgeInsets.fromLTRB(side, 24, side, 32),
-            children: children,
+          final padding = EdgeInsets.fromLTRB(side, 24, side, 32);
+          final besidePhoto = MediaQuery.sizeOf(context).width >=
+              kWideLayoutBreakpoint;
+          if (!centerBesidePhoto || !besidePhoto) {
+            return ListView(padding: padding, children: children);
+          }
+          return SingleChildScrollView(
+            padding: padding,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                  minHeight: box.maxHeight - padding.vertical),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: children,
+              ),
+            ),
           );
         },
       );
@@ -129,10 +154,11 @@ class _ProgressChoiceScreenState extends ConsumerState<ProgressChoiceScreen> {
   }
 }
 
-/// The start's two pages (the choice, the passphrase) on a wide window: the
-/// welcome screens' photo panel beside the content, as on the disclaimer and
-/// intro, instead of a short column with the window empty around it (owner,
-/// 2026-11-30: no empty space). Phones and narrow windows: just the page.
+/// The start's pages (the choice, the passphrase, "Welcome back") on a wide
+/// window: the welcome screens' photo panel beside the content, as on the
+/// disclaimer and intro, instead of a short column with the window empty
+/// around it (owner, 2026-11-30: no empty space). Phones and narrow
+/// windows: just the page.
 class _WithPhoto extends StatelessWidget {
   const _WithPhoto({required this.child});
   final Widget child;
@@ -376,7 +402,7 @@ class _ResumeProgressScreenState extends ConsumerState<ResumeProgressScreen> {
     final gone = _gone ?? (info == null ? l.resumeGone : null);
     return Scaffold(
       appBar: AppBar(title: Text(l.resumeTitle)),
-      body: _Page(children: [
+      body: _WithPhoto(child: _Page(centerBesidePhoto: true, children: [
         if (gone != null) ...[
           InfoBanner(icon: Icons.info_outline, text: gone),
           const SizedBox(height: 16),
@@ -440,7 +466,7 @@ class _ResumeProgressScreenState extends ConsumerState<ResumeProgressScreen> {
             child: Text(l.resumeDelete),
           ),
         ],
-      ]),
+      ])),
     );
   }
 }
