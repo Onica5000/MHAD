@@ -7,7 +7,7 @@ import 'pdf_helpers.dart';
 /// Supplementary legal-information pages: key 20 Pa.C.S. Chapter 58
 /// provisions that are NOT restated in the official form itself, grouped by
 /// who they matter to. Every citation verified against the statute text
-/// (2026-07-11 legal audit — see docs/PDF_AUDIT_2026-07-09.md).
+/// (2026-07-11 legal audit).
 ///
 /// In the reader's language ([l]; gap audit V5-C1): this page is for the
 /// person, not part of the signed form.

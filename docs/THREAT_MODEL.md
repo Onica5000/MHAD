@@ -1,6 +1,6 @@
 # MHAD Threat Model & Security Scope (OWASP MASVS)
 
-**Date:** 2026-05-19 · Owner: project maintainer · Review: each release
+**Date:** 2026-05-19, updated 2026-12-24 · Owner: project maintainer · Review: each release
 
 ## Assets
 - User-entered mental-health directive PII (names, agents, diagnoses, meds, signatures).
@@ -14,7 +14,7 @@
   locked data can guess offline with no try limit — the owner allows passphrases from
   4 characters (lowercase + capital + symbol required, common ones blocked), so the
   strength gauge and the download warning are the mitigation.
-- Optional **per-provider** AI API keys (Gemini default; Anthropic/OpenAI/xAI optional).
+- Hidden API path only (off since 2026-11-17): optional **per-provider** AI API keys (Gemini default; Anthropic/OpenAI/xAI optional).
   Each is the user's own key, stored per provider (private: secure storage; public:
   in-memory + 10-min crash-recovery cache), and is only ever sent to that provider's
   own endpoint.
@@ -22,20 +22,18 @@
 ## Trust model
 - **Local-first.** No app server, no analytics/ads/tracking SDKs, no data sale.
 - Outbound flows:
-  1. **opt-in** AI (per-session affirmative consent). The user chooses the provider —
-     **Gemini (default), Anthropic Claude, OpenAI, or xAI Grok** — and brings their own
-     key. PII is stripped for chat (incl. prior turns), suggestions, and smart-fill at a
-     single chokepoint (`sanitizeForApi`/`PiiStripper`) regardless of provider.
-     **Document autofill is the one deliberate exception:** the uploaded file is sent
-     as-is so the AI can read its personal details and fill the form (declarant +
-     agents/guardian); the user reviews everything before it is saved, and uploading is
-     never required. Audio dictation is Gemini-only; a non-Gemini key is rejected
-     locally before any request, so it is never sent to the wrong provider.
-  2. Free public U.S. government reference lookups — NIH/NLM Clinical Tables
-     (medication / condition / provider-NPI), NLM MedlinePlus Connect + RxNav
-     (plain-language condition & medication education), and FDA openFDA (drug labels,
-     used to ground the side-effects list). Each request carries **only the term, code,
-     or provider name being looked up — no user PII, no directive.**
+  1. **AI: none from the app** (since 2026-11-17). The person copies MHAD's instructions into their own ChatGPT,
+     Claude, Gemini or Grok and pastes the answer back, after a once-per-session notice. Identifying details are
+     filtered out of what is copied (`sanitizeForApi`/`PiiStripper`); a document for autofill is attached by the
+     person in that AI, and every pasted field is reviewed before it is saved. The clipboard is cleared after a paste.
+     The **hidden API path** (`ai.apiModeVisible: false`), if ever shown again, sends to the provider the person
+     picks with their own key, after per-session consent: PII-stripped for chat, suggestions and smart-fill;
+     document autofill as-is, by design.
+  2. Lookups the person starts — NIH/NLM Clinical Tables (medication / condition / provider-NPI), MedlinePlus
+     Connect + RxNav, FDA openFDA, and ZIP fill-in (Zippopotam.us, FCC). Each request carries **only the term,
+     code, ZIP or provider name being looked up**, never the directive.
+  3. The browser's speech service for dictation, and `fonts.gstatic.com` only when the person types a character no
+     bundled font has. Loading the app contacts no outside host; GitHub Pages (the host) logs IP addresses.
 
 ## MASVS coverage (deliberate scope)
 

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mhad/l10n/app_localizations.dart';
 import 'package:mhad/ai/document_extraction_result.dart';
 
-/// Locks the audit-added extraction fields (docs/AI_AUDIT_2026-07-08.md C1-C4):
+/// Locks the extraction fields added by the 2026-07-08 AI audit (C1-C4):
 /// medication consent + conditional values, statutory triggers, the guardian
 /// revoke condition, room-preference chips + roommate match, and the structured
 /// crisis plan — parse, merge, and shape.
