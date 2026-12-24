@@ -18,21 +18,21 @@ The app supports all three PA Act 194 form types: **Combined Declaration + Power
 
 ## Features
 
-- **Adaptive guided wizard** that ranges from 6 to 11 steps depending on form type — **Combined 11 / Declaration 9 / POA 6**. Steps: `About you`, `When this kicks in`, `People I trust` (POA/Combined), `If a court appoints a guardian` (POA/Combined), `Where I want care`, `Diagnoses`, `Medications`, `Allergies & reactions`, `Procedures & research`, `Anything else`, `Review & sign`. Each step supports embedded clinical autocomplete (ICD-10-CM diagnoses, RxTerms medications) and a backward-nudge model that surfaces cross-step contradictions instead of auto-mutating earlier steps.
+- **Adaptive guided wizard** with 6 to 11 steps depending on form type — **Combined 11 / Declaration 10 / POA 6**. Steps: `About you`, `When this kicks in`, `People I trust` (Combined/POA), `If a court appoints a guardian`, `Where I want care`, `Diagnoses`, `Allergies & reactions`, `Medications` (these four: Combined/Declaration), `Procedures & research`, `Anything else` (Combined/Declaration), `Review`. Clinical autocomplete is built in (ICD-10-CM diagnoses, RxTerms medications).
 - **Editorial visual design** — Instrument Serif italic display, DM Sans body, JetBrains Mono labels (all three font families bundled, no runtime fetch).
-- **Navigation:** a floating pill **bottom nav** on mobile (Home · Learn · Ask · Settings) and a persistent **WebSidebar** on wide screens (≥1000px). No hamburger drawer.
-- **AI assistant** (Google Gemini 3.5 Flash-Lite by default; Claude, OpenAI or Grok with your own key) for guided help, smart-fill suggestions, document import, and a **cross-step consistency check** at Review — entirely optional, with per-session affirmative consent and PII-stripping at a single named chokepoint (`GeminiApiAssistant.sanitizeForApi`). The consistency check warns but never blocks PDF generation.
+- **Navigation:** a floating pill **bottom nav** on mobile (Home · Learn · Ask · Settings · More) and a persistent **WebSidebar** on wide screens (≥1000px). No hamburger drawer.
+- **AI help by copy and paste** — entirely optional, no API key. The person copies MHAD's instructions into their own ChatGPT, Claude, Gemini or Grok and pastes the answer back: questions, autofill from a document or recording, suggestions, and a **consistency check** at Review. MHAD itself sends nothing to an AI service. Everything pasted back is reviewed before it is applied, and the check never blocks PDF generation.
 - **Crisis plan / wellness toolbox** — optional add-on capturing early warning signs, triggers, what genuinely helps, things to say, and what *not* to do; read by agents and ER staff first.
-- **Self-binding (Ulysses) clause** — explicit opt-in confirming the structural effect of PA Act 194 § 5802 (a signed directive binds you when you later refuse care during a crisis).
-- **Revocation flow** with the verbatim statutory revocation statement (20 Pa.C.S. § 5808), per-recipient notification opt-in, and honest copy about what marking a directive revoked locally does and does not communicate to providers.
+- **Self-binding (Ulysses) clause** — explicit opt-in acknowledging that a signed directive can't be revoked while you have been found incapable (20 Pa.C.S. §§ 5825, 5839), so it still guides your care if you refuse it during a crisis.
+- **Revocation flow** (20 Pa.C.S. §§ 5825, 5839) with a checklist of who to tell, and honest copy about what marking a directive revoked in the app does and does not communicate to providers.
 - **Local share sheet** (email · SMS · QR · system share · print) routed through your device's native OS share sheet (`share_plus` / `Printing.sharePdf`) — no verified links, one-time codes, expiry, or read receipts. (The only RFC-style URIs in the app are the crisis contacts' `tel:` / `sms:` links, not the directive share.)
-- **Legal toggle** — a read-only render mode of a signed directive in strict statutory-citation language for legal review, alongside the plain-language official form. (A separate clinician-summary view was considered and dropped: the full signed directive / PDF is the authoritative clinician-facing artifact, and a paraphrased summary would only risk misrepresenting it.)
-- **Past directives + revocation history** — every superseded directive stays viewable on the device with status pill (Active / Expired / Revoked), explicit Delete confirmation, and the v3 promise that no share log is kept in Public Mode.
+- **Legal-language version** — an Export option that renders the directive in strict statutory-citation language for legal review, alongside the plain-language official form. (A separate clinician-summary view was considered and dropped: the full signed directive / PDF is the authoritative clinician-facing artifact, and a paraphrased summary would only risk misrepresenting it.)
+- **Past directives + revocation history** — every superseded directive stays listed with a status pill (Active / Expired / Revoked) and an explicit Delete confirmation. No log is kept of who you shared with.
 - **PDF generation** with coordinate-based, pixel-faithful layout matching the official PA MHAD forms, including guardian-relation-aware nominee resolution (same-as-primary / same-as-alternate / specific / no preference).
-- **Encrypted storage** (SQLCipher AES-256) in Private Mode, with biometric / passcode unlock and a device-secure-keystore-backed key. Public Mode (the web app) keeps everything in the browser tab — or, if you choose at the start, also in a copy on the device locked with your passphrase (AES-256-GCM) that expires 30 minutes after you leave.
+- **Your choice of saved progress** — everything stays in the browser tab or, if you choose at the start, also in a copy on the device locked with your passphrase (AES-256-GCM) that expires 30 minutes after you leave. (The postponed native builds have a Private Mode instead: SQLCipher AES-256 with biometric / passcode unlock.)
 - **Accessibility settings** wired into `MaterialApp` — text-scale slider, language selection, dyslexia-font / high-contrast / reduce-motion / VoiceOver-hints toggles, plus a facilitator-support screen for the *facilitated PAD* workflow.
-- **Educational content** sourced verbatim from the PA MHAD booklet (FAQ, glossary, instructions), framed around the research-validated *facilitated PAD* approach, with Ch. 54 (psychiatric advance) ↔ Ch. 58 (mental-health advance) bridge articles and provider-duty (§ 5837) explanations.
-- **Crisis-availability tooling** addressing the "transmitter/receiver problem": wallet card generator, QR code, NFC tag writing, FHIR JSON export, and a post-wizard checklist for distributing copies and making the directive findable in a crisis.
+- **Educational content** sourced verbatim from the PA MHAD booklet (FAQ, glossary, instructions), framed around the research-validated *facilitated PAD* approach, with Ch. 54 (general health care) ↔ Ch. 58 (mental health care) bridge articles and provider-duty (§§ 5804, 5842) explanations.
+- **Crisis-availability tooling** addressing the "transmitter/receiver problem": wallet card generator (English or Spanish), QR code, FHIR JSON export, and a post-wizard checklist for distributing copies and making the directive findable in a crisis.
 - **988 Suicide & Crisis Lifeline** persistent on every screen.
 
 ## Platform
@@ -43,17 +43,17 @@ The Android, iOS, macOS and Windows targets stay in the source tree but are post
 
 ## Privacy, security, and legal posture
 
-- **Local-first.** All directive data stays on your device. There is no app server, no cloud sync, no developer-side copy.
-- **No analytics, no tracking, no cookies, no ads.** Outbound flows are limited to (1) the **opt-in** Google Gemini AI feature and (2) free public U.S. government reference lookups — NIH/NLM Clinical Tables (medication / condition / provider-NPI), NLM MedlinePlus Connect + RxNav (plain-language condition & medication info), and FDA openFDA (drug labels that ground the side-effects list). **The reference lookups send only the term, code, or provider name being searched — never your identity or your directive.** AI chat/suggestions are PII-stripped; document **autofill** is the one deliberate exception (the uploaded file is sent so the AI can read its personal details to fill the form, reviewed before saving, and never required).
-- **Strict TLS + certificate pinning** on the Gemini path, with a host allowlist covering the Gemini and the NIH/NLM/FDA reference hosts; **SQLCipher AES-256** for Private Mode; key in the platform secure keystore.
-- **Per-session affirmative consent** for AI features, with prominent PII warnings.
-- **Public Mode** (the web app) holds data in the browser tab. At the start you choose to keep nothing outside the tab, or a passphrase-locked copy on the device (AES-256-GCM; key from PBKDF2-SHA-256, 600,000 rounds) that expires 30 minutes after you leave. Either can be erased at any time. **Private Mode** uses encrypted on-device storage with biometric / passcode unlock.
+- **Local-first.** There is no app server, no cloud sync and no developer-side copy: your directive stays in your browser unless you copy, share or download it.
+- **No analytics, no tracking, no cookies, no ads.** Loading the app contacts no outside host; GitHub Pages, which hosts it, logs IP addresses. After that, only what the person starts goes out: reference lookups (NIH/NLM Clinical Tables, MedlinePlus Connect + RxNav, FDA openFDA), ZIP code fill-in (Zippopotam.us, FCC), the browser's own speech service for dictation, and one Google font request if they type a character no bundled font has (an emoji, for example). **Lookups send only the term, code, ZIP or provider name being searched — never your directive.**
+- **Enforced by the browser.** A Content-Security-Policy refuses every host not on one list (`lib/services/outside_hosts.dart`), inline script and eval; CI fails on any violation.
+- **AI by copy and paste.** Text goes to an AI only when the person pastes it there, under that service's own terms; a privacy notice says so before the first copy of each session, and identifying details are filtered out of what is copied. A document used for autofill is given to that AI by the person, not by MHAD.
+- **Saved progress is optional.** At the start you choose to keep nothing outside the tab, or a passphrase-locked copy on the device (AES-256-GCM; key from PBKDF2-SHA-256, 600,000 rounds) that expires 30 minutes after you leave. Either can be erased at any time.
 - This app is **not HIPAA-compliant** and is intended for personal use only.
-- The app is designed to comply with the amended **FTC Health Breach Notification Rule** (16 CFR Part 318, eff. 2024-07-29), state consumer-health-data laws (**CA, WA, CT, NV, NY**), and emerging Google Play / Apple platform requirements for health apps. See:
-  - [`PRIVACY_POLICY.md`](./PRIVACY_POLICY.md) — public, non-PDF privacy policy (also rendered in-app).
+- The app is designed to comply with the amended **FTC Health Breach Notification Rule** (16 CFR Part 318, eff. 2024-07-29). See:
+  - [Privacy policy](https://onica5000.github.io/MHAD/privacy.html) — also in the app; [`PRIVACY_POLICY.md`](./PRIVACY_POLICY.md) says how it is maintained.
   - [`docs/BREACH_PLAN.md`](./docs/BREACH_PLAN.md) — amended-rule breach procedure.
   - [`docs/THREAT_MODEL.md`](./docs/THREAT_MODEL.md) — OWASP MASVS scope and deliberate deferrals.
-  - [`docs/GAP_ANALYSIS_V4.md`](./docs/GAP_ANALYSIS_V4.md) — current prioritized gap & improvement status (V2/V3 are historical).
+  - [`docs/GAP_ANALYSIS_V5.md`](./docs/GAP_ANALYSIS_V5.md) — current gap & improvement status.
 
 ## Not legal or medical advice
 
@@ -61,7 +61,7 @@ This app helps you **document** your mental-health treatment preferences. It doe
 
 For assistance with your rights under PA Act 194:
 
-- **PA Protection & Advocacy:** 1-800-692-7443 (toll-free)
+- **Disability Rights Pennsylvania** (the booklet's "PA Protection & Advocacy"): 1-800-692-7443 (toll-free)
 - **988 Suicide & Crisis Lifeline:** call or text 988
 
 ## Building from source
@@ -93,22 +93,17 @@ flutter test
 flutter analyze
 ```
 
-### Web database files
+### Web database file
 
-The web build requires two files in `web/` (already included):
-
-- `sqlite3.wasm` — SQLite compiled to WebAssembly
-- `drift_worker.js` — Drift database web worker
-
-These are downloaded from the [sqlite3.dart](https://github.com/simolus3/sqlite3.dart/releases) and [drift](https://github.com/simolus3/drift/releases) release pages.
+The web build needs `web/sqlite3.wasm` (SQLite compiled to WebAssembly, already included). It must come from the same [sqlite3.dart release](https://github.com/simolus3/sqlite3.dart/releases) as the `sqlite3` package; `sqlite3_wasm_bundle_test` checks it.
 
 ## Tech stack
 
 - **Framework:** Flutter / Dart (3.47.9 / 3.13.7)
 - **State management:** Riverpod
-- **Database:** Drift + SQLCipher (encrypted SQLite)
+- **Database:** Drift + SQLite (in memory on the web; SQLCipher-encrypted in the postponed native builds)
 - **Navigation:** GoRouter (no Scaffold drawer; bottom nav on mobile, sidebar on wide)
-- **AI:** Google Gemini 3.5 Flash-Lite by default (free tier), or Claude / OpenAI / Grok with your own key (optional, opt-in)
+- **AI:** copy-and-paste handoff to ChatGPT, Claude, Gemini or Grok. A direct API path (bring your own key) stays in the code, hidden
 - **PDF:** `pdf` + `printing` packages (coordinate-based layout)
 - **Fonts (bundled):** Instrument Serif, DM Sans, JetBrains Mono
 - **Medical reference data (free, no key, no PII sent):** NIH/NLM Clinical Tables — RxTerms (medications), ICD-10-CM (conditions), NPI registry (provider lookup); NLM MedlinePlus Connect + RxNav (plain-language condition & medication education); FDA openFDA (drug labels, used to ground the AI side-effects list)
@@ -117,43 +112,44 @@ These are downloaded from the [sqlite3.dart](https://github.com/simolus3/sqlite3
 
 ```
 lib/
-  ai/                                  -- AiAssistant + GeminiApiAssistant
+  ai/                                  -- Prompts, answer parsing, handoff/; hidden API path
   data/
-    database/                          -- Drift schema v10 + generated code
+    app_data/                          -- Contacts, facts and settings read from assets/data
+    database/                          -- Drift schema + generated code
     repository/                        -- DirectiveRepository (snapshot/restore)
   domain/model/directive.dart          -- FormType, WizardStep, AllergySeverity enums
+  l10n/                                -- English + Spanish text (ARB)
   providers/                           -- Riverpod providers (accessibility, privacy, theme, …)
+  services/                            -- Lookups, saved progress, exports, outside-host list
   ui/
+    ai/                                -- Handoff card, Ask AI page
     ai_check/                          -- AI consistency check (cross-step contradictions)
-    assistant/                         -- AI chat UI (Gemini)
-    crisis_plan/                       -- Crisis/wellness toolbox (5 sections, JSON-stored)
-    disclaimer/                        -- First-launch gate + Settings read-only variant
+    audio_guide/, getting_ready/       -- Voice questionnaire, Getting ready checklist (+ PDFs)
+    crisis_findability/, crisis_plan/  -- Make it findable; crisis/wellness toolbox
+    disclaimer/, onboarding/           -- First-visit gates + Settings read-only variant
     education/                         -- FAQ, glossary, articles, Ch. 54 ↔ Ch. 58 bridge
-    export/                            -- PDF, wallet card, QR, FHIR
+    export/                            -- PDF, wallet card, QR, FHIR, share
     facilitator/                       -- Facilitated-PAD workflow support
-    home/, mode_selection/, onboarding/ -- Top-level destinations + first-run
-    legal_toggle/                      -- Plain-language ↔ statutory citation toggle
-    past/                              -- Past directive detail + delete confirm
-    revocation/                        -- 20 Pa.C.S. § 5808 flow + per-recipient notify
-    settings/                          -- Settings, AI setup, accessibility, privacy
-    share/                             -- (reserved/empty; sharing lives in export/ via share_plus)
-    ulysses/                           -- Self-binding clause opt-in (§ 5802)
-    wizard/                            -- Adaptive 6/9/11-step flow per FormType
+    home/, past/, revocation/          -- Dashboard, past directives, revocation flow
+    progress/                          -- Passphrase-locked saved progress
+    settings/                          -- Settings, accessibility, privacy
+    ulysses/                           -- Self-binding clause opt-in
+    wizard/                            -- Adaptive 6/10/11-step flow per FormType
     widgets/design/                    -- bottom_nav, web_sidebar, responsive_shell, …
-docs/                                  -- BREACH_PLAN, THREAT_MODEL, GAP_ANALYSIS_V4, …
-PRIVACY_POLICY.md                      -- Public privacy policy source (mirrors in-app)
+docs/                                  -- Official form, BREACH_PLAN, THREAT_MODEL, GAP_ANALYSIS_V5, …
+PRIVACY_POLICY.md                      -- How the privacy policy is maintained and published
 ```
 
 For deeper architecture and conventions, see [`CLAUDE.md`](./CLAUDE.md).
 
 ## CI/CD
 
-Automated builds via [Codemagic](https://codemagic.io/):
+GitHub Actions, for the web app:
 
-- **Tests** workflow runs on every push.
-- **Build All** workflow compiles Android, iOS, macOS, and Web on tag or release branch.
+- **`web-checks.yml`** — every branch and pull request: analyze, tests, privacy-policy sync, release build, browser smoke test.
+- **`deploy-web.yml`** — every push to `main`: the same checks, then the deploy to GitHub Pages.
 
-Web deployment is automated to GitHub Pages via GitHub Actions.
+`codemagic.yaml` holds the build jobs for the postponed native targets.
 
 ## License
 
@@ -161,4 +157,4 @@ Web deployment is automated to GitHub Pages via GitHub Actions.
 
 ## Contributing
 
-Issues are welcome. Pull requests are accepted only with prior permission (see [License](#license)) — open an issue first. Please read the in-app disclaimer before contributing — all content related to PA Act 194 must be sourced verbatim from official documents. New contributors should also skim [`CLAUDE.md`](./CLAUDE.md) (project conventions) and [`docs/GAP_ANALYSIS_V4.md`](./docs/GAP_ANALYSIS_V4.md) (current backlog).
+Issues are welcome. Pull requests are accepted only with prior permission (see [License](#license)) — open an issue first. Please read the in-app disclaimer before contributing — all content related to PA Act 194 must be sourced verbatim from official documents. New contributors should also skim [`CLAUDE.md`](./CLAUDE.md) (project conventions) and [`docs/GAP_ANALYSIS_V5.md`](./docs/GAP_ANALYSIS_V5.md) (current backlog).

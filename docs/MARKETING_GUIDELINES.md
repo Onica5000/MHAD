@@ -77,15 +77,18 @@ These are links to external services, not features of the app.
 ## Privacy Features Language
 
 ### DO:
-- "Optional biometric lock for privacy"
-- "All data stored locally on your device"
-- "Delete all data at any time"
-- "AI assistant requires explicit permission each session"
+- "No account, no server"
+- "Kept in this browser tab, unless you choose a passphrase-locked copy on your device"
+- "Erase everything at any time"
+- "You choose which AI to use, and copy to it yourself"
 
 ### DO NOT:
 - "HIPAA-compliant" -- the app is not a covered entity
 - "Medical-grade security" -- implies medical device
 - "Certified secure" -- unless an actual certification is obtained
+- "Nothing is saved" or "nothing leaves your browser" without the qualifier -- a locked copy is
+  a choice, and lookups go out when the person starts them
+- "Biometric lock" or any app-store wording -- only the web app exists
 
 ## App Store Category
 
@@ -130,3 +133,4 @@ When in doubt, err on the side of more conservative language. The key principle:
 | Version | Date       | Changes                         |
 |---------|------------|---------------------------------|
 | 1.0     | 2026-03-16 | Initial marketing guidelines    |
+| 1.1     | 2026-12-24 | Privacy wording matched to the web app |

@@ -8,8 +8,8 @@ user input, not a multi-source PHR), this plan adopts a conservative approach.
 
 The FTC Health Breach Notification Rule applies to vendors of personal health records
 (PHRs) and their service providers. Because the MHAD app collects health-related
-information (mental health treatment preferences) and optionally transmits user content
-to a third-party AI service, this plan treats the app as potentially in scope.
+information (mental health treatment preferences), this plan treats the app as potentially
+in scope.
 
 ## What Constitutes a Breach
 
@@ -24,7 +24,7 @@ information in a personal health record.
 - Compromise of a third-party service provider handling user data
 
 **Does NOT include:**
-- Authorized AI data sharing (user consented per session)
+- Text or documents the person gives to their own AI service
 - User voluntarily sharing their own generated PDF
 - Data access by the user on their own device
 
@@ -39,12 +39,9 @@ to third-party services:
 - Agent/witness info: names, addresses, signatures
 - Guardian nomination details
 
-**Third-party (the user's chosen AI provider — Google Gemini by default, or
-Anthropic Claude, OpenAI, or xAI Grok):**
-- AI conversation logs (text sent to and received from the provider's servers)
-- Note: PII stripping is applied before transmission for chat/suggestions, but
-  residual PHI may be present in free-text user messages; document autofill and
-  voice dictation intentionally send personal details (with explicit consent)
+**Third-party (the AI service the person chooses — ChatGPT, Claude, Gemini or Grok):**
+- Whatever the person pastes or attaches there, in their own account. The app sends nothing to it
+  (see *Third-Party Service Provider Obligations*).
 
 ## Notification Timeline
 
@@ -95,7 +92,7 @@ what we're doing, what you can do, contact methods) — each text in English and
 deploy publishes it, and every user sees it on their next page load until they
 acknowledge that notice id (`BreachNoticeGate`, `lib/ui/widgets/breach_notice_gate.dart`).
 Leave `id` empty when there is no active notice. The other channels are used to the extent we have addresses for affected
-users (e.g., people who voluntarily contacted us, or via Google for the Gemini path).
+users (e.g., people who voluntarily contacted us).
 
 **Individuals (fewer than 500 affected):**
 - **In-app notice** (primary), AND
@@ -222,3 +219,4 @@ This plan should be reviewed:
 | 1.3     | 2026-09-30 | In-app notice channel implemented (`breachNotice` in `app_data.json` → `BreachNoticeGate`); privacy policy now hosted at `/MHAD/privacy.html`, resolving the hosted-URL TODO. (V4-H3.) |
 | 1.4     | 2026-09-30 | Contact section completed: in-app notice + hosted policy page + GitHub Issues (no personal email/phone, per the owner). Toll-free number only if substitute notice is triggered. |
 | 1.5     | 2026-11-20 | Risk reduction and third parties brought up to the web app as shipped: copy-and-paste AI (no AI API traffic), passphrase-locked progress copy, "Start over" / "Delete saved progress", the outside services named in privacy policy v1.4; native-only measures marked as such. |
+| 1.6     | 2026-12-24 | Applicability and data at risk matched to the copy-and-paste AI: the app sends no user content to an AI service. |

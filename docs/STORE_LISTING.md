@@ -6,6 +6,17 @@
 > Kept verbatim as ready-to-use material **if native is ever revived** (see the
 > `android-app-considerations` memory). Not maintained against the current app meanwhile.
 
+## Before a native release
+
+Store requirements found in May 2026 (gap analysis V4); check them again first, they change:
+
+- **Google Play:** a public, non-PDF privacy-policy page at one URL used in Play Console, the app and the website. The page
+  is live (`/MHAD/privacy.html`); the in-app link to it was removed and would have to come back.
+- **Google Play:** the health/medical category needs a verified **Organization** account, not an individual one.
+- **Apple:** disclose and get permission before sharing personal data with third-party AI; the privacy label and
+  `PrivacyInfo.xcprivacy` must match, and the "not a regulated medical device" status must be declared.
+- The copy below describes the old Gemini assistant and Private Mode: rewrite it for what ships then.
+
 ## Google Play Store
 
 ### App Name

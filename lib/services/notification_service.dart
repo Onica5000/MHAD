@@ -20,8 +20,7 @@ import 'package:timezone/data/latest_all.dart' as tz;
 /// On Windows, [isSupported] returns false and every public method is a
 /// safe no-op. Adopting a separate Windows toast plugin (e.g.
 /// `local_notifier` or `windows_notification`) is the path forward if
-/// Windows users need expiry reminders — see the 2026-06-04 audit row in
-/// CLAUDE.md / docs/GAP_ANALYSIS_V4.md for context. Web is also a no-op
+/// Windows users need expiry reminders. Web is also a no-op
 /// (the browser drops scheduled state on tab close anyway, so the
 /// reminder model doesn't apply).
 class NotificationService {
