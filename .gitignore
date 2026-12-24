@@ -66,3 +66,6 @@ _visual_backup/
 tool/art/originals/
 # Node deps of the Learn review-copy generator
 tool/learn_review/node_modules/
+
+# Claude Code: per-machine permissions stay local (.claude/settings.json is shared)
+.claude/settings.local.json
